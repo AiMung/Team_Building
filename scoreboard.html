@@ -1,0 +1,3500 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title>Bảng Xếp Hạng 13 Đội — Team Building Mùa Hè 2026 | Đoàn Phường Xuân Hương, Đà Lạt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-0: #030B1C;
+            --bg-1: #061633;
+            --bg-2: #0A2350;
+            --blue: #2F6FED;
+            --blue-light: #6FC3FF;
+            --cyan: #23E6FF;
+            --gold: #FFD54A;
+            --gold-light: #FFE18A;
+            --gold-dark: #C8960A;
+            --gold-dim: rgba(255, 213, 74, 0.18);
+            --gold-glow: rgba(255, 213, 74, 0.35);
+            --cream: #EAF4FF;
+            --success: #33D17A;
+            --danger: #FF5C5C;
+            --glass-bg: rgba(8, 22, 52, 0.55);
+            --glass-border: rgba(255, 213, 74, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(ellipse at 50% -10%, #0e2654 0%, #030B1C 55%);
+            background-attachment: fixed;
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Animated golden dust particles in bg */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle at 80% 10%, rgba(255, 213, 74, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(35, 230, 255, 0.04) 0%, transparent 40%),
+                linear-gradient(rgba(111, 195, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(111, 195, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+            mask-image: radial-gradient(circle at 50% 20%, black, transparent 82%);
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* ========== NAV — Premium sticky with gold accent ========== */
+        nav.top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(1.6);
+            -webkit-backdrop-filter: blur(20px) saturate(1.6);
+            background: rgba(3, 11, 28, 0.82);
+            border-bottom: 1px solid rgba(255, 213, 74, 0.18);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 213, 74, 0.1) inset;
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+
+        nav.top.scrolled {
+            background: rgba(3, 11, 28, 0.96);
+            box-shadow: 0 4px 32px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 213, 74, 0.15) inset;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 9px;
+            border: 1.5px solid rgba(255, 213, 74, 0.3);
+            box-shadow: 0 0 10px rgba(255, 213, 74, 0.2);
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+
+        }
+
+        .brand-text {
+            line-height: 1.25;
+        }
+
+        .brand-text .l1 {
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            color: var(--cream);
+        }
+
+        .brand-text .l2 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.85;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            color: rgba(234, 244, 255, 0.68);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            position: relative;
+            transition: color .2s ease, background .2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            border-radius: 1px;
+            background: var(--gold);
+            transition: transform .22s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--cream);
+            background: rgba(255, 213, 74, 0.07);
+        }
+
+        .nav-links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-links a.active {
+            color: #04142E;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, #e8ac1e 100%);
+            box-shadow: 0 4px 14px rgba(255, 213, 74, 0.3);
+        }
+
+        .nav-links a.active::after {
+            display: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .nav-cta,
+        .nav-admin-btn {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 12.5px;
+            letter-spacing: .3px;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-cta {
+            color: #04142E;
+            background: linear-gradient(135deg, var(--cyan), var(--blue) 70%);
+            box-shadow: 0 6px 18px rgba(47, 111, 237, .35);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 10px 24px rgba(35, 230, 255, .35);
+        }
+
+        .nav-admin-btn {
+            color: var(--gold);
+            background: rgba(255, 213, 74, 0.1);
+            border: 1.5px solid rgba(255, 213, 74, 0.38);
+        }
+
+        .nav-admin-btn:hover {
+            background: rgba(255, 213, 74, 0.16);
+            box-shadow: 0 0 12px rgba(255, 213, 74, 0.2);
+        }
+
+        .nav-admin-btn.is-logged-in {
+            color: #04142E;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold) 70%);
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(255, 213, 74, 0.35);
+        }
+
+        /* --- Burger button --- */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(255, 213, 74, 0.28);
+            background: rgba(255, 213, 74, 0.06);
+            cursor: pointer;
+            padding: 0;
+            transition: background .2s ease, border-color .2s ease;
+        }
+
+        .burger:hover {
+            background: rgba(255, 213, 74, 0.12);
+            border-color: rgba(255, 213, 74, 0.5);
+        }
+
+        .burger-line {
+            display: block;
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--cream);
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, width .3s ease;
+            transform-origin: center;
+        }
+
+        .burger.open .burger-line:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .burger.open .burger-line:nth-child(2) {
+            opacity: 0;
+            width: 0;
+        }
+
+        .burger.open .burger-line:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* --- Mobile menu --- */
+        .mobile-menu {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height .4s cubic-bezier(.4, 0, .2, 1), padding .3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 0 16px;
+            background: rgba(3, 11, 28, 0.97);
+            border-bottom: 1px solid rgba(255, 213, 74, 0.12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: sticky;
+            top: 61px;
+            z-index: 99;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            padding: 10px 16px 18px;
+        }
+
+        .mobile-menu a {
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            color: rgba(234, 244, 255, 0.78);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255, 213, 74, 0.08);
+            color: var(--cream);
+        }
+
+        .mobile-menu a.active {
+            background: rgba(255, 213, 74, 0.13);
+            color: var(--gold);
+            box-shadow: inset 3px 0 0 var(--gold);
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+        }
+
+        /* ========== HEADER ========== */
+        .board-header {
+            position: relative;
+            z-index: 2;
+            padding: 46px 0 32px;
+            text-align: center;
+            overflow: hidden;
+            border-radius: 0 0 28px 28px;
+        }
+
+        .lightfall-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .lightfall-bg canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .board-header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(255, 213, 74, .08);
+            border: 1px solid rgba(255, 213, 74, .32);
+            padding: 8px 20px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+            box-shadow: 0 0 16px rgba(255, 213, 74, 0.1);
+        }
+
+        .eyebrow .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(255, 213, 74, 0.5);
+            animation: pulseDot 1.8s ease-in-out infinite;
+        }
+
+        .board-title {
+            font-size: clamp(26px, 5.5vw, 46px);
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 14px;
+            color: var(--cream);
+            letter-spacing: -0.5px;
+        }
+
+        .board-title .accent {
+            background: linear-gradient(100deg, var(--gold-light) 0%, var(--gold) 50%, #e08000 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 18px rgba(255, 213, 74, 0.4));
+        }
+
+        .board-sub {
+            max-width: 600px;
+            margin: 0 auto 24px;
+            font-size: 14px;
+            line-height: 1.68;
+            color: rgba(234, 244, 255, 0.62);
+        }
+
+        .sync-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: rgba(234, 244, 255, 0.5);
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+            animation: pulseDot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .35;
+                transform: scale(0.85);
+            }
+        }
+
+        .btn-refresh {
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--gold);
+            background: transparent;
+            border: 1.5px solid rgba(255, 213, 74, .35);
+            padding: 7px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+
+        .btn-refresh:hover {
+            background: rgba(255, 213, 74, .08);
+            box-shadow: 0 0 10px rgba(255, 213, 74, 0.15);
+        }
+
+        .btn-refresh.spinning .ico {
+            display: inline-block;
+            animation: spin .8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ========== PODIUM — Golden Throne ========== */
+        .podium-section {
+            position: relative;
+            z-index: 2;
+            padding: 10px 0 50px;
+        }
+
+        .podium {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            align-items: end;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .podium-card {
+            position: relative;
+            border-radius: 22px;
+            padding: 26px 16px 20px;
+            text-align: center;
+            background: linear-gradient(160deg, rgba(14, 30, 70, 0.7) 0%, rgba(3, 11, 28, 0.9) 100%);
+            border: 1.5px solid rgba(111, 195, 255, 0.16);
+            backdrop-filter: blur(10px);
+            transition: transform .3s cubic-bezier(.4, 0, .2, 1), box-shadow .3s ease;
+            overflow: hidden;
+        }
+
+        .podium-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .podium-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ✨ Rank 1 — Gold crown */
+        .podium-card.rank-1 {
+            order: 4;
+            border-color: rgba(255, 213, 74, 0.6);
+            background: linear-gradient(160deg, rgba(30, 22, 4, 0.75) 0%, rgba(10, 7, 2, 0.92) 100%);
+            box-shadow:
+                0 0 0 1px rgba(255, 213, 74, 0.12) inset,
+                0 20px 50px rgba(255, 213, 74, 0.22),
+                0 0 60px rgba(255, 213, 74, 0.08);
+            padding-top: 34px;
+            transform: translateY(-18px);
+        }
+
+        .podium-card.rank-1:hover {
+            transform: translateY(-24px);
+            box-shadow:
+                0 0 0 1px rgba(255, 213, 74, 0.18) inset,
+                0 28px 60px rgba(255, 213, 74, 0.28),
+                0 0 80px rgba(255, 213, 74, 0.12);
+        }
+
+        /* Sparkle top line on rank-1 */
+        .podium-card.rank-1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border-radius: 0 0 2px 2px;
+            animation: shimmer 2.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 12px var(--gold);
+            }
+        }
+
+        .podium-card.rank-2 {
+            order: 3;
+            border-color: rgba(207, 217, 230, 0.4);
+            box-shadow: 0 12px 30px rgba(207, 217, 230, 0.1);
+            min-height: 200px;/
+        }
+
+        .podium-card.rank-3 {
+            order: 5;
+            border-color: rgba(211, 145, 90, 0.4);
+            box-shadow: 0 12px 30px rgba(211, 145, 90, 0.1);
+            min-height: 200px;/
+        }
+
+        .podium-card.rank-4 {
+            order: 2;
+            border-color: rgba(111, 195, 255, 0.25);
+        }
+
+        .podium-card.rank-5 {
+            order: 6;
+            border-color: rgba(111, 195, 255, 0.25);
+        }
+
+        .podium-card.rank-6 {
+            order: 1;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .podium-card.rank-7 {
+            order: 7;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .podium-card.rank-4,
+        .podium-card.rank-5,
+        .podium-card.rank-6,
+        .podium-card.rank-7 {
+            padding: 18px 10px 14px;
+            opacity: .92;
+        }
+
+        .podium-card.rank-4 .podium-score,
+        .podium-card.rank-5 .podium-score,
+        .podium-card.rank-6 .podium-score,
+        .podium-card.rank-7 .podium-score {
+            color: var(--cyan);
+            font-size: 18px;
+            text-shadow: none;
+        }
+
+        .podium-medal {
+            font-size: 30px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 6px rgba(255, 213, 74, 0.4));
+        }
+
+        .podium-rank {
+            font-family: 'Space Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(234, 244, 255, 0.4);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .podium-card.rank-1 .podium-rank {
+            color: rgba(255, 213, 74, 0.7);
+        }
+
+        /* MỚI */
+        .podium-name {
+            font-size: clamp(10.5px, 2.4vw, 13px);
+            font-weight: 800;
+            color: var(--cream);
+            line-height: 1.32;
+            margin-bottom: 12px;
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+
+        .podium-name.name-md {
+            font-size: clamp(11px, 2.6vw, 13px);
+        }
+
+        .podium-name.name-lg {
+            font-size: clamp(10px, 2.3vw, 12px);
+        }
+
+        .podium-name.name-xl {
+            font-size: clamp(9px, 2vw, 10.5px);
+            letter-spacing: -0.1px;
+        }
+
+        .podium-score {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(22px, 3.5vw, 30px);
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 16px rgba(255, 213, 74, 0.5);
+        }
+
+        .podium-card.rank-2 .podium-score {
+            color: #CFD9E6;
+            text-shadow: 0 0 12px rgba(207, 217, 230, 0.4);
+        }
+
+        .podium-card.rank-3 .podium-score {
+            color: #D3915A;
+            text-shadow: 0 0 12px rgba(211, 145, 90, 0.4);
+        }
+
+        .podium-score-label {
+            font-size: 10px;
+            color: rgba(234, 244, 255, 0.38);
+            letter-spacing: .6px;
+            margin-top: 3px;
+        }
+
+        /* MỚI */
+        @media (max-width: 600px) {
+            .podium {
+                gap: 8px;
+                grid-template-columns: repeat(7, minmax(128px, 1fr));
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                padding-bottom: 6px;
+                align-items: end;
+                /* giữ chân các thẻ thẳng hàng để hình núi rõ */
+            }
+
+            .podium-card {
+                scroll-snap-align: center;
+                min-height: 150px;
+            }
+
+            .podium-card.rank-1 {
+                transform: translateY(-1px);
+            }
+
+            .podium-medal {
+                font-size: 24px;
+            }
+        }
+
+        /* ========== CONTROLS ========== */
+        .controls-bar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+            max-width: 340px;
+        }
+
+        .search-box input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--cream);
+            background: rgba(255, 213, 74, 0.04);
+            border: 1.5px solid rgba(255, 213, 74, 0.2);
+            border-radius: 12px;
+            padding: 11px 14px 11px 40px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(234, 244, 255, 0.35);
+        }
+
+        .search-box input:focus {
+            border-color: rgba(255, 213, 74, 0.5);
+            box-shadow: 0 0 0 3px rgba(255, 213, 74, 0.08);
+        }
+
+        .search-box .ico {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: .45;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 213, 74, 0.12);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .view-toggle button {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: rgba(234, 244, 255, 0.55);
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .view-toggle button.active {
+            color: #04142E;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold) 70%);
+            box-shadow: 0 3px 10px rgba(255, 213, 74, 0.25);
+        }
+
+        /* ========== TABLE — Bảng Vàng ========== */
+        .table-shell {
+            position: relative;
+            z-index: 2;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(255, 213, 74, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, rgba(10, 22, 52, 0.6) 0%, rgba(3, 11, 28, 0.82) 100%);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 22px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow:
+                0 0 0 1px rgba(255, 213, 74, 0.06) inset,
+                0 24px 60px rgba(0, 5, 20, 0.5),
+                0 0 40px rgba(255, 213, 74, 0.05);
+        }
+
+        /* Golden top accent line */
+        .table-shell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 5%;
+            right: 5%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+            z-index: 10;
+            opacity: 0.6;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Custom scrollbar */
+        .table-scroll::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .table-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 213, 74, 0.3);
+            border-radius: 3px;
+        }
+
+        table.board-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 980px;
+        }
+
+        table.board-table th,
+        table.board-table td {
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 12.5px;
+            border-bottom: 1px solid rgba(255, 213, 74, 0.07);
+            white-space: nowrap;
+        }
+
+        table.board-table thead th {
+            position: sticky;
+            top: 0;
+            background: rgba(8, 20, 50, 0.96);
+            backdrop-filter: blur(10px);
+            font-weight: 800;
+            font-size: 10.5px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            color: rgba(255, 213, 74, 0.7);
+            z-index: 5;
+            vertical-align: bottom;
+            border-bottom: 1.5px solid rgba(255, 213, 74, 0.18);
+        }
+
+        table.board-table thead th.th-activity {
+            min-width: 108px;
+        }
+
+        .activity-name-input {
+            width: 100%;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: none;
+            letter-spacing: .2px;
+            text-align: center;
+            color: rgba(255, 213, 74, 0.8);
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed transparent;
+            padding: 2px;
+        }
+
+        body.is-admin .activity-name-input {
+            cursor: text;
+            border-bottom-color: rgba(255, 213, 74, 0.3);
+        }
+
+        body.is-admin .activity-name-input:focus {
+            outline: none;
+            border-bottom-color: var(--gold);
+        }
+
+        /* Rank badge */
+        td.col-rank {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--cyan);
+            width: 48px;
+        }
+
+        td.col-rank .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: transform .2s ease;
+        }
+
+        td.col-rank.top1 .rank-badge {
+            background: rgba(255, 213, 74, 0.18);
+            color: var(--gold);
+            box-shadow: 0 0 12px rgba(255, 213, 74, 0.5), 0 0 4px rgba(255, 213, 74, 0.3) inset;
+            animation: goldPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes goldPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(255, 213, 74, 0.5), 0 0 4px rgba(255, 213, 74, 0.3) inset;
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(255, 213, 74, 0.75), 0 0 8px rgba(255, 213, 74, 0.5) inset;
+            }
+        }
+
+        td.col-rank.top2 .rank-badge {
+            background: rgba(207, 217, 230, 0.14);
+            color: #CFD9E6;
+            box-shadow: 0 0 8px rgba(207, 217, 230, 0.3);
+        }
+
+        td.col-rank.top3 .rank-badge {
+            background: rgba(211, 145, 90, 0.16);
+            color: #D3915A;
+            box-shadow: 0 0 8px rgba(211, 145, 90, 0.3);
+        }
+
+        /* Row top-1 highlight */
+        tr.board-row.row-top1 td {
+            background: rgba(255, 213, 74, 0.04);
+        }
+
+        td.col-team {
+            text-align: left;
+            font-weight: 700;
+            color: var(--cream);
+            white-space: normal;
+            min-width: 220px;
+        }
+
+        td.col-team .no {
+            font-family: 'Space Mono', monospace;
+            color: var(--gold);
+            margin-right: 5px;
+            opacity: 0.9;
+        }
+
+        .score-input {
+            width: 58px;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: rgba(234, 244, 255, 0.5);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.07);
+            border-radius: 9px;
+            padding: 6px 4px;
+            pointer-events: none;
+            transition: border-color .18s, box-shadow .18s;
+        }
+
+        body.is-admin .score-input {
+            pointer-events: auto;
+            color: var(--cream);
+            background: rgba(255, 213, 74, 0.05);
+            border-color: rgba(255, 213, 74, 0.22);
+            cursor: text;
+        }
+
+        body.is-admin .score-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(255, 213, 74, 0.12);
+        }
+
+        .score-input.just-saved {
+            animation: flashSaved 1s ease;
+        }
+
+        @keyframes flashSaved {
+            0% {
+                box-shadow: 0 0 0 3px rgba(51, 209, 122, 0.4);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(51, 209, 122, 0);
+            }
+        }
+
+        td.col-game {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
+        td.col-game .game-time {
+            display: block;
+            font-size: 9.5px;
+            color: rgba(234, 244, 255, 0.35);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        td.col-total {
+            font-family: 'Space Mono', monospace;
+            font-weight: 900;
+            font-size: 15px;
+            color: var(--gold);
+            text-shadow: 0 0 12px rgba(255, 213, 74, 0.35);
+        }
+
+        /* Row hover effect */
+        tr.board-row {
+            transition: background .2s ease;
+        }
+
+        tr.board-row:hover td {
+            background: rgba(255, 213, 74, 0.05);
+        }
+
+        /* Row enter animation */
+        @keyframes rowFadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        tr.board-row {
+            animation: rowFadeIn .35s ease both;
+        }
+
+        tr.board-row:nth-child(n) {
+            animation-delay: calc(var(--row-i, 0) * 0.04s);
+        }
+
+        .empty-note {
+            padding: 34px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(234, 244, 255, 0.4);
+        }
+
+        /* ========== CARD VIEW ========== */
+        .card-list {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .card-list.active {
+            display: flex;
+        }
+
+        .table-shell.card-mode .table-scroll {
+            display: none;
+        }
+
+        .rank-card {
+            background: linear-gradient(160deg, rgba(10, 22, 52, 0.65) 0%, rgba(3, 11, 28, 0.85) 100%);
+            border: 1.5px solid rgba(255, 213, 74, 0.14);
+            border-radius: 16px;
+            padding: 16px;
+            transition: border-color .25s, box-shadow .25s;
+        }
+
+        .rank-card:hover {
+            border-color: rgba(255, 213, 74, 0.28);
+            box-shadow: 0 8px 24px rgba(255, 213, 74, 0.1);
+        }
+
+        .rank-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .rank-card-head .rc-rank {
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--gold);
+            width: 30px;
+        }
+
+        .rank-card-head .rc-name {
+            flex: 1;
+            font-weight: 800;
+            font-size: 13.5px;
+            color: var(--cream);
+            line-height: 1.3;
+        }
+
+        .rank-card-head .rc-total {
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 213, 74, 0.4);
+        }
+
+        .rc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 8px;
+        }
+
+        .rc-item {
+            background: rgba(255, 213, 74, 0.03);
+            border: 1px solid rgba(255, 213, 74, 0.1);
+            border-radius: 10px;
+            padding: 6px 8px;
+        }
+
+        .rc-item .rc-label {
+            font-size: 9.5px;
+            color: rgba(234, 244, 255, 0.45);
+            line-height: 1.3;
+            margin-bottom: 4px;
+            display: block;
+            min-height: 24px;
+        }
+
+        .rc-item input {
+            width: 100%;
+            text-align: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 13px;
+            color: rgba(234, 244, 255, 0.55);
+            background: transparent;
+            border: none;
+            pointer-events: none;
+        }
+
+        body.is-admin .rc-item input {
+            pointer-events: auto;
+            color: var(--cream);
+        }
+
+        body.is-admin .rc-item input:focus {
+            outline: none;
+        }
+
+        /* ---------- Legend / criteria info ---------- */
+        .criteria-panel {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 34px;
+        }
+
+        .criteria-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .criteria-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--cream);
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .criteria-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .criteria-item .ci-num {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--cyan);
+            background: rgba(35, 230, 255, 0.1);
+            border-radius: 7px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .criteria-item .ci-text {
+            font-size: 12.5px;
+            color: rgba(234, 244, 255, 0.7);
+            line-height: 1.4;
+        }
+
+        .criteria-item.ci-game .ci-num {
+            color: var(--gold);
+            background: rgba(255, 213, 74, 0.12);
+        }
+
+        /* ---------- Admin bar ---------- */
+        .admin-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: linear-gradient(90deg, rgba(255, 213, 74, 0.1), rgba(255, 213, 74, 0.02));
+            border: 1.5px solid rgba(255, 213, 74, 0.35);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+            font-size: 12.5px;
+        }
+
+        body.is-admin .admin-bar {
+            display: flex;
+        }
+
+        .admin-bar .ab-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .admin-bar .ab-btn {
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(234, 244, 255, 0.7);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .admin-bar .ab-btn:hover {
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        /* ---------- Modal ---------- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 11, 28, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 380px;
+            background: linear-gradient(160deg, rgba(10, 35, 80, 0.95) 0%, rgba(3, 11, 28, 0.98) 100%);
+            border: 1.5px solid rgba(35, 230, 255, 0.3);
+            border-radius: 20px;
+            padding: 28px 26px;
+            box-shadow: 0 30px 70px rgba(0, 8, 26, 0.6);
+        }
+
+        .modal-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--cream);
+            margin-bottom: 6px;
+        }
+
+        .modal-card p {
+            font-size: 12.5px;
+            color: rgba(234, 244, 255, 0.55);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .modal-card input[type="password"] {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--cream);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(111, 195, 255, 0.25);
+            border-radius: 12px;
+            padding: 13px 16px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .modal-card input[type="password"]:focus {
+            border-color: rgba(35, 230, 255, 0.6);
+        }
+
+        .modal-err {
+            font-size: 12px;
+            color: var(--danger);
+            margin-bottom: 10px;
+            min-height: 16px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13.5px;
+            border-radius: 12px;
+            padding: 13px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .modal-btn-cancel {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(234, 244, 255, 0.7);
+        }
+
+        .modal-btn-submit {
+            background: linear-gradient(135deg, var(--cyan), var(--blue) 70%);
+            color: #04142E;
+        }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(6, 22, 51, 0.96);
+            border: 1.5px solid rgba(35, 230, 255, 0.3);
+            border-radius: 14px;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--cream);
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: all .3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.err {
+            border-color: rgba(255, 92, 92, 0.5);
+        }
+
+        /* =========================================================
+         *  REVEAL — Sân khấu công bố kết quả (đẳng cấp)
+         * ========================================================= */
+        .reveal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            background: radial-gradient(circle at 50% 30%, #0e2654 0%, #030B1C 70%);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .reveal-overlay.open {
+            display: flex;
+        }
+
+        .reveal-overlay.champion-flash {
+            animation: championFlash 1.1s ease-out;
+        }
+
+        @keyframes championFlash {
+            0% {
+                background: radial-gradient(circle at 50% 30%, rgba(255, 213, 74, 0.55) 0%, #030B1C 70%);
+            }
+
+            100% {
+                background: radial-gradient(circle at 50% 30%, #0e2654 0%, #030B1C 70%);
+            }
+        }
+
+        /* Rotating conic light rays behind the stage */
+        .reveal-rays {
+            position: absolute;
+            inset: -20%;
+            z-index: 0;
+            pointer-events: none;
+            background: conic-gradient(from 0deg,
+                    transparent 0deg,
+                    rgba(255, 213, 74, 0.05) 8deg,
+                    transparent 16deg,
+                    transparent 40deg,
+                    rgba(35, 230, 255, 0.04) 48deg,
+                    transparent 56deg,
+                    transparent 90deg);
+            animation: raySpin 26s linear infinite;
+            opacity: .8;
+        }
+
+        .reveal-overlay.is-champion .reveal-rays {
+            background: conic-gradient(from 0deg,
+                    transparent 0deg,
+                    rgba(255, 213, 74, 0.12) 10deg,
+                    transparent 20deg,
+                    transparent 50deg,
+                    rgba(255, 213, 74, 0.09) 60deg,
+                    transparent 70deg);
+            animation-duration: 14s;
+        }
+
+        @keyframes raySpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .reveal-close {
+            position: absolute;
+            top: 22px;
+            right: 26px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            color: rgba(234, 244, 255, 0.7);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            padding: 10px 18px;
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        .reveal-topbar {
+            position: absolute;
+            top: 22px;
+            left: 26px;
+            right: 130px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 20;
+        }
+
+        .reveal-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .reveal-ctrl-btn {
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12.5px;
+            color: var(--gold);
+            background: rgba(255, 213, 74, 0.1);
+            border: 1.5px solid rgba(255, 213, 74, 0.35);
+            border-radius: 999px;
+            padding: 9px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background .15s ease, transform .15s ease;
+        }
+
+        .reveal-ctrl-btn:hover {
+            background: rgba(255, 213, 74, 0.18);
+            transform: translateY(-1px);
+        }
+
+        .reveal-ctrl-btn.is-muted {
+            color: rgba(234, 244, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Progress dots — vị trí hạng hiện tại trong hành trình công bố */
+        .reveal-progress {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            max-width: 340px;
+        }
+
+        .reveal-progress .rp-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            transition: all .25s ease;
+            flex-shrink: 0;
+        }
+
+        .reveal-progress .rp-dot.done {
+            background: rgba(255, 213, 74, 0.55);
+        }
+
+        .reveal-progress .rp-dot.current {
+            background: var(--gold);
+            width: 18px;
+            border-radius: 4px;
+            box-shadow: 0 0 8px rgba(255, 213, 74, 0.7);
+        }
+
+        /* Prev / Next arrow buttons */
+        .reveal-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 213, 74, 0.3);
+            background: rgba(8, 20, 50, 0.55);
+            backdrop-filter: blur(8px);
+            color: var(--gold);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .18s ease, transform .18s ease, border-color .18s ease;
+        }
+
+        .reveal-arrow:hover {
+            background: rgba(255, 213, 74, 0.15);
+            border-color: rgba(255, 213, 74, 0.6);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .reveal-arrow:active {
+            transform: translateY(-50%) scale(0.96);
+        }
+
+        .reveal-arrow.arrow-prev {
+            left: 22px;
+        }
+
+        .reveal-arrow.arrow-next {
+            right: 22px;
+        }
+
+        .reveal-arrow[disabled] {
+            opacity: .3;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 720px) {
+            .reveal-arrow {
+                width: 42px;
+                height: 42px;
+                font-size: 16px;
+            }
+
+            .reveal-arrow.arrow-prev {
+                left: 8px;
+            }
+
+            .reveal-arrow.arrow-next {
+                right: 8px;
+            }
+
+            .reveal-topbar {
+                right: 60px;
+            }
+
+            .reveal-progress {
+                display: none;
+            }
+        }
+
+        .reveal-stage {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            cursor: pointer;
+            animation: revealPop .5s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        @keyframes revealPop {
+            from {
+                opacity: 0;
+                transform: scale(.82) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .reveal-rank-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            letter-spacing: 6px;
+            color: rgba(234, 244, 255, 0.5);
+            margin-bottom: 6px;
+        }
+
+        .reveal-rank-ring {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reveal-rank-ring::before {
+            content: '';
+            position: absolute;
+            inset: -18px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(35, 230, 255, 0.25);
+            animation: ringPulse 2.4s ease-in-out infinite;
+        }
+
+        .reveal-overlay.is-champion .reveal-rank-ring::before {
+            border-color: rgba(255, 213, 74, 0.4);
+            inset: -26px;
+        }
+
+        @keyframes ringPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: .8;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: .3;
+            }
+        }
+
+        .reveal-rank-num {
+            font-family: 'Space Mono', monospace;
+            font-weight: 900;
+            font-size: clamp(80px, 18vw, 180px);
+            line-height: 1;
+            color: var(--cyan);
+            text-shadow: 0 0 40px rgba(35, 230, 255, 0.4);
+        }
+
+        .reveal-rank-num.is-champion {
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(255, 213, 74, 0.85), 0 0 80px rgba(255, 213, 74, 0.5);
+            animation: championGlow 1.6s ease-in-out infinite;
+        }
+
+        @keyframes championGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 30px rgba(255, 213, 74, 0.85), 0 0 80px rgba(255, 213, 74, 0.5);
+            }
+
+            50% {
+                text-shadow: 0 0 45px rgba(255, 213, 74, 1), 0 0 110px rgba(255, 213, 74, 0.7);
+            }
+        }
+
+        .reveal-crown {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 4px;
+            display: block;
+            animation: crownBob 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 4px 14px rgba(255, 213, 74, 0.6));
+        }
+
+        @keyframes crownBob {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-6px) rotate(2deg);
+            }
+        }
+
+        .reveal-team-name {
+            margin-top: 18px;
+            font-size: clamp(20px, 4vw, 34px);
+            font-weight: 800;
+            color: var(--cream);
+            max-width: 720px;
+        }
+
+        .reveal-overlay.is-champion .reveal-team-name {
+            background: linear-gradient(100deg, var(--gold-light) 0%, var(--gold) 50%, #e08000 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .reveal-team-score {
+            margin-top: 10px;
+            font-family: 'Space Mono', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .reveal-hint {
+            margin-top: 22px;
+            font-size: 11px;
+            letter-spacing: .5px;
+            color: rgba(234, 244, 255, 0.32);
+        }
+
+        .reveal-final {
+            display: none;
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: revealPop .6s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        .reveal-final.show {
+            display: block;
+        }
+
+        .reveal-final h2 {
+            text-align: center;
+            font-size: clamp(22px, 4vw, 30px);
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .reveal-final-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            animation: rowFadeIn .4s ease both;
+        }
+
+        .reveal-final-row.rf-top1 {
+            background: rgba(255, 213, 74, 0.08);
+            border-radius: 12px;
+            border-bottom-color: transparent;
+        }
+
+        .reveal-final-row .rf-rank {
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            width: 30px;
+            color: var(--cyan);
+        }
+
+        .reveal-final-row.rf-top1 .rf-rank {
+            color: var(--gold);
+        }
+
+        .reveal-final-row .rf-name {
+            flex: 1;
+            font-weight: 700;
+        }
+
+        .reveal-final-row .rf-total {
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .reveal-final-replay {
+            display: block;
+            margin: 20px auto 0;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 13px;
+            color: #04142E;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold) 70%);
+            border: none;
+            border-radius: 999px;
+            padding: 11px 22px;
+            cursor: pointer;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px 20px 50px;
+            font-size: 12px;
+            color: rgba(234, 244, 255, 0.35);
+            letter-spacing: .3px;
+        }
+
+        footer .fline {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 213, 74, 0.5), transparent);
+            margin: 0 auto 18px;
+        }
+
+        @media (max-width: 600px) {
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+        }
+
+        /* --- Zero browser default scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #030B1C;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 213, 74, 0.22);
+            border-radius: 99px;
+            border: 2px solid #030B1C;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 213, 74, 0.4);
+        }
+
+        /* --- Split team name components --- */
+        .team-row-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            color: var(--gold);
+            margin-bottom: 2px;
+        }
+
+        .team-row-desc {
+            font-size: 11px;
+            color: rgba(234, 244, 255, 0.6);
+            line-height: 1.35;
+        }
+
+        .podium-team-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 2px;
+        }
+
+        .podium-team-desc {
+            font-size: clamp(9.5px, 2.2vw, 11px);
+            color: rgba(234, 244, 255, 0.6);
+            line-height: 1.32;
+            overflow-wrap: break-word;
+            margin-bottom: 6px;
+        }
+
+        .podium-team-desc.desc-lg {
+            font-size: clamp(8.5px, 2vw, 10px);
+        }
+
+        .podium-team-desc.desc-xl {
+            font-size: clamp(8px, 1.8vw, 9.2px);
+            line-height: 1.25;
+        }
+
+        .rc-team-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            color: var(--gold);
+            margin-bottom: 1px;
+        }
+
+        .rc-team-desc {
+            font-size: 11px;
+            color: rgba(234, 244, 255, 0.6);
+            font-weight: 500;
+        }
+
+        /* --- Stage Reveal Sweep Spotlights --- */
+        .reveal-overlay::before,
+        .reveal-overlay::after {
+            content: '';
+            position: absolute;
+            top: -30%;
+            width: 50vw;
+            height: 180vh;
+            background: radial-gradient(ellipse at top, rgba(255, 213, 74, 0.15) 0%, transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+            transform-origin: top center;
+            mix-blend-mode: screen;
+        }
+
+        .reveal-overlay::before {
+            left: 5%;
+            animation: spotlightSweepLeft 8s ease-in-out infinite;
+        }
+
+        .reveal-overlay::after {
+            right: 5%;
+            animation: spotlightSweepRight 9s ease-in-out infinite;
+        }
+
+        @keyframes spotlightSweepLeft {
+
+            0%,
+            100% {
+                transform: rotate(-18deg);
+            }
+
+            50% {
+                transform: rotate(18deg);
+            }
+        }
+
+        @keyframes spotlightSweepRight {
+
+            0%,
+            100% {
+                transform: rotate(18deg);
+            }
+
+            50% {
+                transform: rotate(-18deg);
+            }
+        }
+
+        .reveal-team-title {
+            font-size: clamp(22px, 5vw, 36px);
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 6px;
+            text-shadow: 0 0 15px rgba(255, 213, 74, 0.4);
+        }
+
+        .reveal-team-desc {
+            font-size: clamp(14px, 3vw, 20px);
+            color: rgba(234, 244, 255, 0.85);
+            line-height: 1.35;
+            font-weight: 700;
+        }
+
+        .rf-team-title {
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .rf-team-desc {
+            color: rgba(234, 244, 255, 0.7);
+            font-weight: 500;
+        }
+
+        /* Prevent desktop flash of mobile menu */
+        @media (min-width: 781px) {
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        .podium-scroll-wrap {
+            position: relative;
+        }
+
+        .podium-nav-arrow {
+            display: none;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 213, 74, .35);
+            background: rgba(8, 20, 50, .75);
+            color: var(--gold);
+            font-size: 16px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .podium-nav-arrow.arrow-left {
+            left: 2px;
+        }
+
+        .podium-nav-arrow.arrow-right {
+            right: 2px;
+        }
+
+        .podium-dots {
+            display: none;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .podium-dots .pd-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .18);
+            transition: all .2s ease;
+        }
+
+        .podium-dots .pd-dot.active {
+            background: var(--gold);
+            width: 16px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 600px) {
+            .podium-nav-arrow {
+                display: flex;
+            }
+
+            .podium-dots {
+                display: flex;
+            }
+
+            .podium-scroll-wrap::before,
+            .podium-scroll-wrap::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 24px;
+                z-index: 4;
+                pointer-events: none;
+            }
+
+            .podium-scroll-wrap::before {
+                left: 0;
+                background: linear-gradient(90deg, var(--bg-0), transparent);
+            }
+
+            .podium-scroll-wrap::after {
+                right: 0;
+                background: linear-gradient(270deg, var(--bg-0), transparent);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top">
+        <a href="index.html" class="brand">
+            <div class="brand-logo">
+                <img src="image/logo_Doan.webp" alt="logo" onerror="this.style.display='none'">
+            </div>
+            <div class="brand-text">
+                <div class="l1">Đoàn TNCS Hồ Chí Minh</div>
+                <div class="l2">Phường Xuân Hương · Đà Lạt</div>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="index.html#pillars">Định hướng</a></li>
+            <li><a href="index.html#teams">13 đội thi</a></li>
+            <li><a href="scoreboard.html" class="active">Bảng xếp hạng</a></li>
+            <li><a href="index.html#padlet">Padlet</a></li>
+            <li><a href="game.html">Thử thách</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <button class="nav-admin-btn" id="btn-admin-toggle">🔒 <span>Admin</span></button>
+            <button class="burger" id="btn-burger" aria-label="Mở menu" aria-expanded="false">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#pillars">Định hướng hoạt động</a>
+        <a href="index.html#teams">13 đội thi</a>
+        <a href="scoreboard.html" class="active">Bảng xếp hạng</a>
+        <a href="index.html#padlet">Padlet</a>
+        <a href="game.html">Thử thách mini game</a>
+    </div>
+
+    <div class="wrap">
+        <header class="board-header">
+            <div class="lightfall-bg" id="lightfall-bg"></div>
+            <div class="board-header-content">
+                <div class="eyebrow"><span class="dot"></span>Team Building Mùa Hè 2026</div>
+                <h1 class="board-title">
+                    Bảng xếp hạng <span class="accent">13 đội thi</span>
+                </h1>
+                <p class="board-sub">
+                    Tổng hợp điểm từ 10 tiêu chí hoạt động và điểm mini game tri thức số. Bảng cập nhật theo thời gian
+                    thực từ Google Sheet — ai cũng xem được, chỉ Ban tổ chức mới có quyền chỉnh sửa điểm.
+                </p>
+                <div class="sync-row">
+                    <span class="sync-pill"><span class="sync-dot"></span> <span id="last-update">Đang tải dữ
+                            liệu…</span></span>
+                    <button class="btn-refresh" id="btn-refresh"><span class="ico">⟳</span> Làm mới</button>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="podium-section">
+            <div class="podium-scroll-wrap">
+                <button class="podium-nav-arrow arrow-left" id="podium-arrow-left" aria-label="Cuộn trái">‹</button>
+                <div class="podium" id="podium"></div>
+                <button class="podium-nav-arrow arrow-right" id="podium-arrow-right" aria-label="Cuộn phải">›</button>
+            </div>
+            <div class="podium-dots" id="podium-dots"></div>
+        </section>
+
+        <div class="admin-bar" id="admin-bar">
+            <div class="ab-left">🔓 Chế độ Admin đang bật — bấm vào ô điểm để chỉnh, dữ liệu tự lưu về Google Sheet
+            </div>
+            <div style="display:flex; gap:8px;">
+                <button class="ab-btn" id="btn-reveal">🎬 Công bố kết quả</button>
+                <button class="ab-btn" id="btn-logout">Đăng xuất</button>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="search-box">
+                <span class="ico">🔎</span>
+                <input type="text" id="search-input" placeholder="Tìm đội theo tên hoặc số thứ tự…">
+            </div>
+            <div class="view-toggle">
+                <button class="active" data-view="table">📊 Bảng chi tiết</button>
+                <button data-view="card">🗂 Dạng thẻ</button>
+            </div>
+        </div>
+
+        <div class="table-shell" id="table-shell">
+            <div class="table-scroll">
+                <table class="board-table">
+                    <thead>
+                        <tr id="table-head-row">
+                            <th>#</th>
+                            <th style="text-align:left;">Đội thi</th>
+                            <!-- 10 cột hoạt động chèn bằng JS -->
+                            <th>Điểm Game<br><span style="font-weight:400;text-transform:none;opacity:.6;">(mini
+                                    game)</span></th>
+                            <th>Tổng điểm</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr>
+                            <td colspan="14" class="empty-note">Đang tải dữ liệu bảng điểm…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-list" id="card-list"></div>
+        </div>
+
+        <section class="criteria-panel">
+            <div class="criteria-head">
+                <div class="criteria-title">📋 Giải thích 11 tiêu chí chấm điểm</div>
+            </div>
+            <div class="criteria-grid" id="criteria-grid">
+                <!-- render bằng JS -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="fline"></div>
+        Đoàn TNCS Hồ Chí Minh — Phường Xuân Hương, Đà Lạt · Team Building Mùa Hè 2026
+    </footer>
+
+    <!-- Modal đăng nhập admin -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-card">
+            <h3>🔐 Đăng nhập Admin</h3>
+            <p>Chỉ Ban tổ chức được cấp mật khẩu mới có quyền chỉnh sửa điểm số. Người xem thường không cần đăng
+                nhập.</p>
+            <div class="modal-err" id="login-err"></div>
+            <input type="password" id="login-password" placeholder="Nhập mật khẩu admin"
+                autocomplete="current-password">
+            <div class="modal-actions">
+                <button class="modal-btn-cancel" id="btn-login-cancel">Huỷ</button>
+                <button class="modal-btn-submit" id="btn-login-submit">Đăng nhập</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== SÂN KHẤU CÔNG BỐ KẾT QUẢ ===================== -->
+    <div class="reveal-overlay" id="reveal-overlay">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="reveal-rays"></div>
+
+        <button class="reveal-close" id="reveal-close">✕ Đóng</button>
+
+        <div class="reveal-topbar">
+            <div class="reveal-controls">
+                <button class="reveal-ctrl-btn" id="reveal-pause">⏸ <span id="reveal-pause-label">Tạm
+                        dừng</span></button>
+                <button class="reveal-ctrl-btn" id="reveal-mute">🔊 <span id="reveal-mute-label">Nhạc
+                        nền</span></button>
+            </div>
+            <div class="reveal-progress" id="reveal-progress"></div>
+        </div>
+
+        <button class="reveal-arrow arrow-prev" id="reveal-prev" aria-label="Hạng trước">‹</button>
+        <button class="reveal-arrow arrow-next" id="reveal-next" aria-label="Hạng tiếp theo">›</button>
+
+        <div class="reveal-stage" id="reveal-stage"></div>
+        <div class="reveal-final" id="reveal-final"></div>
+
+        <!-- Nhạc nền công bố kết quả (mock, thay bằng file thật khi triển khai) -->
+        <audio id="reveal-audio" loop preload="auto">
+            <source src="audio/award.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+
+        (function () {
+            "use strict";
+
+            /* =====================================================================
+             *  CONFIG — chỉnh 2 dòng dưới đây sau khi triển khai Google Apps Script
+             * ===================================================================== */
+            const CONFIG = {
+                // URL Web App sau khi Deploy Apps Script (xem file AppsScript-Code.gs / HUONG-DAN-CAI-DAT.md)
+                SCORES_API_URL: "https://script.google.com/macros/s/AKfycbxwaDEmLLej5MewVTNoIvvEKixWdu0ueso8z8ryMU9Ey2JtVGMDRhYQGvCVWQDwVIIp/exec",
+                // Google Sheet công khai nhận điểm mini game (từ Google Form của game.html)
+                GAME_SHEET_ID: "1jSsHR-MOeCGO9cqoTfD2FloOHcKG8uDs9MUiQbEuv8M",
+                NUM_ACTIVITIES: 10,
+                AUTO_REFRESH_MS: 30000
+            };
+
+            const TEAMS = [
+                "Đội 1: Nguyễn Văn Trỗi - Hoà Bình - Ánh Sáng",
+                "Đội 2: Đa Hoà - Tô Ngọc Vân - Bùi Thị Xuân",
+                "Đội 3: Trần Hưng Đạo - Trần Quý Cáp - Hoàng Hoa Thám",
+                "Đội 4: Phan Đình Phùng - Mỹ Lộc – Nguyễn Du",
+                "Đội 5: Phạm Ngũ Lão - Xuân An - An Bình",
+                "Đội 6: Lê Hồng Phong - Trần Phú - Lý Tự Trọng",
+                "Đội 7: Hà Huy Tập - Tân Bình",
+                "Đội 8: Prenn - Khe Sanh",
+                "Đội 9: Nguyễn Trung Trực - An Sơn 1 - An Sơn 2",
+                "Đội 10: Nam Thiên - Đồng Tâm - Ngô Thì Sỹ",
+                "Đội 11: Mạc Đĩnh Chi - Huỳnh Thúc Kháng - Trường Chinh",
+                "Đội 12: Yersin - Phạm Hồng Thái - Trần Quang Diệu",
+                "Đội 13: 3 Tháng 4 - Đặng Thái Thân – Tân Lạc"
+            ];
+
+            const DEFAULT_ACTIVITY_NAMES = [
+                "Điểm danh & Chuyên cần",
+                "Văn nghệ - Biểu diễn",
+                "Vệ sinh khu vực - Môi trường",
+                "Sáng tạo nội dung số",
+                "Kỹ năng đội hình - Nghi thức",
+                "Thể thao - Vận động",
+                "Tuyên truyền - Cổ động",
+                "Tinh thần đồng đội",
+                "Chấp hành nội quy - Kỷ luật",
+                "Đóng góp ý tưởng - Sáng kiến"
+            ];
+
+            const CRITERIA_DESC = [
+                "Có mặt đầy đủ, đúng giờ trong các buổi sinh hoạt và hoạt động chung của đội.",
+                "Chất lượng và tinh thần tham gia các tiết mục văn nghệ, biểu diễn tập thể.",
+                "Ý thức giữ gìn vệ sinh khu vực sinh hoạt và bảo vệ môi trường xung quanh.",
+                "Chất lượng sản phẩm truyền thông số: ảnh, video, bài viết trên mạng xã hội.",
+                "Sự chỉn chu, đồng đều trong đội hình, nghi thức Đoàn - Đội.",
+                "Tinh thần và kết quả tham gia các hoạt động thể thao, vận động tập thể.",
+                "Hiệu quả công tác tuyên truyền, cổ động cho các hoạt động chung.",
+                "Sự gắn kết, hỗ trợ lẫn nhau và tinh thần fair-play giữa các thành viên.",
+                "Mức độ chấp hành nội quy, kỷ luật trong suốt chương trình.",
+                "Số lượng và chất lượng ý tưởng, sáng kiến đóng góp cho Đoàn phường."
+            ];
+
+            /* ===================== STATE ===================== */
+            let state = {
+                activityNames: DEFAULT_ACTIVITY_NAMES.slice(),
+                teams: [], // { soDoi, tenDoi, diem:[10], capNhatLuc, gameScore, gameTime }
+                isAdmin: false,
+                adminPassword: "",
+                sortMode: "total-desc",
+                searchQuery: "",
+                view: "table"
+            };
+
+            const $ = (sel, root) => (root || document).querySelector(sel);
+            const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+            /* ===================== UTIL ===================== */
+            function normalizeVN(str) {
+                return String(str || "")
+                    .toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                    .replace(/đ/g, "d");
+            }
+
+            function extractTeamNo(str) {
+                const m = String(str || "").match(/(\d+)/);
+                return m ? parseInt(m[1], 10) : null;
+            }
+
+            function showToast(msg, isErr) {
+                const el = $("#toast");
+                el.textContent = (isErr ? "⚠️ " : "✅ ") + msg;
+                el.classList.toggle("err", !!isErr);
+                el.classList.add("show");
+                clearTimeout(showToast._t);
+                showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+            }
+
+            /* ===================== CSV PARSER (đơn giản, hỗ trợ dấu ngoặc kép) ===================== */
+            function parseCSV(text) {
+                const rows = [];
+                let row = [], field = "", inQuotes = false;
+                for (let i = 0; i < text.length; i++) {
+                    const c = text[i];
+                    if (inQuotes) {
+                        if (c === '"') {
+                            if (text[i + 1] === '"') { field += '"'; i++; }
+                            else inQuotes = false;
+                        } else field += c;
+                    } else {
+                        if (c === '"') inQuotes = true;
+                        else if (c === ",") { row.push(field); field = ""; }
+                        else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+                        else if (c === "\r") { /* skip */ }
+                        else field += c;
+                    }
+                }
+                if (field.length || row.length) { row.push(field); rows.push(row); }
+                return rows.filter(r => r.length && r.some(c => c !== ""));
+            }
+
+            /* ===================== FETCH: điểm mini game từ Google Sheet công khai ===================== */
+            async function fetchGameScores() {
+                const url = "https://docs.google.com/spreadsheets/d/" + CONFIG.GAME_SHEET_ID + "/gviz/tq?tqx=out:csv";
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Không đọc được sheet điểm game (kiểm tra quyền chia sẻ 'Người xem').");
+                const text = await res.text();
+                const rows = parseCSV(text);
+                if (!rows.length) return {};
+                const header = rows[0].map(h => normalizeVN(h));
+                const idxTeam = header.findIndex(h => h.includes("ten doi") || h.includes("doi thi"));
+                const idxScore = header.findIndex(h => h.includes("diem"));
+                const idxTime = header.findIndex(h => h.includes("thoi gian"));
+                const idxTimestamp = 0; // cột A luôn là Timestamp của Google Form
+
+                const latestByTeam = {};
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const teamNo = extractTeamNo(r[idxTeam >= 0 ? idxTeam : 1]);
+                    if (!teamNo) continue;
+                    const ts = new Date(r[idxTimestamp]);
+                    const score = parseFloat(r[idxScore >= 0 ? idxScore : 3]) || 0;
+                    const finishTime = idxTime >= 0 ? r[idxTime] : "";
+                    const existing = latestByTeam[teamNo];
+                    if (!existing || (ts instanceof Date && !isNaN(ts) && ts > existing.ts)) {
+                        latestByTeam[teamNo] = { score, ts, finishTime };
+                    }
+                }
+                return latestByTeam;
+            }
+
+            /* ===================== FETCH: điểm 10 hoạt động từ Apps Script ===================== */
+            async function fetchActivityScores() {
+                if (!CONFIG.SCORES_API_URL || CONFIG.SCORES_API_URL.indexOf("PASTE_") === 0) {
+                    // Chưa cấu hình backend -> dùng dữ liệu mẫu toàn 0 để giao diện vẫn chạy được
+                    return {
+                        activityNames: DEFAULT_ACTIVITY_NAMES,
+                        teams: TEAMS.map((name, i) => ({
+                            soDoi: i + 1, tenDoi: name,
+                            diem: new Array(CONFIG.NUM_ACTIVITIES).fill(0), capNhatLuc: ""
+                        }))
+                    };
+                }
+                const res = await fetch(CONFIG.SCORES_API_URL);
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error || "Lỗi tải điểm hoạt động.");
+                return data;
+            }
+
+            /* ===================== LOAD ALL ===================== */
+            async function loadAll(showSpinner) {
+                const btn = $("#btn-refresh");
+                if (showSpinner) btn.classList.add("spinning");
+                try {
+                    const [activityData, gameScores] = await Promise.all([
+                        fetchActivityScores().catch(err => { showToast(err.message, true); return null; }),
+                        fetchGameScores().catch(err => { showToast(err.message, true); return {}; })
+                    ]);
+
+                    if (activityData) {
+                        state.activityNames = activityData.activityNames && activityData.activityNames.length
+                            ? activityData.activityNames : DEFAULT_ACTIVITY_NAMES;
+                        state.teams = activityData.teams.map(t => {
+                            const g = gameScores[t.soDoi] || null;
+                            return {
+                                soDoi: t.soDoi,
+                                tenDoi: t.tenDoi,
+                                diem: t.diem.map(v => Number(v) || 0),
+                                capNhatLuc: t.capNhatLuc,
+                                gameScore: g ? g.score : 0,
+                                gameTime: g ? g.finishTime : ""
+                            };
+                        });
+                    } else if (!state.teams.length) {
+                        state.teams = TEAMS.map((name, i) => {
+                            const g = gameScores[i + 1] || null;
+                            return {
+                                soDoi: i + 1, tenDoi: name,
+                                diem: new Array(CONFIG.NUM_ACTIVITIES).fill(0), capNhatLuc: "",
+                                gameScore: g ? g.score : 0, gameTime: g ? g.finishTime : ""
+                            };
+                        });
+                    } else {
+                        // giữ điểm hoạt động cũ, chỉ cập nhật điểm game
+                        state.teams.forEach(t => {
+                            const g = gameScores[t.soDoi] || null;
+                            t.gameScore = g ? g.score : t.gameScore;
+                            t.gameTime = g ? g.finishTime : t.gameTime;
+                        });
+                    }
+
+                    $("#last-update").textContent = "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN");
+                    render();
+                } finally {
+                    if (showSpinner) setTimeout(() => btn.classList.remove("spinning"), 400);
+                }
+            }
+
+            /* ===================== TÍNH TOÁN & SẮP XẾP ===================== */
+            function computeTotal(team) {
+                const sumActivities = team.diem.reduce((a, b) => a + (Number(b) || 0), 0);
+                return sumActivities + (Number(team.gameScore) || 0);
+            }
+
+            function getSortedFiltered() {
+                let list = state.teams.map(t => ({ ...t, total: computeTotal(t) }));
+                if (state.searchQuery) {
+                    const q = normalizeVN(state.searchQuery);
+                    list = list.filter(t => normalizeVN(t.tenDoi).includes(q) || String(t.soDoi).includes(q));
+                }
+                list.sort((a, b) => b.total - a.total || a.soDoi - b.soDoi);
+                return list;
+            }
+            function renderPodiumDots() {
+                const dotsWrap = $("#podium-dots");
+                if (!dotsWrap) return;
+                const count = $("#podium").children.length;
+                dotsWrap.innerHTML = "";
+                for (let i = 0; i < count; i++) {
+                    const d = document.createElement("span");
+                    d.className = "pd-dot" + (i === 0 ? " active" : "");
+                    dotsWrap.appendChild(d);
+                }
+            }
+
+            function setupPodiumScrollNav() {
+                const podium = $("#podium");
+                const dotsWrap = $("#podium-dots");
+                if (!podium) return;
+                $("#podium-arrow-left").addEventListener("click", () => podium.scrollBy({ left: -140, behavior: "smooth" }));
+                $("#podium-arrow-right").addEventListener("click", () => podium.scrollBy({ left: 140, behavior: "smooth" }));
+                podium.addEventListener("scroll", () => {
+                    if (!dotsWrap || !podium.children.length) return;
+                    const cardW = podium.scrollWidth / podium.children.length;
+                    const idx = Math.round(podium.scrollLeft / cardW);
+                    $$(".pd-dot", dotsWrap).forEach((d, i) => d.classList.toggle("active", i === idx));
+                }, { passive: true });
+            }
+
+            /* ===================== RENDER: PODIUM ===================== */
+            function renderPodium() {
+                const sorted = state.teams.map(t => ({ ...t, total: computeTotal(t) }))
+                    .sort((a, b) => b.total - a.total || a.soDoi - b.soDoi);
+                const top7 = sorted.slice(0, 7);
+                const medals = ["🥇", "🥈", "🥉", "🏅", "🎖️", "🏅", "🎖️"];
+                const podium = $("#podium");
+                podium.innerHTML = "";
+                top7.forEach((t, i) => {
+                    const badge = i < 7 ? medals[i] : "#" + (i + 1);
+                    const div = document.createElement("div");
+                    div.className = "podium-card rank-" + (i + 1);
+                    const descText = t.tenDoi.replace(/^Đội\s*\d+:\s*/, "");
+                    const descSizeClass = descText.length > 30 ? "desc-xl" : descText.length > 20 ? "desc-lg" : ""; // ← THÊM
+                    div.innerHTML =
+                        '<div class="podium-medal">' + badge + '</div>' +
+                        '<div class="podium-rank"></div>' +
+                        '<div class="podium-team-title">Đội ' + t.soDoi + '</div>' +
+                        '<div class="podium-team-desc ' + descSizeClass + '">' + descText + '</div>' + // ← thêm descSizeClass
+                        '<div class="podium-score mono">' + t.total + '</div>' +
+                        '<div class="podium-score-label">điểm</div>';
+                    podium.appendChild(div);
+                });
+                renderPodiumDots();
+            }
+
+            /* ===================== RENDER: TABLE HEAD ===================== */
+            function renderTableHead() {
+                const row = $("#table-head-row");
+                row.innerHTML = "";
+                const thRank = document.createElement("th");
+                thRank.textContent = "#";
+                row.appendChild(thRank);
+                const thTeam = document.createElement("th");
+                thTeam.style.textAlign = "left";
+                thTeam.textContent = "Đội thi";
+                row.appendChild(thTeam);
+
+                state.activityNames.forEach((name, idx) => {
+                    const th = document.createElement("th");
+                    th.className = "th-activity";
+                    const input = document.createElement("input");
+                    input.className = "activity-name-input";
+                    input.value = name;
+                    input.dataset.idx = idx;
+                    input.addEventListener("change", onActivityRename);
+                    input.title = "Tiêu chí " + (idx + 1);
+                    th.appendChild(input);
+                    row.appendChild(th);
+                });
+
+                const thGame = document.createElement("th");
+                thGame.innerHTML = "Điểm Game<br><span style='font-weight:400;text-transform:none;opacity:.6;'>(mini game)</span>";
+                row.appendChild(thGame);
+                const thTotal = document.createElement("th");
+                thTotal.textContent = "Tổng điểm";
+                row.appendChild(thTotal);
+            }
+
+            /* ===================== RENDER: TABLE BODY ===================== */
+            function renderTableBody() {
+                const tbody = $("#table-body");
+                const list = getSortedFiltered();
+                if (!list.length) {
+                    tbody.innerHTML = '<tr><td colspan="' + (4 + CONFIG.NUM_ACTIVITIES) + '" class="empty-note">Không tìm thấy đội phù hợp.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = "";
+                list.forEach((t, rank) => {
+                    const tr = document.createElement("tr");
+                    tr.className = "board-row" + (rank === 0 ? " row-top1" : "");
+                    tr.style.setProperty('--row-i', rank);
+
+                    const rankClass = rank === 0 ? "top1" : rank === 1 ? "top2" : rank === 2 ? "top3" : "";
+                    const tdRank = document.createElement("td");
+                    tdRank.className = "col-rank " + rankClass;
+                    tdRank.innerHTML = '<span class="rank-badge">' + (rank + 1) + '</span>';
+                    tr.appendChild(tdRank);
+
+                    const tdTeam = document.createElement("td");
+                    tdTeam.className = "col-team";
+                    tdTeam.innerHTML = '<span class="no">#' + t.soDoi + '</span>' + t.tenDoi.replace(/^Đội\s*\d+:\s*/, "");
+                    tr.appendChild(tdTeam);
+
+                    t.diem.forEach((val, idx) => {
+                        const td = document.createElement("td");
+                        const input = document.createElement("input");
+                        input.type = "number";
+                        input.className = "score-input";
+                        input.value = val;
+                        input.min = "0";
+                        input.dataset.soDoi = t.soDoi;
+                        input.dataset.idx = idx;
+                        input.addEventListener("change", onScoreChange);
+                        td.appendChild(input);
+                        tr.appendChild(td);
+                    });
+
+                    const tdGame = document.createElement("td");
+                    tdGame.className = "col-game";
+                    tdGame.innerHTML = (t.gameScore || 0) + (t.gameTime ? '<span class="game-time">⏱ ' + t.gameTime + '</span>' : "");
+                    tr.appendChild(tdGame);
+
+                    const tdTotal = document.createElement("td");
+                    tdTotal.className = "col-total";
+                    tdTotal.textContent = t.total;
+                    tr.appendChild(tdTotal);
+
+                    tbody.appendChild(tr);
+                });
+            }
+
+            /* ===================== RENDER: CARD VIEW ===================== */
+            function renderCardView() {
+                const list = getSortedFiltered();
+                const wrap = $("#card-list");
+                wrap.innerHTML = "";
+                if (!list.length) {
+                    wrap.innerHTML = '<div class="empty-note">Không tìm thấy đội phù hợp.</div>';
+                    return;
+                }
+                list.forEach((t, rank) => {
+                    const card = document.createElement("div");
+                    card.className = "rank-card";
+                    let itemsHtml = "";
+                    t.diem.forEach((val, idx) => {
+                        itemsHtml += '<div class="rc-item"><span class="rc-label">' + state.activityNames[idx] + '</span>' +
+                            '<input type="number" value="' + val + '" min="0" data-so-doi="' + t.soDoi + '" data-idx="' + idx + '"></div>';
+                    });
+                    itemsHtml += '<div class="rc-item"><span class="rc-label">🎮 Điểm Game</span>' +
+                        '<input type="number" value="' + (t.gameScore || 0) + '" disabled></div>';
+                    card.innerHTML =
+                        '<div class="rank-card-head">' +
+                        '<div class="rc-rank mono">#' + (rank + 1) + '</div>' +
+                        '<div class="rc-name">' + t.tenDoi + '</div>' +
+                        '<div class="rc-total">' + t.total + '</div>' +
+                        '</div>' +
+                        '<div class="rc-grid">' + itemsHtml + '</div>';
+                    wrap.appendChild(card);
+                });
+                $$('.rc-item input[data-so-doi]', wrap).forEach(inp => inp.addEventListener("change", onScoreChange));
+            }
+
+            function render() {
+                renderPodium();
+                renderTableHead();
+                renderTableBody();
+                renderCardView();
+                renderCriteria();
+            }
+
+            /* ===================== RENDER: CRITERIA PANEL ===================== */
+            function renderCriteria() {
+                const grid = $("#criteria-grid");
+                grid.innerHTML = "";
+                state.activityNames.forEach((name, idx) => {
+                    const div = document.createElement("div");
+                    div.className = "criteria-item";
+                    div.innerHTML = '<div class="ci-num">' + (idx + 1) + '</div>' +
+                        '<div class="ci-text"><strong>' + name + '</strong><br>' + (CRITERIA_DESC[idx] || "") + '</div>';
+                    grid.appendChild(div);
+                });
+                const gameDiv = document.createElement("div");
+                gameDiv.className = "criteria-item ci-game";
+                gameDiv.innerHTML = '<div class="ci-num">🎮</div>' +
+                    '<div class="ci-text"><strong>Điểm mini game tri thức số</strong><br>Điểm của lần chơi gần nhất trong thử thách quay bộ đề, tự động đồng bộ từ hệ thống game.</div>';
+                grid.appendChild(gameDiv);
+            }
+
+            /* ===================== ADMIN: LOGIN / LOGOUT ===================== */
+            function openLoginModal() {
+                $("#login-err").textContent = "";
+                $("#login-password").value = "";
+                $("#login-modal").classList.add("open");
+                setTimeout(() => $("#login-password").focus(), 50);
+            }
+            function closeLoginModal() { $("#login-modal").classList.remove("open"); }
+
+            async function submitLogin() {
+                const pass = $("#login-password").value.trim();
+                if (!pass) { $("#login-err").textContent = "Vui lòng nhập mật khẩu."; return; }
+
+                if (!CONFIG.SCORES_API_URL || CONFIG.SCORES_API_URL.indexOf("PASTE_") === 0) {
+                    $("#login-err").textContent = "Chưa cấu hình backend Apps Script (xem HUONG-DAN-CAI-DAT.md).";
+                    return;
+                }
+
+                $("#btn-login-submit").textContent = "Đang kiểm tra…";
+                try {
+                    const res = await fetch(CONFIG.SCORES_API_URL, {
+                        method: "POST",
+                        body: JSON.stringify({ action: "login", password: pass })
+                    });
+                    const data = await res.json();
+                    if (data.ok) {
+                        state.isAdmin = true;
+                        state.adminPassword = pass;
+                        sessionStorage.setItem("xh_admin_pass", pass);
+                        document.body.classList.add("is-admin");
+                        updateAdminBtn();
+                        closeLoginModal();
+                        showToast("Đăng nhập admin thành công.");
+                    } else {
+                        $("#login-err").textContent = data.error || "Sai mật khẩu.";
+                    }
+                } catch (err) {
+                    $("#login-err").textContent = "Không kết nối được máy chủ. Kiểm tra lại URL Apps Script.";
+                } finally {
+                    $("#btn-login-submit").textContent = "Đăng nhập";
+                }
+            }
+
+            function logout() {
+                state.isAdmin = false;
+                state.adminPassword = "";
+                sessionStorage.removeItem("xh_admin_pass");
+                document.body.classList.remove("is-admin");
+                updateAdminBtn();
+                showToast("Đã đăng xuất.");
+            }
+
+            function updateAdminBtn() {
+                const btn = $("#btn-admin-toggle");
+                if (state.isAdmin) {
+                    btn.classList.add("is-logged-in");
+                    btn.innerHTML = "🔓 <span>Admin</span>";
+                } else {
+                    btn.classList.remove("is-logged-in");
+                    btn.innerHTML = "🔒 <span>Admin</span>";
+                }
+            }
+
+            /* ===================== ADMIN: CẬP NHẬT ĐIỂM ===================== */
+            let saveTimer = null;
+            const pendingSaves = new Map();
+
+            function onScoreChange(e) {
+                if (!state.isAdmin) return;
+                const soDoi = Number(e.target.dataset.soDoi);
+                const idx = Number(e.target.dataset.idx);
+                const value = Number(e.target.value) || 0;
+
+                const team = state.teams.find(t => t.soDoi === soDoi);
+                if (!team) return;
+                team.diem[idx] = value;
+
+                render();
+                queueSave(soDoi, idx, value, e.target);
+            }
+
+            function queueSave(soDoi, idx, value, inputEl) {
+                const key = soDoi + "_" + idx;
+                pendingSaves.set(key, { soDoi, idx, value });
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(flushSaves, 500);
+            }
+
+            async function flushSaves() {
+                const entries = Array.from(pendingSaves.values());
+                pendingSaves.clear();
+                for (const entry of entries) {
+                    try {
+                        await fetch(CONFIG.SCORES_API_URL, {
+                            method: "POST",
+                            body: JSON.stringify({
+                                action: "updateScore",
+                                password: state.adminPassword,
+                                soDoi: entry.soDoi,
+                                activityIndex: entry.idx,
+                                value: entry.value
+                            })
+                        });
+                        showToast("Đã lưu điểm đội #" + entry.soDoi + ".");
+                    } catch (err) {
+                        showToast("Lưu điểm thất bại, thử lại.", true);
+                    }
+                }
+            }
+
+            async function onActivityRename(e) {
+                if (!state.isAdmin) { e.target.value = state.activityNames[e.target.dataset.idx]; return; }
+                const idx = Number(e.target.dataset.idx);
+                const name = e.target.value.trim() || ("Hoạt động " + (idx + 1));
+                state.activityNames[idx] = name;
+                render();
+                try {
+                    await fetch(CONFIG.SCORES_API_URL, {
+                        method: "POST",
+                        body: JSON.stringify({ action: "renameActivity", password: state.adminPassword, activityIndex: idx, name: name })
+                    });
+                    showToast("Đã đổi tên tiêu chí.");
+                } catch (err) {
+                    showToast("Không lưu được tên tiêu chí.", true);
+                }
+            }
+
+            /* =====================================================================
+             *  SÂN KHẤU CÔNG BỐ KẾT QUẢ — reveal đẳng cấp: confetti, nhạc nền, điều
+             *  hướng trái/phải, tạm dừng.
+             * ===================================================================== */
+            const REVEAL_INTERVAL_MS = 2800;
+            let revealTimer = null;
+            let revealQueue = [];      // thứ tự công bố: từ hạng thấp -> hạng 1 (cuối)
+            let revealIdx = 0;         // index của mục ĐÃ hiển thị gần nhất trong revealQueue
+            let revealPaused = false;
+            let revealFinished = false;
+
+            function getRankedList() {
+                return state.teams.map(t => ({ ...t, total: computeTotal(t) }))
+                    .sort((a, b) => b.total - a.total || a.soDoi - b.soDoi);
+            }
+
+            /* ---------- Confetti engine (canvas 2D) ---------- */
+            const confettiCanvas = document.getElementById("confetti-canvas");
+            const confettiCtx = confettiCanvas ? confettiCanvas.getContext("2d") : null;
+            let confettiParticles = [];
+            let confettiRunning = false;
+            const CONFETTI_COLORS = ["#FFD54A", "#FFE18A", "#23E6FF", "#6FC3FF", "#FF9F5A", "#EAF4FF"];
+
+            function resizeConfettiCanvas() {
+                if (!confettiCanvas) return;
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resizeConfettiCanvas);
+            resizeConfettiCanvas();
+
+            function spawnConfettiBurst(count, opts) {
+                opts = opts || {};
+                const W = confettiCanvas.width, H = confettiCanvas.height;
+                for (let i = 0; i < count; i++) {
+                    const fromTop = opts.fromTop !== false;
+                    confettiParticles.push({
+                        x: opts.originX != null ? opts.originX : Math.random() * W,
+                        y: fromTop ? -20 - Math.random() * 120 : H * 0.4 + (Math.random() - 0.5) * 60,
+                        vx: (Math.random() - 0.5) * (opts.spread || 3.2),
+                        vy: (opts.vy || 1.2) + Math.random() * (opts.vySpread || 2.6),
+                        r: 4 + Math.random() * 5,
+                        color: CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0],
+                        rotation: Math.random() * Math.PI * 2,
+                        vr: (Math.random() - 0.5) * 0.24,
+                        shape: Math.random() > 0.5 ? "rect" : "circle",
+                        life: 0,
+                        maxLife: 260 + Math.random() * 160,
+                        sway: Math.random() * Math.PI * 2
+                    });
+                }
+                if (confettiParticles.length > 900) {
+                    confettiParticles.splice(0, confettiParticles.length - 900);
+                }
+                if (!confettiRunning) {
+                    confettiRunning = true;
+                    requestAnimationFrame(confettiLoop);
+                }
+            }
+
+            function confettiLoop() {
+                if (!confettiCtx) return;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                confettiParticles.forEach(p => {
+                    p.life++;
+                    p.sway += 0.06;
+                    p.x += p.vx + Math.sin(p.sway) * 0.6;
+                    p.y += p.vy;
+                    p.vy += 0.012; // trọng lực nhẹ
+                    p.rotation += p.vr;
+
+                    const fadeStart = p.maxLife * 0.75;
+                    const alpha = p.life > fadeStart ? Math.max(0, 1 - (p.life - fadeStart) / (p.maxLife - fadeStart)) : 1;
+
+                    confettiCtx.save();
+                    confettiCtx.globalAlpha = alpha;
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate(p.rotation);
+                    confettiCtx.fillStyle = p.color;
+                    if (p.shape === "rect") {
+                        confettiCtx.fillRect(-p.r * 0.6, -p.r * 0.35, p.r * 1.2, p.r * 0.7);
+                    } else {
+                        confettiCtx.beginPath();
+                        confettiCtx.arc(0, 0, p.r * 0.5, 0, Math.PI * 2);
+                        confettiCtx.fill();
+                    }
+                    confettiCtx.restore();
+                });
+
+                confettiParticles = confettiParticles.filter(p =>
+                    p.life < p.maxLife && p.y < confettiCanvas.height + 40
+                );
+
+                if (confettiParticles.length > 0) {
+                    requestAnimationFrame(confettiLoop);
+                } else {
+                    confettiRunning = false;
+                    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                }
+            }
+
+            function clearConfetti() {
+                confettiParticles = [];
+                if (confettiCtx) confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+
+            function fireConfettiForRank(rank) {
+                if (rank === 1) {
+                    // Nhà vô địch: pháo hoa vàng bùng nổ nhiều đợt
+                    spawnConfettiBurst(160, { fromTop: true, spread: 4.2, vy: 1, vySpread: 3 });
+                    spawnConfettiBurst(90, { fromTop: false, originX: confettiCanvas.width * 0.5, spread: 9, vy: -6, vySpread: 3 });
+                    setTimeout(() => spawnConfettiBurst(70, { fromTop: false, originX: confettiCanvas.width * 0.2, spread: 7, vy: -5, vySpread: 3 }), 260);
+                    setTimeout(() => spawnConfettiBurst(70, { fromTop: false, originX: confettiCanvas.width * 0.8, spread: 7, vy: -5, vySpread: 3 }), 480);
+                    setTimeout(() => spawnConfettiBurst(90, { fromTop: true, spread: 4 }), 700);
+                } else if (rank <= 3) {
+                    spawnConfettiBurst(70, { fromTop: true, spread: 3 });
+                } else {
+                    spawnConfettiBurst(36, { fromTop: true, spread: 2.4 });
+                }
+            }
+
+            /* ---------- Nhạc nền ---------- */
+            const revealAudio = document.getElementById("reveal-audio");
+            let audioMuted = false;
+
+            function tryPlayAudio() {
+                if (!revealAudio || audioMuted) return;
+                revealAudio.volume = 0.55;
+                const p = revealAudio.play();
+                if (p && p.catch) {
+                    p.catch(() => {
+                        // Trình duyệt chặn autoplay — chờ người dùng bấm nút "Nhạc nền" hoặc tương tác với sân khấu
+                    });
+                }
+            }
+            function stopAudio() {
+                if (!revealAudio) return;
+                revealAudio.pause();
+                revealAudio.currentTime = 0;
+            }
+            function toggleMute() {
+                audioMuted = !audioMuted;
+                const btn = $("#reveal-mute");
+                const label = $("#reveal-mute-label");
+                if (audioMuted) {
+                    stopAudio();
+                    btn.classList.add("is-muted");
+                    btn.firstChild.textContent = "🔇 ";
+                    label.textContent = "Đã tắt";
+                } else {
+                    btn.classList.remove("is-muted");
+                    btn.firstChild.textContent = "🔊 ";
+                    label.textContent = "Nhạc nền";
+                    if (!revealFinished) tryPlayAudio();
+                }
+            }
+
+            /* ---------- Progress dots ---------- */
+            function renderProgressDots() {
+                const wrap = $("#reveal-progress");
+                if (!wrap) return;
+                wrap.innerHTML = "";
+                const total = revealQueue.length;
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement("span");
+                    dot.className = "rp-dot";
+                    if (i < revealIdx - 1) dot.classList.add("done");
+                    if (i === revealIdx - 1) dot.classList.add("current");
+                    wrap.appendChild(dot);
+                }
+            }
+
+            /* ---------- Mở / đóng sân khấu ---------- */
+            function openReveal() {
+                revealQueue = getRankedList().slice().reverse(); // hạng thấp -> hạng 1
+                revealIdx = 0;
+                revealPaused = false;
+                revealFinished = false;
+                clearConfetti();
+                $("#reveal-final").classList.remove("show");
+                $("#reveal-stage").style.display = "block";
+                $("#reveal-pause-label").textContent = "Tạm dừng";
+                $("#reveal-pause").querySelector("span") || null;
+                $("#reveal-overlay").classList.remove("is-champion", "champion-flash");
+                $("#reveal-overlay").classList.add("open");
+                audioMuted = false;
+                $("#reveal-mute").classList.remove("is-muted");
+                $("#reveal-mute-label").textContent = "Nhạc nền";
+                tryPlayAudio();
+                showRevealAt(0);
+                startRevealTimer();
+                updateArrowState();
+            }
+
+            function startRevealTimer() {
+                clearInterval(revealTimer);
+                revealTimer = setInterval(() => {
+                    if (revealIdx >= revealQueue.length) { clearInterval(revealTimer); showRevealFinal(); return; }
+                    showRevealAt(revealIdx);
+                }, REVEAL_INTERVAL_MS);
+            }
+
+            /* Hiển thị mục tại vị trí index trong revealQueue (0-based) */
+            function showRevealAt(idx) {
+                if (idx < 0) idx = 0;
+                if (idx >= revealQueue.length) { showRevealFinal(); return; }
+                revealFinished = false;
+                $("#reveal-final").classList.remove("show");
+                $("#reveal-stage").style.display = "block";
+
+                const team = revealQueue[idx];
+                const rank = revealQueue.length - idx;
+                const isChampion = rank === 1;
+                const overlay = $("#reveal-overlay");
+                overlay.classList.toggle("is-champion", isChampion);
+
+                const stage = $("#reveal-stage");
+                stage.classList.remove("reveal-stage"); void stage.offsetWidth; stage.classList.add("reveal-stage");
+                stage.innerHTML =
+                    (isChampion ? '<span class="reveal-crown">👑</span>' : '') +
+                    '<div class="reveal-rank-label">HẠNG</div>' +
+                    '<div class="reveal-rank-ring"><div class="reveal-rank-num' + (isChampion ? ' is-champion' : '') + '">' + rank + '</div></div>' +
+                    '<div class="reveal-team-name">' + team.tenDoi + '</div>' +
+                    '<div class="reveal-team-score">' + team.total + ' điểm</div>' +
+                    '<div class="reveal-hint">Bấm vào sân khấu, dùng phím ← → hoặc nút điều hướng</div>';
+
+                fireConfettiForRank(rank);
+
+                if (isChampion) {
+                    overlay.classList.remove("champion-flash");
+                    void overlay.offsetWidth;
+                    overlay.classList.add("champion-flash");
+                }
+
+                revealIdx = idx + 1;
+                renderProgressDots();
+                updateArrowState();
+            }
+
+            function updateArrowState() {
+                const prevBtn = $("#reveal-prev");
+                const nextBtn = $("#reveal-next");
+                if (prevBtn) prevBtn.disabled = revealIdx <= 1;
+                if (nextBtn) nextBtn.disabled = false; // next luôn cho phép nhảy tới màn tổng kết
+            }
+
+            function goNext() {
+                clearInterval(revealTimer);
+                if (revealIdx >= revealQueue.length) { showRevealFinal(); return; }
+                showRevealAt(revealIdx);
+                if (!revealPaused) startRevealTimer();
+            }
+
+            function goPrev() {
+                clearInterval(revealTimer);
+                revealFinished = false;
+                const targetIdx = Math.max(0, revealIdx - 2);
+                showRevealAt(targetIdx);
+                if (!revealPaused) startRevealTimer();
+            }
+
+            function showRevealFinal() {
+                clearInterval(revealTimer);
+                revealFinished = true;
+                $("#reveal-stage").style.display = "none";
+                let rowsHtml = "";
+                getRankedList().forEach((t, i) => {
+                    rowsHtml += '<div class="reveal-final-row' + (i === 0 ? ' rf-top1' : '') + '" style="animation-delay:' + (i * 0.05) + 's">' +
+                        '<span class="rf-rank mono">#' + (i + 1) + '</span>' +
+                        '<span class="rf-name">' + t.tenDoi + '</span><span class="rf-total mono">' + t.total + '</span></div>';
+                });
+                const final = $("#reveal-final");
+                final.innerHTML = '<h2>🏆 Kết quả chung cuộc — 13 đội thi</h2>' + rowsHtml +
+                    '<button class="reveal-final-replay" id="reveal-replay">↻ Xem lại từ đầu</button>';
+                final.classList.add("show");
+                $("#reveal-replay").addEventListener("click", () => {
+                    revealIdx = 0;
+                    revealFinished = false;
+                    clearConfetti();
+                    showRevealAt(0);
+                    if (!revealPaused) startRevealTimer();
+                });
+                spawnConfettiBurst(140, { fromTop: true, spread: 4.5 });
+            }
+
+            function closeReveal() {
+                clearInterval(revealTimer);
+                stopAudio();
+                clearConfetti();
+                $("#reveal-overlay").classList.remove("open", "is-champion", "champion-flash");
+            }
+
+            function toggleRevealPause() {
+                revealPaused = !revealPaused;
+                const btn = $("#reveal-pause");
+                if (revealPaused) {
+                    clearInterval(revealTimer);
+                    btn.innerHTML = "▶ <span>Tiếp tục</span>";
+                    if (revealAudio) revealAudio.pause();
+                } else {
+                    if (!revealFinished) startRevealTimer();
+                    btn.innerHTML = "⏸ <span>Tạm dừng</span>";
+                    if (!audioMuted && !revealFinished) tryPlayAudio();
+                }
+            }
+
+            /* ===================== VIEW TOGGLE ===================== */
+            function setView(view) {
+                state.view = view;
+                $$(".view-toggle button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+                $("#table-shell").classList.toggle("card-mode", view === "card");
+                $("#card-list").classList.toggle("active", view === "card");
+            }
+
+            /* ===================== EVENTS ===================== */
+            $("#btn-admin-toggle").addEventListener("click", () => {
+                if (state.isAdmin) logout(); else openLoginModal();
+            });
+            $("#btn-logout").addEventListener("click", logout);
+            $("#btn-login-cancel").addEventListener("click", closeLoginModal);
+            $("#btn-login-submit").addEventListener("click", submitLogin);
+            $("#login-password").addEventListener("keydown", e => { if (e.key === "Enter") submitLogin(); });
+            $("#login-modal").addEventListener("click", e => { if (e.target.id === "login-modal") closeLoginModal(); });
+
+            $("#btn-refresh").addEventListener("click", () => loadAll(true));
+            $("#search-input").addEventListener("input", e => { state.searchQuery = e.target.value; renderTableBody(); renderCardView(); });
+            $$(".view-toggle button").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+
+            $("#btn-reveal").addEventListener("click", openReveal);
+            $("#reveal-close").addEventListener("click", closeReveal);
+            $("#reveal-pause").addEventListener("click", toggleRevealPause);
+            $("#reveal-mute").addEventListener("click", toggleMute);
+            $("#reveal-next").addEventListener("click", goNext);
+            $("#reveal-prev").addEventListener("click", goPrev);
+            $("#reveal-stage").addEventListener("click", goNext);
+
+            document.addEventListener("keydown", (e) => {
+                if (!$("#reveal-overlay").classList.contains("open")) return;
+                if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goNext(); }
+                else if (e.key === "ArrowLeft") { e.preventDefault(); goPrev(); }
+                else if (e.key === "Escape") { closeReveal(); }
+                else if (e.key.toLowerCase() === "p") { toggleRevealPause(); }
+            });
+
+            /* Burger toggle — animated morphing */
+            const burgerBtn = $("#btn-burger");
+            const mobileMenu = $("#mobile-menu");
+            burgerBtn.addEventListener("click", () => {
+                const isOpen = mobileMenu.classList.toggle("open");
+                burgerBtn.classList.toggle("open", isOpen);
+                burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+
+            /* Close mobile menu when a link is clicked */
+            mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+                mobileMenu.classList.remove("open");
+                burgerBtn.classList.remove("open");
+                burgerBtn.setAttribute("aria-expanded", "false");
+            }));
+
+            /* Nav scroll effect */
+            const nav = document.querySelector("nav.top");
+            window.addEventListener("scroll", () => {
+                nav.classList.toggle("scrolled", window.scrollY > 20);
+            }, { passive: true });
+
+            /* ===================== INIT ===================== */
+            (function init() {
+                const savedPass = sessionStorage.getItem("xh_admin_pass");
+                if (savedPass) {
+                    // sẽ xác thực lại khi gọi API đầu tiên (login ngầm)
+                    state.adminPassword = savedPass;
+                    fetch(CONFIG.SCORES_API_URL || "", { method: "POST", body: JSON.stringify({ action: "login", password: savedPass }) })
+                        .then(r => r.json()).then(d => {
+                            if (d.ok) {
+                                state.isAdmin = true;
+                                document.body.classList.add("is-admin");
+                                updateAdminBtn();
+                            } else {
+                                sessionStorage.removeItem("xh_admin_pass");
+                            }
+                        }).catch(() => { });
+                }
+                setupPodiumScrollNav();
+                loadAll(false);
+                setInterval(() => loadAll(false), CONFIG.AUTO_REFRESH_MS);
+            })();
+        })();
+
+    </script>
+    <script type="module">
+        import { Renderer, Program, Mesh, Triangle } from 'https://esm.sh/ogl';
+
+        const MAX_COLORS = 8;
+        const hexToRGB = hex => {
+            const c = hex.replace('#', '').padEnd(6, '0');
+            return [parseInt(c.slice(0, 2), 16) / 255, parseInt(c.slice(2, 4), 16) / 255, parseInt(c.slice(4, 6), 16) / 255];
+        };
+        const prepColors = input => {
+            const base = (input && input.length ? input : ['#6FC3FF', '#23E6FF', '#FFD54A']).slice(0, MAX_COLORS);
+            const count = base.length;
+            const arr = [];
+            for (let i = 0; i < MAX_COLORS; i++) arr.push(hexToRGB(base[Math.min(i, base.length - 1)]));
+            const avg = [0, 0, 0];
+            for (let i = 0; i < count; i++) { avg[0] += arr[i][0]; avg[1] += arr[i][1]; avg[2] += arr[i][2]; }
+            avg[0] /= count; avg[1] /= count; avg[2] /= count;
+            return { arr, count, avg };
+        };
+
+        // --- Dán y nguyên 2 hằng số vertex và fragment từ file Lightfall.jsx của bạn vào đây ---
+        const vertex = `
+attribute vec2 position;
+attribute vec2 uv;
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position, 0.0, 1.0);
+}
+`;
+        const fragment = `
+precision highp float;
+
+uniform vec3  iResolution;
+uniform vec2  iMouse;
+uniform float iTime;
+
+uniform vec3  uColor0;
+uniform vec3  uColor1;
+uniform vec3  uColor2;
+uniform vec3  uColor3;
+uniform vec3  uColor4;
+uniform vec3  uColor5;
+uniform vec3  uColor6;
+uniform vec3  uColor7;
+uniform int   uColorCount;
+
+uniform vec3  uBgColor;
+uniform vec3  uMouseColor;
+uniform float uSpeed;
+uniform int   uStreakCount;
+uniform float uStreakWidth;
+uniform float uStreakLength;
+uniform float uGlow;
+uniform float uDensity;
+uniform float uTwinkle;
+uniform float uZoom;
+uniform float uBgGlow;
+uniform float uOpacity;
+uniform float uMouseEnabled;
+uniform float uMouseStrength;
+uniform float uMouseRadius;
+
+varying vec2 vUv;
+
+vec3 palette(float h) {
+  int count = uColorCount;
+  if (count < 1) count = 1;
+  int idx = int(floor(clamp(h, 0.0, 0.999999) * float(count)));
+  if (idx <= 0) return uColor0;
+  if (idx == 1) return uColor1;
+  if (idx == 2) return uColor2;
+  if (idx == 3) return uColor3;
+  if (idx == 4) return uColor4;
+  if (idx == 5) return uColor5;
+  if (idx == 6) return uColor6;
+  return uColor7;
+}
+
+vec3 tanhv(vec3 x) {
+  vec3 e = exp(-2.0 * x);
+  return (1.0 - e) / (1.0 + e);
+}
+
+vec2 sceneC(vec2 frag, vec2 r) {
+  vec2 P = (frag + frag - r) / r.x;
+  float z = 0.0;
+  float d = 1e3;
+  vec4 O = vec4(0.0);
+  for (int k = 0; k < 39; k++) {
+    if (d <= 1e-4) break;
+    O = z * normalize(vec4(P, uZoom, 0.0)) - vec4(0.0, 4.0, 1.0, 0.0) / 4.5;
+    d = 1.0 - sqrt(length(O * O));
+    z += d;
+  }
+  return vec2(O.x, atan(O.z, O.y));
+}
+
+void mainImage(out vec4 o, vec2 C) {
+  vec2 r = iResolution.xy;
+  vec2 uv0 = (C + C - r) / r.x;
+  float T = 0.1 * iTime * uSpeed + 9.0;
+  float angRings = max(1.0, floor(6.28318530718 * max(uDensity, 0.05) + 0.5));
+  vec2 Y = vec2(5e-3, 6.28318530718 / angRings);
+
+  vec2 c0 = sceneC(C, r);
+  vec2 cdx = sceneC(C + vec2(1.0, 0.0), r);
+  vec2 cdy = sceneC(C + vec2(0.0, 1.0), r);
+  vec2 dCx = cdx - c0;
+  vec2 dCy = cdy - c0;
+  dCx.y -= 6.28318530718 * floor(dCx.y / 6.28318530718 + 0.5);
+  dCy.y -= 6.28318530718 * floor(dCy.y / 6.28318530718 + 0.5);
+  vec2 fw = abs(dCx) + abs(dCy);
+  C = c0;
+
+  vec2 P = vec2(2.0, 1.0) * uv0 - (r / r.x) * vec2(0.0, 1.0);
+  vec4 O = vec4(uBgColor * 90.0 * uBgGlow / (1e3 * dot(P, P) + 6.0), 0.0);
+
+  float mGlow = 0.0;
+  if (uMouseEnabled > 0.5) {
+    vec2 mN = (iMouse + iMouse - r) / r.x;
+    float md = length(uv0 - mN);
+    mGlow = exp(-md * md / max(uMouseRadius * uMouseRadius, 1e-4)) * uMouseStrength;
+    O.rgb += uMouseColor * mGlow * 0.25;
+  }
+
+  float zr = 5e-4 * uStreakWidth;
+  vec2 rr = vec2(max(length(fw), 1e-5));
+  float tail = 19.0 / max(uStreakLength, 0.05);
+
+  for (int m = 0; m < 16; m++) {
+    if (m >= uStreakCount) break;
+    float jf = float(m) + 1.0;
+    float ic = fract(sin(dot(vec2(jf, floor(C.x / Y.x + 0.5)), vec2(7.0, 11.0)) * 73.0));
+    vec2 Pp = C - (T + T * ic) * vec2(0.0, 1.0);
+    Pp -= floor(Pp / Y + 0.5) * Y;
+    float h = fract(8663.0 * ic);
+    vec3 col = palette(h);
+    float weight = mix(1.5, 1.0 + sin(T + 7.0 * h + 4.0), uTwinkle);
+    weight *= (1.0 + mGlow * 2.0);
+    vec2 inner = vec2(length(max(Pp, vec2(-1.0, 0.0))), length(Pp) - zr) - zr;
+    vec2 sm = vec2(1.0) - smoothstep(-rr, rr, inner);
+    O.rgb += dot(sm, vec2(exp(tail * Pp.y), 3.0)) * col * weight;
+    C.x += Y.x / 8.0;
+  }
+
+  vec3 colr = sqrt(tanhv(max(O.rgb * uGlow - vec3(0.04, 0.08, 0.02), 0.0)));
+  o = vec4(colr, uOpacity);
+}
+
+void main() {
+  vec4 color;
+  mainImage(color, vUv * iResolution.xy);
+  gl_FragColor = color;
+}
+`;
+
+
+        function mountLightfall(container, opts) {
+            const renderer = new Renderer({ dpr: Math.min(window.devicePixelRatio || 1, 1.5), alpha: true, antialias: true });
+            const gl = renderer.gl;
+            const canvas = gl.canvas;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            container.appendChild(canvas);
+
+            const { arr, count, avg } = prepColors(opts.colors);
+            const uniforms = {
+                iResolution: { value: [gl.drawingBufferWidth, gl.drawingBufferHeight, 1] },
+                iMouse: { value: [0, 0] },
+                iTime: { value: 0 },
+                uColor0: { value: arr[0] }, uColor1: { value: arr[1] }, uColor2: { value: arr[2] }, uColor3: { value: arr[3] },
+                uColor4: { value: arr[4] }, uColor5: { value: arr[5] }, uColor6: { value: arr[6] }, uColor7: { value: arr[7] },
+                uColorCount: { value: count },
+                uBgColor: { value: hexToRGB(opts.backgroundColor) },
+                uMouseColor: { value: avg },
+                uSpeed: { value: opts.speed }, uStreakCount: { value: opts.streakCount }, uStreakWidth: { value: opts.streakWidth },
+                uStreakLength: { value: opts.streakLength }, uGlow: { value: opts.glow }, uDensity: { value: opts.density },
+                uTwinkle: { value: opts.twinkle }, uZoom: { value: opts.zoom }, uBgGlow: { value: opts.backgroundGlow },
+                uOpacity: { value: opts.opacity }, uMouseEnabled: { value: opts.mouseInteraction ? 1 : 0 },
+                uMouseStrength: { value: opts.mouseStrength }, uMouseRadius: { value: opts.mouseRadius }
+            };
+
+            const program = new Program(gl, { vertex, fragment, uniforms });
+            const geometry = new Triangle(gl);
+            const mesh = new Mesh(gl, { geometry, program });
+
+            function resize() {
+                const rect = container.getBoundingClientRect();
+                renderer.setSize(rect.width, rect.height);
+                uniforms.iResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight, 1];
+            }
+            resize();
+            new ResizeObserver(resize).observe(container);
+
+            let mouseTarget = [0, 0], lastTime = 0;
+            if (opts.mouseInteraction) {
+                window.addEventListener('pointermove', e => {
+                    const rect = canvas.getBoundingClientRect();
+                    const scale = renderer.dpr || 1;
+                    mouseTarget = [(e.clientX - rect.left) * scale, (rect.height - (e.clientY - rect.top)) * scale];
+                });
+            }
+
+            function loop(t) {
+                requestAnimationFrame(loop);
+                uniforms.iTime.value = t * 0.001;
+                if (!lastTime) lastTime = t;
+                const dt = (t - lastTime) / 1000; lastTime = t;
+                const factor = Math.min(1, 1 - Math.exp(-dt / (opts.mouseDampening || 0.15)));
+                const cur = uniforms.iMouse.value;
+                cur[0] += (mouseTarget[0] - cur[0]) * factor;
+                cur[1] += (mouseTarget[1] - cur[1]) * factor;
+                renderer.render({ scene: mesh });
+            }
+            requestAnimationFrame(loop);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const el = document.getElementById('lightfall-bg');
+            if (el) {
+                mountLightfall(el, {
+                    colors: ['#6FC3FF', '#23E6FF', '#FFD54A'], // đổi theo tông web nếu muốn, mặc định lấy tông web hiện tại
+                    backgroundColor: '#030B1C',
+                    speed: 0.5, streakCount: 3, streakWidth: 1, streakLength: 1.2,
+                    glow: 1, density: 0.6, twinkle: 1, zoom: 3, backgroundGlow: 0.4, opacity: 0.85,
+                    mouseInteraction: true, mouseStrength: 0.5, mouseRadius: 1, mouseDampening: 0.15
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

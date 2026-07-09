@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <title>Team Building Mùa Hè 2026 — Kết Nối Sáng Tạo, Bứt Phá Số | Đoàn Phường Xuân Hương, Đà Lạt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Hyperspeed hero background: three.js + postprocessing qua CDN ESM -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://esm.sh/three@0.160.0",
+            "postprocessing": "https://esm.sh/postprocessing@6.35.4?deps=three@0.160.0&external=three"
+        }
+    }
+    </script>
+    <style>
+        :root {
+            --bg-0: #030B1C;
+            --bg-1: #061633;
+            --bg-2: #0A2350;
+            --blue: #2F6FED;
+            --blue-light: #6FC3FF;
+            --cyan: #23E6FF;
+            --gold: #FFD54A;
+            --gold-light: #FFE18A;
+            --cream: #EAF4FF;
+            --success: #33D17A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #061633 0%, #030B1C 60%);
+            background-attachment: fixed;
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(111, 195, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(111, 195, 255, 0.05) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+        }
+
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== NAV — Premium sticky, gold accent ========== */
+        nav.top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px) saturate(1.6);
+            -webkit-backdrop-filter: blur(20px) saturate(1.6);
+            background: rgba(3,11,28,0.82);
+            border-bottom: 1px solid rgba(255,213,74,0.15);
+            box-shadow: 0 2px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,213,74,0.08) inset;
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+
+        nav.top.scrolled {
+            background: rgba(3,11,28,0.97);
+            box-shadow: 0 4px 32px rgba(0,0,0,0.7), 0 1px 0 rgba(255,213,74,0.15) inset;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 9px;
+            border: 1.5px solid rgba(255,213,74,0.28);
+            box-shadow: 0 0 10px rgba(255,213,74,0.18);
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-text {
+            line-height: 1.25;
+        }
+
+        .brand-text .l1 {
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            color: var(--cream);
+        }
+
+        .brand-text .l2 {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.85;
+        }
+
+        .nav-cta {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: .3px;
+            color: #04142E;
+            background: linear-gradient(135deg, var(--cyan), var(--blue) 70%);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(47,111,237,.35);
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 12px 28px rgba(35,230,255,.32);
+        }
+
+        /* ---------- NAV LINKS ---------- */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            color: rgba(234,244,255,0.68);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            position: relative;
+            transition: color .2s ease, background .2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            border-radius: 1px;
+            background: var(--gold);
+            transition: transform .22s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--cream);
+            background: rgba(255,213,74,0.07);
+        }
+
+        .nav-links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-links a.active {
+            color: #04142E;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, #e8ac1e 100%);
+            box-shadow: 0 4px 14px rgba(255,213,74,0.3);
+        }
+
+        .nav-links a.active::after {
+            display: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Burger */
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(255,213,74,0.28);
+            background: rgba(255,213,74,0.06);
+            cursor: pointer;
+            padding: 0;
+            transition: background .2s ease, border-color .2s ease;
+            flex-shrink: 0;
+        }
+
+        .burger:hover {
+            background: rgba(255,213,74,0.12);
+            border-color: rgba(255,213,74,0.5);
+        }
+
+        .burger-line {
+            display: block;
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--cream);
+            transition: transform .3s cubic-bezier(.4,0,.2,1), opacity .25s ease, width .3s ease;
+            transform-origin: center;
+        }
+
+        /* X animation: gap=5px → 2 lines span (5px + 2px/2 + 2px/2) = 7px total */
+        .burger.open .burger-line:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+        .burger.open .burger-line:nth-child(2) {
+            opacity: 0;
+            width: 0;
+        }
+        .burger.open .burger-line:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile menu — fixed overlay, slides from top */
+        .mobile-menu {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height .4s cubic-bezier(.4,0,.2,1), padding .3s ease, opacity .3s ease;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 0 16px;
+            background: rgba(3,11,28,0.97);
+            border-bottom: 1px solid rgba(255,213,74,0.12);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            position: sticky;
+            top: 69px;
+            z-index: 99;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+            padding: 10px 16px 18px;
+            opacity: 1;
+        }
+
+        .mobile-menu a {
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            color: rgba(234,244,255,0.78);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background .18s ease, color .18s ease, transform .15s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255,213,74,0.08);
+            color: var(--cream);
+            transform: translateX(4px);
+        }
+
+        .mobile-menu a.active {
+            background: rgba(255,213,74,0.13);
+            color: var(--gold);
+            box-shadow: inset 3px 0 0 var(--gold);
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            /* Hide CTA text on very small screens to save space */
+            .nav-cta .full {
+                display: none;
+            }
+
+            nav.top {
+                padding: 12px 16px;
+            }
+        }
+
+        /* ---------- Scoreboard CTA banner ---------- */
+        .board-banner {
+            position: relative;
+            border-radius: 24px;
+            padding: 40px 28px;
+            text-align: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(255, 213, 74, 0.14), transparent 55%),
+                radial-gradient(circle at 15% 85%, rgba(35, 230, 255, 0.12), transparent 55%),
+                linear-gradient(160deg, rgba(10, 35, 80, 0.7) 0%, rgba(3, 11, 28, 0.92) 100%);
+            border: 1.5px solid rgba(255, 213, 74, 0.3);
+            box-shadow: 0 24px 60px rgba(0, 8, 26, 0.5);
+            margin-bottom: 24px;
+        }
+
+        .board-banner .game-badge {
+            background: rgba(255, 213, 74, 0.1);
+            border-color: rgba(255, 213, 74, 0.4);
+        }
+
+        .board-mini-stats {
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+            flex-wrap: wrap;
+            margin: 22px 0 28px;
+        }
+
+        .board-mini-stat {
+            text-align: center;
+        }
+
+        .board-mini-stat .num {
+            font-family: 'Space Mono', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .board-mini-stat .lbl {
+            font-size: 11px;
+            color: rgba(234, 244, 255, 0.55);
+            margin-top: 2px;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            z-index: 2;
+            padding: 0 0 40px;
+            text-align: center;
+            overflow: hidden;
+            border-radius: 0 0 32px 32px;
+        }
+
+        /* ---------- Hyperspeed background ---------- */
+        .hero-hyperspeed-shell {
+            position: relative;
+            width: 100%;
+            height: clamp(300px, 46vw, 480px);
+            margin-bottom: -1px;
+        }
+
+        #lights {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: var(--bg-0);
+        }
+
+        #lights canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .hero-hyperspeed-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(3, 11, 28, 0.05) 0%, rgba(3, 11, 28, 0.35) 55%, var(--bg-0) 96%),
+                radial-gradient(circle at 50% 35%, rgba(3, 11, 28, 0) 0%, rgba(3, 11, 28, 0.45) 100%);
+        }
+
+        .hero-hyperspeed-content {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hero-fallback-note {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: .5px;
+            color: rgba(234, 244, 255, 0.3);
+            z-index: 2;
+        }
+
+        .hero-below {
+            position: relative;
+            z-index: 2;
+            padding-top: 40px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            background: rgba(35, 230, 255, .08);
+            border: 1px solid rgba(35, 230, 255, .3);
+            padding: 8px 18px;
+            border-radius: 999px;
+            margin-bottom: 26px;
+        }
+
+        .eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        h1.hero-title {
+            font-size: clamp(32px, 6.4vw, 58px);
+            font-weight: 900;
+            line-height: 1.14;
+            letter-spacing: -0.5px;
+            margin-bottom: 22px;
+            color: var(--cream);
+        }
+
+        h1.hero-title .accent {
+            background: linear-gradient(100deg, var(--cyan) 10%, var(--blue-light) 45%, var(--gold) 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .hero-sub {
+            max-width: 620px;
+            margin: 0 auto 36px;
+            font-size: clamp(14.5px, 2vw, 17px);
+            line-height: 1.65;
+            color: rgba(234, 244, 255, 0.72);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 54px;
+        }
+
+        .btn-primary {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 15.5px;
+            letter-spacing: .2px;
+            color: #04142E;
+            background: linear-gradient(135deg, var(--cyan), var(--blue) 70%);
+            border: none;
+            padding: 16px 30px;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(47, 111, 237, .4);
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 16px 36px rgba(35, 230, 255, .38);
+        }
+
+        .btn-primary .ico {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(4, 20, 46, .16);
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .btn-secondary {
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--cyan);
+            background: transparent;
+            border: 1.5px solid rgba(35, 230, 255, .4);
+            padding: 15.5px 26px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all .18s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(35, 230, 255, .08);
+            border-color: rgba(35, 230, 255, .7);
+        }
+
+        /* ---------- Stat strip ---------- */
+        .stat-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 0 auto 70px;
+            max-width: 900px;
+        }
+
+        .stat-card {
+            background: linear-gradient(180deg, rgba(6, 22, 51, 0.55) 0%, rgba(3, 11, 28, 0.7) 100%);
+            border: 1.5px solid rgba(35, 230, 255, 0.2);
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            backdrop-filter: blur(14px);
+        }
+
+        .stat-num {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(20px, 3.2vw, 27px);
+            font-weight: 700;
+            color: var(--cyan);
+            text-shadow: 0 0 16px rgba(35, 230, 255, .4);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(234, 244, 255, 0.6);
+            margin-top: 4px;
+            letter-spacing: .3px;
+            line-height: 1.3;
+        }
+
+        /* ---------- Section shared ---------- */
+        .section {
+            position: relative;
+            z-index: 2;
+            padding: 20px 0 74px;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 40px;
+        }
+
+        .section-eyebrow {
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: clamp(24px, 3.6vw, 32px);
+            font-weight: 900;
+            color: var(--cream);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            font-size: 14.5px;
+            color: rgba(234, 244, 255, 0.65);
+            line-height: 1.6;
+        }
+
+        /* ---------- Pillars ---------- */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .pillar {
+            background: linear-gradient(160deg, rgba(6, 22, 51, 0.6) 0%, rgba(3, 11, 28, 0.78) 100%);
+            border: 1.5px solid rgba(47, 111, 237, 0.3);
+            border-radius: 18px;
+            padding: 26px 20px;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .pillar:hover {
+            transform: translateY(-6px);
+            border-color: rgba(35, 230, 255, 0.55);
+            box-shadow: 0 16px 34px rgba(35, 230, 255, 0.14);
+        }
+
+        .pillar-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .pillar-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            background: rgba(35, 230, 255, 0.1);
+            border: 1px solid rgba(35, 230, 255, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .pillar h3 {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--cream);
+            margin-bottom: 8px;
+        }
+
+        .pillar p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: rgba(234, 244, 255, 0.62);
+        }
+
+        /* ---------- Padlet section — Premium redesign ---------- */
+        .padlet-shell {
+            position: relative;
+        }
+
+        /* Decorative glow orbs */
+        .padlet-shell::before,
+        .padlet-shell::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(60px);
+        }
+        .padlet-shell::before {
+            width: 360px; height: 360px;
+            background: radial-gradient(circle, rgba(35,230,255,0.18), transparent 70%);
+            top: -80px; left: -80px;
+        }
+        .padlet-shell::after {
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(255,213,74,0.14), transparent 70%);
+            bottom: -60px; right: -60px;
+        }
+
+        /* Tab switcher */
+        .padlet-tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .padlet-tab {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            color: rgba(234,244,255,0.6);
+            background: rgba(6,22,51,0.6);
+            border: 1.5px solid rgba(35,230,255,0.18);
+            border-radius: 999px;
+            padding: 9px 20px;
+            cursor: pointer;
+            transition: all .22s ease;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+        .padlet-tab:hover {
+            color: var(--cream);
+            border-color: rgba(35,230,255,0.45);
+            background: rgba(35,230,255,0.07);
+        }
+        .padlet-tab.active {
+            color: #04142E;
+            background: linear-gradient(135deg, var(--cyan), var(--blue) 80%);
+            border-color: transparent;
+            box-shadow: 0 6px 20px rgba(35,230,255,0.35);
+        }
+        .padlet-tab .tab-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.7;
+        }
+
+        /* Card wrapper */
+        .padlet-card {
+            position: relative;
+            z-index: 1;
+            border-radius: 24px;
+            padding: 14px;
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(6,22,51,0.7) 0%, rgba(3,11,28,0.88) 100%);
+            border: 1.5px solid rgba(35,230,255,0.22);
+            box-shadow:
+                0 24px 60px rgba(0,10,30,0.55),
+                0 0 0 1px rgba(255,213,74,0.04) inset,
+                0 0 50px rgba(35,230,255,0.06);
+            transition: box-shadow .3s ease;
+        }
+        .padlet-card:hover {
+            box-shadow:
+                0 28px 70px rgba(0,10,30,0.65),
+                0 0 0 1px rgba(35,230,255,0.08) inset,
+                0 0 60px rgba(35,230,255,0.1);
+        }
+
+        /* Animated glow border top */
+        .padlet-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), var(--cyan), transparent);
+            background-size: 200% 100%;
+            animation: padlet-shimmer 3s linear infinite;
+            pointer-events: none;
+            z-index: 3;
+        }
+        @keyframes padlet-shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Title bar (mac-style) */
+        .padlet-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px 14px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: rgba(234,244,255,0.45);
+            letter-spacing: .5px;
+        }
+        .padlet-bar .led {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px currentColor;
+        }
+        .led.red   { background: #FF5C5C; color: #FF5C5C; }
+        .led.gold  { background: var(--gold); color: var(--gold); }
+        .led.green { background: var(--success); color: var(--success); }
+
+        /* iframe panels */
+        .padlet-panels {
+            position: relative;
+        }
+        .padlet-panel {
+            display: none;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #F4F4F4;
+        }
+        .padlet-panel.active { display: block; }
+        .padlet-panel iframe {
+            width: 100%;
+            display: block;
+            border: 0;
+        }
+        .padlet-panel--board iframe  { height: 608px; }
+        .padlet-panel--preview iframe { height: 352px; }
+        .padlet-panel--slideshow iframe { height: 480px; }
+
+        /* CTA button below card */
+        .padlet-cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-padlet {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            color: #04142E;
+            background: linear-gradient(135deg, var(--cyan) 0%, var(--blue) 60%, #1a54d4 100%);
+            border: none;
+            padding: 15px 32px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(35,230,255,0.35), 0 2px 8px rgba(0,0,0,0.3);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+        }
+        .btn-padlet::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transform: skewX(-20deg);
+            animation: btn-shine 2.8s ease infinite;
+        }
+        @keyframes btn-shine {
+            0%   { left: -100%; }
+            60%  { left: 140%; }
+            100% { left: 140%; }
+        }
+        .btn-padlet:hover {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.08);
+            box-shadow: 0 16px 38px rgba(35,230,255,0.45), 0 4px 12px rgba(0,0,0,0.35);
+        }
+        .btn-padlet .btn-ico {
+            width: 26px; height: 26px;
+            background: rgba(4,20,46,0.18);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .btn-padlet-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: rgba(234,244,255,0.72);
+            background: rgba(35,230,255,0.05);
+            border: 1.5px solid rgba(35,230,255,0.28);
+            padding: 14px 24px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all .2s ease;
+        }
+        .btn-padlet-ghost:hover {
+            background: rgba(35,230,255,0.1);
+            border-color: rgba(35,230,255,0.55);
+            color: var(--cream);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .padlet-panel--board iframe  { height: 460px; }
+            .padlet-panel--preview iframe { height: 280px; }
+            .padlet-panel--slideshow iframe { height: 340px; }
+        }
+
+        /* ---------- Game CTA banner ---------- */
+        .game-banner {
+            position: relative;
+            border-radius: 24px;
+            padding: 46px 30px;
+            text-align: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(35, 230, 255, 0.16), transparent 55%),
+                radial-gradient(circle at 85% 80%, rgba(255, 213, 74, 0.12), transparent 55%),
+                linear-gradient(160deg, rgba(10, 35, 80, 0.75) 0%, rgba(3, 11, 28, 0.92) 100%);
+            border: 1.5px solid rgba(35, 230, 255, 0.32);
+            box-shadow: 0 24px 60px rgba(0, 8, 26, 0.55), 0 0 50px rgba(35, 230, 255, 0.1);
+        }
+
+        .game-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(111, 195, 255, 0.18) 1px, transparent 1px);
+            background-size: 20px 20px;
+            mask-image: radial-gradient(circle at 50% 40%, black, transparent 70%);
+            pointer-events: none;
+        }
+
+        .game-banner-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(255, 213, 74, 0.1);
+            border: 1px solid rgba(255, 213, 74, 0.4);
+            padding: 8px 18px;
+            border-radius: 999px;
+            margin-bottom: 22px;
+        }
+
+        .game-banner h2 {
+            font-size: clamp(24px, 4vw, 34px);
+            font-weight: 900;
+            color: var(--cream);
+            margin-bottom: 14px;
+            line-height: 1.25;
+        }
+
+        .game-banner p {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            font-size: 14.5px;
+            color: rgba(234, 244, 255, 0.68);
+            line-height: 1.65;
+        }
+
+        .game-steps {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .game-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: rgba(234, 244, 255, 0.65);
+        }
+
+        .game-step .num {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(35, 230, 255, 0.14);
+            border: 1px solid rgba(35, 230, 255, 0.4);
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+        }
+
+        .btn-play {
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: .3px;
+            color: #04142E;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold) 60%, #E8AC1E 100%);
+            border: none;
+            padding: 19px 44px;
+            border-radius: 16px;
+            cursor: pointer;
+            box-shadow: 0 16px 36px rgba(255, 213, 74, 0.35);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-play:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 44px rgba(255, 213, 74, 0.45);
+            filter: brightness(1.04);
+        }
+
+        .btn-play .arrow {
+            transition: transform .2s ease;
+        }
+
+        .btn-play:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 30px 20px 50px;
+            font-size: 12px;
+            color: rgba(234, 244, 255, 0.35);
+            letter-spacing: .3px;
+        }
+
+        footer .fline {
+            width: 60px;
+            height: 1px;
+            background: rgba(35, 230, 255, 0.3);
+            margin: 0 auto 18px;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .pillars {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 560px) {
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .padlet-frame-wrap iframe {
+                height: 520px;
+            }
+
+            .hero-hyperspeed-shell {
+                height: 360px;
+            }
+
+            .hero-fallback-note {
+                display: none;
+            }
+
+            .nav-cta span.full {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #lights {
+                display: none;
+            }
+
+            .hero-hyperspeed-shell {
+                background: radial-gradient(circle at 50% 30%, #0A2350 0%, #030B1C 75%);
+            }
+        }
+
+        /* Định dạng khung chứa nổi lên trên nền hiệu ứng Three.js */
+        .teams-container {
+            position: relative;
+            z-index: 10;
+            /* Đảm bảo lớp này nằm trên canvas WebGL */
+            max-width: 1200px;
+            margin: 100px auto 40px auto;
+            /* Cách top 100px để chừa chỗ cho Navbar */
+            padding: 20px;
+            font-family: sans-serif;
+        }
+
+        /* Tiêu đề chính */
+        .teams-title {
+            text-align: center;
+            color: #00f2fe;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Bố cục lưới chia làm 2 hoặc 3 cột tùy màn hình */
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 15px;
+        }
+
+        /* Từng ô đội thi dạng kính mờ (Glassmorphism) */
+        .team-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hiệu ứng phát sáng khi di chuột vào ô */
+        .team-card:hover {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: rgba(0, 242, 254, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2);
+        }
+
+        /* Số thứ tự màu neon */
+        .team-no {
+            font-weight: bold;
+            color: #00f2fe;
+            background: rgba(0, 242, 254, 0.15);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Chữ tên liên quân */
+        .team-card p {
+            margin: 0;
+            color: #e0e0ea;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Khung chứa đồng hồ */
+        .countdown-section {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            margin: 120px auto 20px auto;
+            /* Đẩy xuống để không đè lên navbar */
+            padding: 25px;
+            text-align: center;
+            background: rgba(10, 10, 25, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 242, 254, 0.05);
+        }
+
+        .countdown-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            color: #888899;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        /* Bố cục các khối số */
+        #cyber-countdown {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+        }
+
+        /* Số điện tử phát sáng */
+        .time-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #00f2fe;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.8), 0 0 30px rgba(0, 242, 254, 0.4);
+            line-height: 1;
+        }
+
+        /* Dấu hai chấm nhấp nháy */
+        .time-divider {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            color: #00f2fe;
+            text-shadow: 0 0 12px rgba(0, 242, 254, 0.8);
+            margin-bottom: 20px;
+            animation: blink 1s infinite;
+        }
+
+        .time-label {
+            font-size: 10px;
+            color: #a0a0b0;
+            letter-spacing: 1.5px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* Chữ thông báo khi sự kiện bắt đầu */
+        .event-started {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse-text 2s infinite alternate;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes pulse-text {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.5));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 15px rgba(255, 0, 127, 0.8));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <nav class="top">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="image/logo_Doan.webp" alt=" logo">
+            </div>
+            <div class="brand-text">
+                <div class="l1">Đoàn TNCS Hồ Chí Minh</div>
+                <div class="l2">Phường Xuân Hương · Đà Lạt</div>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#top" class="active">Trang chủ</a></li>
+            <li><a href="#pillars">Định hướng</a></li>
+            <li><a href="#teams">13 đội thi</a></li>
+            <li><a href="scoreboard.html">Bảng xếp hạng</a></li>
+            <li><a href="#padlet">Padlet</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <a href="game.html" class="nav-cta">🎮 <span class="full">Vào thử thách</span></a>
+            <button class="burger" id="btn-burger" aria-label="Mở menu" aria-expanded="false">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#top" class="active">Trang chủ</a>
+        <a href="#pillars">Định hướng hoạt động</a>
+        <a href="#teams">13 đội thi</a>
+        <a href="scoreboard.html">Bảng xếp hạng</a>
+        <a href="#padlet">Padlet</a>
+        <a href="game.html">Thử thách mini game</a>
+    </div>
+
+    <section class="hero" id="top">
+        <div class="hero-hyperspeed-shell">
+            <div id="lights" aria-hidden="true"></div>
+            <div class="hero-hyperspeed-overlay"></div>
+            <div class="hero-hyperspeed-content">
+                <div class="eyebrow"><span class="dot"></span>Team Building Mùa Hè 2026</div>
+                <h1 class="hero-title">
+                    Kết nối sáng tạo — <span class="accent">bứt phá cùng nhau</span><br>
+                    kiến tạo tương lai số
+                </h1>
+                <p class="hero-sub">
+                    Tuổi trẻ Phường Xuân Hương, Đà Lạt tiên phong chuyển đổi số, chinh phục tương lai.
+                    Cùng 13 đội thi giao lưu, tương tác và thử thách bản thân qua chuỗi hoạt động số hoá mùa hè này.
+                </p>
+                <div class="hero-actions">
+                    <a href="game.html" class="btn-primary">
+                        <span class="ico">🎯</span> Bắt đầu thử thách mini game
+                    </a>
+                    <a href="#padlet" class="btn-secondary">📌 Xem bảng tương tác Padlet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- KHỐI ĐỒNG HỒ ĐẾM NGƯỢC CYBER -->
+    <div class="countdown-section">
+        <h3 class="countdown-subtitle">HỘI TRẠI KỸ NĂNG HÈ SẮP KHAI MẠC</h3>
+        <div id="cyber-countdown">
+            <div class="time-block">
+                <span id="days" class="time-num">00</span>
+                <span class="time-label">NGÀY</span>
+            </div>
+            <div class="time-divider">:</div>
+            <div class="time-block">
+                <span id="hours" class="time-num">00</span>
+                <span class="time-label">GIỜ</span>
+            </div>
+            <div class="time-divider">:</div>
+            <div class="time-block">
+                <span id="minutes" class="time-num">00</span>
+                <span class="time-label">PHÚT</span>
+            </div>
+            <div class="time-divider">:</div>
+            <div class="time-block">
+                <span id="seconds" class="time-num">00</span>
+                <span class="time-label">GIÂY</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <div class="hero-below">
+            <div class="stat-strip">
+                <div class="stat-card">
+                    <div class="stat-num mono">13</div>
+                    <div class="stat-label">Đội thi tham gia</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num mono">03</div>
+                    <div class="stat-label">Bộ đề tri thức số</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num mono">05</div>
+                    <div class="stat-label">Câu hỏi mỗi lượt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num mono">2026</div>
+                    <div class="stat-label">Mùa hè bứt phá số</div>
+                </div>
+            </div>
+
+            <section class="section" id="pillars">
+                <div class="section-head">
+                    <div class="section-eyebrow">Định hướng hoạt động</div>
+                    <h2 class="section-title">Bốn trụ cột của mùa hè số 2026</h2>
+                    <p class="section-sub">Mỗi hoạt động được thiết kế để tuổi trẻ Xuân Hương cùng kết nối, sáng tạo và
+                        làm chủ công nghệ.</p>
+                </div>
+                <div class="pillars">
+                    <div class="pillar">
+                        <div class="pillar-tag mono">KẾT NỐI</div>
+                        <div class="pillar-icon">🤝</div>
+                        <h3>Kết nối sáng tạo</h3>
+                        <p>Gắn kết 13 đội thi trên toàn phường qua các thử thách đồng đội đầy năng lượng.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-tag mono">BỨT PHÁ</div>
+                        <div class="pillar-icon">🚀</div>
+                        <h3>Bứt phá cùng nhau</h3>
+                        <p>Thử thách giới hạn bản thân qua vòng quay bộ đề và mini game trí tuệ số.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-tag mono">CHUYỂN ĐỔI SỐ</div>
+                        <div class="pillar-icon">💡</div>
+                        <h3>Tiên phong số hoá</h3>
+                        <p>Trang bị kiến thức an toàn thông tin, dịch vụ công trực tuyến và kỹ năng số thiết yếu.</p>
+                    </div>
+                    <div class="pillar">
+                        <div class="pillar-tag mono">TƯƠNG LAI</div>
+                        <div class="pillar-icon">🌐</div>
+                        <h3>Kiến tạo tương lai</h3>
+                        <p>Cùng chia sẻ ý tưởng, hình ảnh và kỷ niệm mùa hè trên bảng tương tác chung.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Khối hiển thị danh sách 13 đội thi nổi trên nền WebGL -->
+            <div class="teams-container" id="teams">
+                <h2 class="teams-title">DANH SÁCH 13 ĐỘI THI PHÂN ĐỘI</h2>
+                <div class="teams-grid">
+                    <div class="team-card"><span class="team-no">01</span>
+                        <p>Liên quân Nguyễn Văn Trỗi - Hoà Bình - Ánh Sáng</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">02</span>
+                        <p>Liên Quân Đa Hoà - Tô Ngọc Vân - Bùi Thị Xuân</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">03</span>
+                        <p>Liên quân Trần Hưng Đạo - Trần Quý Cáp - Hoàng Hoa Thám</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">04</span>
+                        <p>Liên quân Phan Đình Phùng - Mỹ Lộc – Nguyễn Du</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">05</span>
+                        <p>Liên quân Phạm Ngũ Lão - Xuân An - An Bình</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">06</span>
+                        <p>Liên quân Lê Hồng Phong - Trần Phú - Lý Tự Trọng</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">07</span>
+                        <p>Liên quân Hà Huy Tập - Tân Bình</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">08</span>
+                        <p>Liên quân Prenn - Khe sanh</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">09</span>
+                        <p>Liên quân Nguyễn Trung Trực - An Sơn 1 - An Sơn 2</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">10</span>
+                        <p>Liên quân Nam Thiên - Đồng Tâm - Ngô Thì Sỹ</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">11</span>
+                        <p>Liên quân Mạc Đĩnh Chi - Huỳnh Thúc Kháng - Trường Chinh</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">12</span>
+                        <p>Liên quân Yersin - Phạm Hồng Thái - Trần Quang Diệu</p>
+                    </div>
+                    <div class="team-card"><span class="team-no">13</span>
+                        <p>Liên quân 3 tháng 4 - Đặng Thái Thân – Tân Lạc</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="section" id="padlet">
+                <div class="section-head">
+                    <div class="section-eyebrow">📌 Không gian chung</div>
+                    <h2 class="section-title">Bảng tương tác Padlet</h2>
+                    <p class="section-sub">Nơi các đội chia sẻ khoảnh khắc, ý tưởng và dấu ấn của mình trong mùa hè số 2026.</p>
+                </div>
+
+                <div class="padlet-shell">
+                    <!-- Tab switcher -->
+                    <div class="padlet-tabs" role="tablist" aria-label="Chế độ xem Padlet">
+                        <button class="padlet-tab active" data-target="padlet-board" role="tab" aria-selected="true">
+                            <span class="tab-dot"></span> Toàn bộ bảng
+                        </button>
+                        <button class="padlet-tab" data-target="padlet-preview" role="tab" aria-selected="false">
+                            <span class="tab-dot"></span> Xem nhanh
+                        </button>
+                        <button class="padlet-tab" data-target="padlet-slideshow" role="tab" aria-selected="false">
+                            <span class="tab-dot"></span> Slideshow
+                        </button>
+                    </div>
+
+                    <!-- Card -->
+                    <div class="padlet-card">
+                        <div class="padlet-bar">
+                            <span class="led red"></span>
+                            <span class="led gold"></span>
+                            <span class="led green"></span>
+                            <span style="margin-left:8px;">padlet.com / team-building-mua-he-so-2026</span>
+                        </div>
+
+                        <div class="padlet-panels">
+                            <!-- Panel 1: Full board -->
+                            <div class="padlet-panel padlet-panel--board active" id="padlet-board" role="tabpanel">
+                                <iframe src="https://padlet.com/embed/1pl2jomjp1qvqqbb"
+                                    frameborder="0"
+                                    allow="camera;microphone;geolocation;display-capture;clipboard-write"
+                                    loading="lazy"
+                                    title="Padlet Team Building Mùa Hè 2026"></iframe>
+                            </div>
+                            <!-- Panel 2: Preview -->
+                            <div class="padlet-panel padlet-panel--preview" id="padlet-preview" role="tabpanel">
+                                <iframe src="https://padlet.com/padlets/1pl2jomjp1qvqqbb/embeds/preview_embed"
+                                    frameborder="0"
+                                    loading="lazy"
+                                    title="Padlet Preview"></iframe>
+                            </div>
+                            <!-- Panel 3: Slideshow -->
+                            <div class="padlet-panel padlet-panel--slideshow" id="padlet-slideshow" role="tabpanel">
+                                <iframe src="https://padlet.com/embed/1pl2jomjp1qvqqbb/slideshow?autoplay=0&loop=0&duration=auto"
+                                    frameborder="0"
+                                    allow="clipboard-write"
+                                    loading="lazy"
+                                    title="Padlet Slideshow"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA row -->
+                    <div class="padlet-cta-row">
+                        <a href="https://padlet.com/2212420_1/team-building-mua-he-so-1pl2jomjp1qvqqbb"
+                           class="btn-padlet" target="_blank" rel="noopener">
+                            <span class="btn-ico">🚀</span>
+                            Mở Padlet đầy đủ
+                        </a>
+                        <a href="https://padlet.com/embed/1pl2jomjp1qvqqbb/slideshow?autoplay=1&loop=1&duration=auto"
+                           class="btn-padlet-ghost" target="_blank" rel="noopener">
+                            ▶ Xem slideshow tự động
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="scoreboard-cta">
+                <div class="game-banner board-banner">
+                    <div class="game-banner-inner">
+                        <div class="game-badge">🏆 Thi đua 13 đội</div>
+                        <h2>Bảng xếp hạng tổng hợp toàn chiến dịch</h2>
+                        <p>Theo dõi thứ hạng 13 đội theo 10 tiêu chí hoạt động và điểm mini game — cập nhật theo thời
+                            gian thực, minh bạch với tất cả mọi người.</p>
+                        <div class="board-mini-stats">
+                            <div class="board-mini-stat">
+                                <div class="num mono">13</div>
+                                <div class="lbl">Đội thi</div>
+                            </div>
+                            <div class="board-mini-stat">
+                                <div class="num mono">10</div>
+                                <div class="lbl">Tiêu chí hoạt động</div>
+                            </div>
+                            <div class="board-mini-stat">
+                                <div class="num mono">+1</div>
+                                <div class="lbl">Điểm mini game</div>
+                            </div>
+                        </div>
+                        <a href="scoreboard.html" class="btn-play">🏆 Xem bảng xếp hạng <span class="arrow">→</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="game">
+                <div class="game-banner">
+                    <div class="game-banner-inner">
+                        <div class="game-badge">⚡ Thử thách tri thức số</div>
+                        <h2>Sẵn sàng quay bộ đề &amp; chinh phục điểm số?</h2>
+                        <p>Đăng ký đội thi, quay vòng chọn bộ đề, trả lời 5 câu hỏi và ghi tên đội bạn lên bảng thành
+                            tích của Đoàn phường.</p>
+
+                        <div class="game-steps">
+                            <div class="game-step"><span class="num">1</span> Đăng ký đội thi</div>
+                            <div class="game-step"><span class="num">2</span> Quay chọn bộ đề</div>
+                            <div class="game-step"><span class="num">3</span> Trả lời &amp; ghi điểm</div>
+                        </div>
+
+                        <a href="game.html" class="btn-play">🎮 Vào thử thách ngay <span class="arrow">→</span></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="fline"></div>
+        Đoàn TNCS Hồ Chí Minh — Phường Xuân Hương, Đà Lạt · Team Building Mùa Hè 2026
+    </footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            class ParticleSystem {
+                constructor(canvasId) {
+                    this.canvas = document.getElementById(canvasId);
+                    if (!this.canvas) return;
+                    this.ctx = this.canvas.getContext('2d');
+                    this.particles = [];
+                    this.maxParticles = 70;
+                    this.mouse = { x: null, y: null, radius: 100 };
+                    this.init();
+                    this.bindEvents();
+                    this.animate();
+                }
+                init() {
+                    this.resize();
+                    this.particles = [];
+                    for (let i = 0; i < this.maxParticles; i++) {
+                        this.particles.push({
+                            x: Math.random() * this.canvas.width,
+                            y: Math.random() * this.canvas.height,
+                            vx: (Math.random() - 0.5) * 0.45,
+                            vy: (Math.random() - 0.5) * 0.45,
+                            radius: 1.2 + Math.random() * 2.6,
+                            color: 'rgba(35, 230, 255, ' + (0.18 + Math.random() * 0.35) + ')'
+                        });
+                    }
+                }
+                resize() {
+                    this.canvas.width = window.innerWidth;
+                    this.canvas.height = window.innerHeight;
+                }
+                bindEvents() {
+                    window.addEventListener('resize', () => { this.resize(); this.init(); });
+                    window.addEventListener('mousemove', (e) => { this.mouse.x = e.clientX; this.mouse.y = e.clientY; });
+                    window.addEventListener('mouseout', () => { this.mouse.x = null; this.mouse.y = null; });
+                    window.addEventListener('touchmove', (e) => {
+                        if (e.touches.length > 0) { this.mouse.x = e.touches[0].clientX; this.mouse.y = e.touches[0].clientY; }
+                    }, { passive: true });
+                    window.addEventListener('touchend', () => { this.mouse.x = null; this.mouse.y = null; });
+                }
+                animate() {
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                    for (let i = 0; i < this.particles.length; i++) {
+                        const p1 = this.particles[i];
+                        p1.x += p1.vx; p1.y += p1.vy;
+                        if (p1.x < 0 || p1.x > this.canvas.width) p1.vx = -p1.vx;
+                        if (p1.y < 0 || p1.y > this.canvas.height) p1.vy = -p1.vy;
+                        if (this.mouse.x !== null) {
+                            const dx = p1.x - this.mouse.x, dy = p1.y - this.mouse.y;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist < this.mouse.radius) {
+                                const force = (this.mouse.radius - dist) / this.mouse.radius;
+                                const angle = Math.atan2(dy, dx);
+                                p1.x += Math.cos(angle) * force * 1.4;
+                                p1.y += Math.sin(angle) * force * 1.4;
+                            }
+                        }
+                        this.ctx.beginPath();
+                        this.ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+                        this.ctx.fillStyle = p1.color;
+                        this.ctx.fill();
+                        for (let j = i + 1; j < this.particles.length; j++) {
+                            const p2 = this.particles[j];
+                            const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                            if (dist < 85) {
+                                const alpha = ((85 - dist) / 85) * 0.14;
+                                this.ctx.strokeStyle = `rgba(111, 195, 255, ${alpha})`;
+                                this.ctx.lineWidth = 0.6;
+                                this.ctx.beginPath();
+                                this.ctx.moveTo(p1.x, p1.y);
+                                this.ctx.lineTo(p2.x, p2.y);
+                                this.ctx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(() => this.animate());
+                }
+            }
+            new ParticleSystem('particles-canvas');
+        })();
+    </script>
+
+    <!-- ============================================================
+         HYPERSPEED HERO BACKGROUND
+         Chuyển thể từ component React Hyperspeed sang vanilla JS,
+         chạy trực tiếp bằng ES module qua CDN (three.js + postprocessing).
+         Bảng màu được đồng bộ với theme của trang (cyan / blue / gold).
+    ============================================================= -->
+    <script type="module">
+        (async function () {
+            "use strict";
+
+            const container = document.getElementById('lights');
+            if (!container) return;
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReducedMotion) return;
+
+            let THREE, PP;
+            try {
+                [THREE, PP] = await Promise.all([
+                    import('three'),
+                    import('postprocessing')
+                ]);
+            } catch (err) {
+                console.warn('Hyperspeed: không tải được three.js / postprocessing, bỏ qua hiệu ứng nền.', err);
+                return;
+            }
+
+            const { BloomEffect, EffectComposer, EffectPass, RenderPass, SMAAEffect, SMAAPreset } = PP;
+
+            // Bảng màu Hyperspeed đồng bộ với theme trang (Team Building 2026)
+            const effectOptions = {
+                distortion: 'turbulentDistortion',
+                length: 400,
+                roadWidth: 10,
+                islandWidth: 2,
+                lanesPerRoad: 3,
+                fov: 90,
+                fovSpeedUp: 150,
+                speedUp: 2,
+                carLightsFade: 0.4,
+                totalSideLightSticks: 22,
+                lightPairsPerRoadWay: 38,
+                shoulderLinesWidthPercentage: 0.05,
+                brokenLinesWidthPercentage: 0.1,
+                brokenLinesLengthPercentage: 0.5,
+                lightStickWidth: [0.12, 0.5],
+                lightStickHeight: [1.3, 1.7],
+                movingAwaySpeed: [60, 80],
+                movingCloserSpeed: [-120, -160],
+                carLightsLength: [400 * 0.03, 400 * 0.2],
+                carLightsRadius: [0.05, 0.14],
+                carWidthPercentage: [0.3, 0.5],
+                carShiftX: [-0.8, 0.8],
+                carFloorSeparation: [0, 5],
+                colors: {
+                    roadColor: 0x0a1830,
+                    islandColor: 0x0a2350,
+                    background: 0x030b1c,
+                    shoulderLines: 0x23e6ff,
+                    brokenLines: 0x23e6ff,
+                    leftCars: [0x23e6ff, 0x6fc3ff, 0x2f6fed],
+                    rightCars: [0xffd54a, 0xffe18a, 0xffc93c],
+                    sticks: 0x23e6ff
+                }
+            };
+
+            const DEFAULT_EFFECT_OPTIONS = {
+                onSpeedUp: () => { },
+                onSlowDown: () => { },
+                distortion: 'turbulentDistortion',
+                length: 400,
+                roadWidth: 10,
+                islandWidth: 2,
+                lanesPerRoad: 4,
+                fov: 90,
+                fovSpeedUp: 150,
+                speedUp: 2,
+                carLightsFade: 0.4,
+                totalSideLightSticks: 20,
+                lightPairsPerRoadWay: 40,
+                shoulderLinesWidthPercentage: 0.05,
+                brokenLinesWidthPercentage: 0.1,
+                brokenLinesLengthPercentage: 0.5,
+                lightStickWidth: [0.12, 0.5],
+                lightStickHeight: [1.3, 1.7],
+                movingAwaySpeed: [60, 80],
+                movingCloserSpeed: [-120, -160],
+                carLightsLength: [400 * 0.03, 400 * 0.2],
+                carLightsRadius: [0.05, 0.14],
+                carWidthPercentage: [0.3, 0.5],
+                carShiftX: [-0.8, 0.8],
+                carFloorSeparation: [0, 5],
+                colors: {
+                    roadColor: 0x080808,
+                    islandColor: 0x0a0a0a,
+                    background: 0x000000,
+                    shoulderLines: 0xffffff,
+                    brokenLines: 0xffffff,
+                    leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
+                    rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
+                    sticks: 0x03b3c3
+                }
+            };
+
+            const mountainUniforms = {
+                uFreq: { value: new THREE.Vector3(3, 6, 10) },
+                uAmp: { value: new THREE.Vector3(30, 30, 20) }
+            };
+            const xyUniforms = {
+                uFreq: { value: new THREE.Vector2(5, 2) },
+                uAmp: { value: new THREE.Vector2(25, 15) }
+            };
+            const LongRaceUniforms = {
+                uFreq: { value: new THREE.Vector2(2, 3) },
+                uAmp: { value: new THREE.Vector2(35, 10) }
+            };
+            const turbulentUniforms = {
+                uFreq: { value: new THREE.Vector4(4, 8, 8, 1) },
+                uAmp: { value: new THREE.Vector4(25, 5, 10, 10) }
+            };
+            const deepUniforms = {
+                uFreq: { value: new THREE.Vector2(4, 8) },
+                uAmp: { value: new THREE.Vector2(10, 20) },
+                uPowY: { value: new THREE.Vector2(20, 2) }
+            };
+
+            const nsin = val => Math.sin(val) * 0.5 + 0.5;
+
+            const distortions = {
+                mountainDistortion: {
+                    uniforms: mountainUniforms,
+                    getDistortion: `
+                        uniform vec3 uAmp;
+                        uniform vec3 uFreq;
+                        #define PI 3.14159265358979
+                        float nsin(float val){ return sin(val) * 0.5 + 0.5; }
+                        vec3 getDistortion(float progress){
+                            float movementProgressFix = 0.02;
+                            return vec3(
+                                cos(progress * PI * uFreq.x + uTime) * uAmp.x - cos(movementProgressFix * PI * uFreq.x + uTime) * uAmp.x,
+                                nsin(progress * PI * uFreq.y + uTime) * uAmp.y - nsin(movementProgressFix * PI * uFreq.y + uTime) * uAmp.y,
+                                nsin(progress * PI * uFreq.z + uTime) * uAmp.z - nsin(movementProgressFix * PI * uFreq.z + uTime) * uAmp.z
+                            );
+                        }
+                    `,
+                    getJS: (progress, time) => {
+                        const movementProgressFix = 0.02;
+                        const uFreq = mountainUniforms.uFreq.value;
+                        const uAmp = mountainUniforms.uAmp.value;
+                        const distortion = new THREE.Vector3(
+                            Math.cos(progress * Math.PI * uFreq.x + time) * uAmp.x - Math.cos(movementProgressFix * Math.PI * uFreq.x + time) * uAmp.x,
+                            nsin(progress * Math.PI * uFreq.y + time) * uAmp.y - nsin(movementProgressFix * Math.PI * uFreq.y + time) * uAmp.y,
+                            nsin(progress * Math.PI * uFreq.z + time) * uAmp.z - nsin(movementProgressFix * Math.PI * uFreq.z + time) * uAmp.z
+                        );
+                        const lookAtAmp = new THREE.Vector3(2, 2, 2);
+                        const lookAtOffset = new THREE.Vector3(0, 0, -5);
+                        return distortion.multiply(lookAtAmp).add(lookAtOffset);
+                    }
+                },
+                xyDistortion: {
+                    uniforms: xyUniforms,
+                    getDistortion: `
+                        uniform vec2 uFreq;
+                        uniform vec2 uAmp;
+                        #define PI 3.14159265358979
+                        vec3 getDistortion(float progress){
+                            float movementProgressFix = 0.02;
+                            return vec3(
+                                cos(progress * PI * uFreq.x + uTime) * uAmp.x - cos(movementProgressFix * PI * uFreq.x + uTime) * uAmp.x,
+                                sin(progress * PI * uFreq.y + PI/2. + uTime) * uAmp.y - sin(movementProgressFix * PI * uFreq.y + PI/2. + uTime) * uAmp.y,
+                                0.
+                            );
+                        }
+                    `,
+                    getJS: (progress, time) => {
+                        const movementProgressFix = 0.02;
+                        const uFreq = xyUniforms.uFreq.value;
+                        const uAmp = xyUniforms.uAmp.value;
+                        const distortion = new THREE.Vector3(
+                            Math.cos(progress * Math.PI * uFreq.x + time) * uAmp.x - Math.cos(movementProgressFix * Math.PI * uFreq.x + time) * uAmp.x,
+                            Math.sin(progress * Math.PI * uFreq.y + time + Math.PI / 2) * uAmp.y - Math.sin(movementProgressFix * Math.PI * uFreq.y + time + Math.PI / 2) * uAmp.y,
+                            0
+                        );
+                        const lookAtAmp = new THREE.Vector3(2, 0.4, 1);
+                        const lookAtOffset = new THREE.Vector3(0, 0, -3);
+                        return distortion.multiply(lookAtAmp).add(lookAtOffset);
+                    }
+                },
+                LongRaceDistortion: {
+                    uniforms: LongRaceUniforms,
+                    getDistortion: `
+                        uniform vec2 uFreq;
+                        uniform vec2 uAmp;
+                        #define PI 3.14159265358979
+                        vec3 getDistortion(float progress){
+                            float camProgress = 0.0125;
+                            return vec3(
+                                sin(progress * PI * uFreq.x + uTime) * uAmp.x - sin(camProgress * PI * uFreq.x + uTime) * uAmp.x,
+                                sin(progress * PI * uFreq.y + uTime) * uAmp.y - sin(camProgress * PI * uFreq.y + uTime) * uAmp.y,
+                                0.
+                            );
+                        }
+                    `,
+                    getJS: (progress, time) => {
+                        const camProgress = 0.0125;
+                        const uFreq = LongRaceUniforms.uFreq.value;
+                        const uAmp = LongRaceUniforms.uAmp.value;
+                        const distortion = new THREE.Vector3(
+                            Math.sin(progress * Math.PI * uFreq.x + time) * uAmp.x - Math.sin(camProgress * Math.PI * uFreq.x + time) * uAmp.x,
+                            Math.sin(progress * Math.PI * uFreq.y + time) * uAmp.y - Math.sin(camProgress * Math.PI * uFreq.y + time) * uAmp.y,
+                            0
+                        );
+                        const lookAtAmp = new THREE.Vector3(1, 1, 0);
+                        const lookAtOffset = new THREE.Vector3(0, 0, -5);
+                        return distortion.multiply(lookAtAmp).add(lookAtOffset);
+                    }
+                },
+                turbulentDistortion: {
+                    uniforms: turbulentUniforms,
+                    getDistortion: `
+                        uniform vec4 uFreq;
+                        uniform vec4 uAmp;
+                        float nsin(float val){ return sin(val) * 0.5 + 0.5; }
+                        #define PI 3.14159265358979
+                        float getDistortionX(float progress){
+                            return (
+                                cos(PI * progress * uFreq.r + uTime) * uAmp.r +
+                                pow(cos(PI * progress * uFreq.g + uTime * (uFreq.g / uFreq.r)), 2. ) * uAmp.g
+                            );
+                        }
+                        float getDistortionY(float progress){
+                            return (
+                                -nsin(PI * progress * uFreq.b + uTime) * uAmp.b +
+                                -pow(nsin(PI * progress * uFreq.a + uTime / (uFreq.b / uFreq.a)), 5.) * uAmp.a
+                            );
+                        }
+                        vec3 getDistortion(float progress){
+                            return vec3(
+                                getDistortionX(progress) - getDistortionX(0.0125),
+                                getDistortionY(progress) - getDistortionY(0.0125),
+                                0.
+                            );
+                        }
+                    `,
+                    getJS: (progress, time) => {
+                        const uFreq = turbulentUniforms.uFreq.value;
+                        const uAmp = turbulentUniforms.uAmp.value;
+                        const getX = p =>
+                            Math.cos(Math.PI * p * uFreq.x + time) * uAmp.x +
+                            Math.pow(Math.cos(Math.PI * p * uFreq.y + time * (uFreq.y / uFreq.x)), 2) * uAmp.y;
+                        const getY = p =>
+                            -nsin(Math.PI * p * uFreq.z + time) * uAmp.z -
+                            Math.pow(nsin(Math.PI * p * uFreq.w + time / (uFreq.z / uFreq.w)), 5) * uAmp.w;
+                        const distortion = new THREE.Vector3(
+                            getX(progress) - getX(progress + 0.007),
+                            getY(progress) - getY(progress + 0.007),
+                            0
+                        );
+                        const lookAtAmp = new THREE.Vector3(-2, -5, 0);
+                        const lookAtOffset = new THREE.Vector3(0, 0, -10);
+                        return distortion.multiply(lookAtAmp).add(lookAtOffset);
+                    }
+                },
+                deepDistortion: {
+                    uniforms: deepUniforms,
+                    getDistortion: `
+                        uniform vec4 uFreq;
+                        uniform vec4 uAmp;
+                        uniform vec2 uPowY;
+                        float nsin(float val){ return sin(val) * 0.5 + 0.5; }
+                        #define PI 3.14159265358979
+                        float getDistortionX(float progress){
+                            return ( sin(progress * PI * uFreq.x + uTime) * uAmp.x );
+                        }
+                        float getDistortionY(float progress){
+                            return ( pow(abs(progress * uPowY.x), uPowY.y) + sin(progress * PI * uFreq.y + uTime) * uAmp.y );
+                        }
+                        vec3 getDistortion(float progress){
+                            return vec3(
+                                getDistortionX(progress) - getDistortionX(0.02),
+                                getDistortionY(progress) - getDistortionY(0.02),
+                                0.
+                            );
+                        }
+                    `,
+                    getJS: (progress, time) => {
+                        const uFreq = deepUniforms.uFreq.value;
+                        const uAmp = deepUniforms.uAmp.value;
+                        const uPowY = deepUniforms.uPowY.value;
+                        const getX = p => Math.sin(p * Math.PI * uFreq.x + time) * uAmp.x;
+                        const getY = p => Math.pow(p * uPowY.x, uPowY.y) + Math.sin(p * Math.PI * uFreq.y + time) * uAmp.y;
+                        const distortion = new THREE.Vector3(
+                            getX(progress) - getX(progress + 0.01),
+                            getY(progress) - getY(progress + 0.01),
+                            0
+                        );
+                        const lookAtAmp = new THREE.Vector3(-2, -4, 0);
+                        const lookAtOffset = new THREE.Vector3(0, 0, -10);
+                        return distortion.multiply(lookAtAmp).add(lookAtOffset);
+                    }
+                }
+            };
+
+            const random = base => (Array.isArray(base) ? Math.random() * (base[1] - base[0]) + base[0] : Math.random() * base);
+            const pickRandom = arr => (Array.isArray(arr) ? arr[Math.floor(Math.random() * arr.length)] : arr);
+            function lerp(current, target, speed = 0.1, limit = 0.001) {
+                let change = (target - current) * speed;
+                if (Math.abs(change) < limit) change = target - current;
+                return change;
+            }
+
+            const carLightsFragment = `
+                #define USE_FOG;
+                ${THREE.ShaderChunk['fog_pars_fragment']}
+                varying vec3 vColor;
+                varying vec2 vUv;
+                uniform vec2 uFade;
+                void main() {
+                    vec3 color = vec3(vColor);
+                    float alpha = smoothstep(uFade.x, uFade.y, vUv.x);
+                    gl_FragColor = vec4(color, alpha);
+                    if (gl_FragColor.a < 0.0001) discard;
+                    ${THREE.ShaderChunk['fog_fragment']}
+                }
+            `;
+            const carLightsVertex = `
+                #define USE_FOG;
+                ${THREE.ShaderChunk['fog_pars_vertex']}
+                attribute vec3 aOffset;
+                attribute vec3 aMetrics;
+                attribute vec3 aColor;
+                uniform float uTravelLength;
+                uniform float uTime;
+                varying vec2 vUv;
+                varying vec3 vColor;
+                #include <getDistortion_vertex>
+                void main() {
+                    vec3 transformed = position.xyz;
+                    float radius = aMetrics.r;
+                    float myLength = aMetrics.g;
+                    float speed = aMetrics.b;
+                    transformed.xy *= radius;
+                    transformed.z *= myLength;
+                    transformed.z += myLength - mod(uTime * speed + aOffset.z, uTravelLength);
+                    transformed.xy += aOffset.xy;
+                    float progress = abs(transformed.z / uTravelLength);
+                    transformed.xyz += getDistortion(progress);
+                    vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.);
+                    gl_Position = projectionMatrix * mvPosition;
+                    vUv = uv;
+                    vColor = aColor;
+                    ${THREE.ShaderChunk['fog_vertex']}
+                }
+            `;
+
+            class CarLights {
+                constructor(webgl, options, colors, speed, fade) {
+                    this.webgl = webgl; this.options = options; this.colors = colors; this.speed = speed; this.fade = fade;
+                }
+                init() {
+                    const options = this.options;
+                    const curve = new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -1));
+                    const geometry = new THREE.TubeGeometry(curve, 40, 1, 8, false);
+                    const instanced = new THREE.InstancedBufferGeometry().copy(geometry);
+                    instanced.instanceCount = options.lightPairsPerRoadWay * 2;
+                    const laneWidth = options.roadWidth / options.lanesPerRoad;
+                    const aOffset = [], aMetrics = [], aColor = [];
+                    let colors = this.colors;
+                    colors = Array.isArray(colors) ? colors.map(c => new THREE.Color(c)) : new THREE.Color(colors);
+                    for (let i = 0; i < options.lightPairsPerRoadWay; i++) {
+                        const radius = random(options.carLightsRadius);
+                        const length = random(options.carLightsLength);
+                        const speed = random(this.speed);
+                        const carLane = i % options.lanesPerRoad;
+                        let laneX = carLane * laneWidth - options.roadWidth / 2 + laneWidth / 2;
+                        const carWidth = random(options.carWidthPercentage) * laneWidth;
+                        const carShiftX = random(options.carShiftX) * laneWidth;
+                        laneX += carShiftX;
+                        const offsetY = random(options.carFloorSeparation) + radius * 1.3;
+                        const offsetZ = -random(options.length);
+                        aOffset.push(laneX - carWidth / 2, offsetY, offsetZ);
+                        aOffset.push(laneX + carWidth / 2, offsetY, offsetZ);
+                        aMetrics.push(radius, length, speed);
+                        aMetrics.push(radius, length, speed);
+                        const color = pickRandom(colors);
+                        aColor.push(color.r, color.g, color.b);
+                        aColor.push(color.r, color.g, color.b);
+                    }
+                    instanced.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(aOffset), 3, false));
+                    instanced.setAttribute('aMetrics', new THREE.InstancedBufferAttribute(new Float32Array(aMetrics), 3, false));
+                    instanced.setAttribute('aColor', new THREE.InstancedBufferAttribute(new Float32Array(aColor), 3, false));
+                    const material = new THREE.ShaderMaterial({
+                        fragmentShader: carLightsFragment,
+                        vertexShader: carLightsVertex,
+                        transparent: true,
+                        uniforms: Object.assign(
+                            { uTime: { value: 0 }, uTravelLength: { value: options.length }, uFade: { value: this.fade } },
+                            this.webgl.fogUniforms,
+                            options.distortion.uniforms
+                        )
+                    });
+                    material.onBeforeCompile = shader => {
+                        shader.vertexShader = shader.vertexShader.replace('#include <getDistortion_vertex>', options.distortion.getDistortion);
+                    };
+                    const mesh = new THREE.Mesh(instanced, material);
+                    mesh.frustumCulled = false;
+                    this.webgl.scene.add(mesh);
+                    this.mesh = mesh;
+                }
+                update(time) { this.mesh.material.uniforms.uTime.value = time; }
+            }
+
+            const sideSticksVertex = `
+                #define USE_FOG;
+                ${THREE.ShaderChunk['fog_pars_vertex']}
+                attribute float aOffset;
+                attribute vec3 aColor;
+                attribute vec2 aMetrics;
+                uniform float uTravelLength;
+                uniform float uTime;
+                varying vec3 vColor;
+                mat4 rotationY(in float angle) {
+                    return mat4(cos(angle), 0, sin(angle), 0, 0, 1.0, 0, 0, -sin(angle), 0, cos(angle), 0, 0, 0, 0, 1);
+                }
+                #include <getDistortion_vertex>
+                void main(){
+                    vec3 transformed = position.xyz;
+                    float width = aMetrics.x;
+                    float height = aMetrics.y;
+                    transformed.xy *= vec2(width, height);
+                    float time = mod(uTime * 60. * 2. + aOffset, uTravelLength);
+                    transformed = (rotationY(3.14/2.) * vec4(transformed,1.)).xyz;
+                    transformed.z += - uTravelLength + time;
+                    float progress = abs(transformed.z / uTravelLength);
+                    transformed.xyz += getDistortion(progress);
+                    transformed.y += height / 2.;
+                    transformed.x += -width / 2.;
+                    vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.);
+                    gl_Position = projectionMatrix * mvPosition;
+                    vColor = aColor;
+                    ${THREE.ShaderChunk['fog_vertex']}
+                }
+            `;
+            const sideSticksFragment = `
+                #define USE_FOG;
+                ${THREE.ShaderChunk['fog_pars_fragment']}
+                varying vec3 vColor;
+                void main(){
+                    vec3 color = vec3(vColor);
+                    gl_FragColor = vec4(color,1.);
+                    ${THREE.ShaderChunk['fog_fragment']}
+                }
+            `;
+
+            class LightsSticks {
+                constructor(webgl, options) { this.webgl = webgl; this.options = options; }
+                init() {
+                    const options = this.options;
+                    const geometry = new THREE.PlaneGeometry(1, 1);
+                    const instanced = new THREE.InstancedBufferGeometry().copy(geometry);
+                    const totalSticks = options.totalSideLightSticks;
+                    instanced.instanceCount = totalSticks;
+                    const stickoffset = options.length / (totalSticks - 1);
+                    const aOffset = [], aColor = [], aMetrics = [];
+                    let colors = options.colors.sticks;
+                    colors = Array.isArray(colors) ? colors.map(c => new THREE.Color(c)) : new THREE.Color(colors);
+                    for (let i = 0; i < totalSticks; i++) {
+                        const width = random(options.lightStickWidth);
+                        const height = random(options.lightStickHeight);
+                        aOffset.push((i - 1) * stickoffset * 2 + stickoffset * Math.random());
+                        const color = pickRandom(colors);
+                        aColor.push(color.r, color.g, color.b);
+                        aMetrics.push(width, height);
+                    }
+                    instanced.setAttribute('aOffset', new THREE.InstancedBufferAttribute(new Float32Array(aOffset), 1, false));
+                    instanced.setAttribute('aColor', new THREE.InstancedBufferAttribute(new Float32Array(aColor), 3, false));
+                    instanced.setAttribute('aMetrics', new THREE.InstancedBufferAttribute(new Float32Array(aMetrics), 2, false));
+                    const material = new THREE.ShaderMaterial({
+                        fragmentShader: sideSticksFragment,
+                        vertexShader: sideSticksVertex,
+                        side: THREE.DoubleSide,
+                        uniforms: Object.assign(
+                            { uTravelLength: { value: options.length }, uTime: { value: 0 } },
+                            this.webgl.fogUniforms,
+                            options.distortion.uniforms
+                        )
+                    });
+                    material.onBeforeCompile = shader => {
+                        shader.vertexShader = shader.vertexShader.replace('#include <getDistortion_vertex>', options.distortion.getDistortion);
+                    };
+                    const mesh = new THREE.Mesh(instanced, material);
+                    mesh.frustumCulled = false;
+                    this.webgl.scene.add(mesh);
+                    this.mesh = mesh;
+                }
+                update(time) { this.mesh.material.uniforms.uTime.value = time; }
+            }
+
+            const roadBaseFragment = `
+                #define USE_FOG;
+                varying vec2 vUv;
+                uniform vec3 uColor;
+                uniform float uTime;
+                #include <roadMarkings_vars>
+                ${THREE.ShaderChunk['fog_pars_fragment']}
+                void main() {
+                    vec2 uv = vUv;
+                    vec3 color = vec3(uColor);
+                    #include <roadMarkings_fragment>
+                    gl_FragColor = vec4(color, 1.);
+                    ${THREE.ShaderChunk['fog_fragment']}
+                }
+            `;
+            const islandFragment = roadBaseFragment.replace('#include <roadMarkings_fragment>', '').replace('#include <roadMarkings_vars>', '');
+            const roadMarkings_vars = `
+                uniform float uLanes;
+                uniform vec3 uBrokenLinesColor;
+                uniform vec3 uShoulderLinesColor;
+                uniform float uShoulderLinesWidthPercentage;
+                uniform float uBrokenLinesWidthPercentage;
+                uniform float uBrokenLinesLengthPercentage;
+                highp float random(vec2 co) {
+                    highp float a = 12.9898;
+                    highp float b = 78.233;
+                    highp float c = 43758.5453;
+                    highp float dt = dot(co.xy, vec2(a, b));
+                    highp float sn = mod(dt, 3.14);
+                    return fract(sin(sn) * c);
+                }
+            `;
+            const roadMarkings_fragment = `
+                uv.y = mod(uv.y + uTime * 0.05, 1.);
+                float laneWidth = 1.0 / uLanes;
+                float brokenLineWidth = laneWidth * uBrokenLinesWidthPercentage;
+                float laneEmptySpace = 1. - uBrokenLinesLengthPercentage;
+                float brokenLines = step(1.0 - brokenLineWidth, fract(uv.x * 2.0)) * step(laneEmptySpace, fract(uv.y * 10.0));
+                float sideLines = step(1.0 - brokenLineWidth, fract((uv.x - laneWidth * (uLanes - 1.0)) * 2.0)) + step(brokenLineWidth, uv.x);
+                brokenLines = mix(brokenLines, sideLines, uv.x);
+            `;
+            const roadFragment = roadBaseFragment.replace('#include <roadMarkings_fragment>', roadMarkings_fragment).replace('#include <roadMarkings_vars>', roadMarkings_vars);
+            const roadVertex = `
+                #define USE_FOG;
+                uniform float uTime;
+                ${THREE.ShaderChunk['fog_pars_vertex']}
+                uniform float uTravelLength;
+                varying vec2 vUv;
+                #include <getDistortion_vertex>
+                void main() {
+                    vec3 transformed = position.xyz;
+                    vec3 distortion = getDistortion((transformed.y + uTravelLength / 2.) / uTravelLength);
+                    transformed.x += distortion.x;
+                    transformed.z += distortion.y;
+                    transformed.y += -1. * distortion.z;
+                    vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.);
+                    gl_Position = projectionMatrix * mvPosition;
+                    vUv = uv;
+                    ${THREE.ShaderChunk['fog_vertex']}
+                }
+            `;
+
+            class Road {
+                constructor(webgl, options) { this.webgl = webgl; this.options = options; this.uTime = { value: 0 }; }
+                createPlane(side, width, isRoad) {
+                    const options = this.options;
+                    const segments = 100;
+                    const geometry = new THREE.PlaneGeometry(isRoad ? options.roadWidth : options.islandWidth, options.length, 20, segments);
+                    let uniforms = {
+                        uTravelLength: { value: options.length },
+                        uColor: { value: new THREE.Color(isRoad ? options.colors.roadColor : options.colors.islandColor) },
+                        uTime: this.uTime
+                    };
+                    if (isRoad) {
+                        uniforms = Object.assign(uniforms, {
+                            uLanes: { value: options.lanesPerRoad },
+                            uBrokenLinesColor: { value: new THREE.Color(options.colors.brokenLines) },
+                            uShoulderLinesColor: { value: new THREE.Color(options.colors.shoulderLines) },
+                            uShoulderLinesWidthPercentage: { value: options.shoulderLinesWidthPercentage },
+                            uBrokenLinesLengthPercentage: { value: options.brokenLinesLengthPercentage },
+                            uBrokenLinesWidthPercentage: { value: options.brokenLinesWidthPercentage }
+                        });
+                    }
+                    const material = new THREE.ShaderMaterial({
+                        fragmentShader: isRoad ? roadFragment : islandFragment,
+                        vertexShader: roadVertex,
+                        side: THREE.DoubleSide,
+                        uniforms: Object.assign(uniforms, this.webgl.fogUniforms, options.distortion.uniforms)
+                    });
+                    material.onBeforeCompile = shader => {
+                        shader.vertexShader = shader.vertexShader.replace('#include <getDistortion_vertex>', options.distortion.getDistortion);
+                    };
+                    const mesh = new THREE.Mesh(geometry, material);
+                    mesh.rotation.x = -Math.PI / 2;
+                    mesh.position.z = -options.length / 2;
+                    mesh.position.x += (this.options.islandWidth / 2 + options.roadWidth / 2) * side;
+                    this.webgl.scene.add(mesh);
+                    return mesh;
+                }
+                init() {
+                    this.leftRoadWay = this.createPlane(-1, this.options.roadWidth, true);
+                    this.rightRoadWay = this.createPlane(1, this.options.roadWidth, true);
+                    this.island = this.createPlane(0, this.options.islandWidth, false);
+                }
+                update(time) { this.uTime.value = time; }
+            }
+
+            function resizeRendererToDisplaySize(renderer, setSize) {
+                const canvas = renderer.domElement;
+                const width = canvas.clientWidth;
+                const height = canvas.clientHeight;
+                if (width <= 0 || height <= 0) return false;
+                const needResize = canvas.width !== width || canvas.height !== height;
+                if (needResize) setSize(width, height, false);
+                return needResize;
+            }
+
+            class HyperspeedApp {
+                constructor(container, options = {}) {
+                    this.options = options;
+                    this.container = container;
+                    this.hasValidSize = false;
+
+                    const initW = Math.max(1, container.offsetWidth);
+                    const initH = Math.max(1, container.offsetHeight);
+
+                    this.renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+                    this.renderer.setSize(initW, initH, false);
+                    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                    this.composer = new EffectComposer(this.renderer);
+                    container.append(this.renderer.domElement);
+
+                    this.camera = new THREE.PerspectiveCamera(options.fov, initW / initH, 0.1, 10000);
+                    this.camera.position.z = -5;
+                    this.camera.position.y = 8;
+                    this.camera.position.x = 0;
+                    this.scene = new THREE.Scene();
+                    this.scene.background = null;
+
+                    const fog = new THREE.Fog(options.colors.background, options.length * 0.2, options.length * 500);
+                    this.scene.fog = fog;
+                    this.fogUniforms = {
+                        fogColor: { value: fog.color },
+                        fogNear: { value: fog.near },
+                        fogFar: { value: fog.far }
+                    };
+                    this.clock = new THREE.Clock();
+                    this.disposed = false;
+
+                    this.road = new Road(this, options);
+                    this.leftCarLights = new CarLights(this, options, options.colors.leftCars, options.movingAwaySpeed, new THREE.Vector2(0, 1 - options.carLightsFade));
+                    this.rightCarLights = new CarLights(this, options, options.colors.rightCars, options.movingCloserSpeed, new THREE.Vector2(1, 0 + options.carLightsFade));
+                    this.leftSticks = new LightsSticks(this, options);
+
+                    this.fovTarget = options.fov;
+                    this.speedUpTarget = 0;
+                    this.speedUp = 0;
+                    this.timeOffset = 0;
+
+                    this.tick = this.tick.bind(this);
+                    this.setSize = this.setSize.bind(this);
+                    this.onPointerDown = this.onPointerDown.bind(this);
+                    this.onPointerUp = this.onPointerUp.bind(this);
+                    this.onContextMenu = this.onContextMenu.bind(this);
+                    this.onWindowResize = this.onWindowResize.bind(this);
+                    window.addEventListener('resize', this.onWindowResize);
+
+                    if (container.offsetWidth > 0 && container.offsetHeight > 0) this.hasValidSize = true;
+                }
+                onWindowResize() {
+                    const width = this.container.offsetWidth;
+                    const height = this.container.offsetHeight;
+                    if (width <= 0 || height <= 0) { this.hasValidSize = false; return; }
+                    this.renderer.setSize(width, height);
+                    this.camera.aspect = width / height;
+                    this.camera.updateProjectionMatrix();
+                    this.composer.setSize(width, height);
+                    this.hasValidSize = true;
+                }
+                initPasses() {
+                    this.renderPass = new RenderPass(this.scene, this.camera);
+                    this.bloomPass = new EffectPass(this.camera, new BloomEffect({ luminanceThreshold: 0.2, luminanceSmoothing: 0, resolutionScale: 1 }));
+                    const smaaPass = new EffectPass(this.camera, new SMAAEffect({ preset: SMAAPreset.MEDIUM, searchImage: SMAAEffect.searchImageDataURL, areaImage: SMAAEffect.areaImageDataURL }));
+                    this.renderPass.renderToScreen = false;
+                    this.bloomPass.renderToScreen = false;
+                    smaaPass.renderToScreen = true;
+                    this.composer.addPass(this.renderPass);
+                    this.composer.addPass(this.bloomPass);
+                    this.composer.addPass(smaaPass);
+                }
+                init() {
+                    this.initPasses();
+                    const options = this.options;
+                    this.road.init();
+                    this.leftCarLights.init();
+                    this.leftCarLights.mesh.position.setX(-options.roadWidth / 2 - options.islandWidth / 2);
+                    this.rightCarLights.init();
+                    this.rightCarLights.mesh.position.setX(options.roadWidth / 2 + options.islandWidth / 2);
+                    this.leftSticks.init();
+                    this.leftSticks.mesh.position.setX(-(options.roadWidth + options.islandWidth / 2));
+
+                    this.container.addEventListener('pointerdown', this.onPointerDown);
+                    this.container.addEventListener('pointerup', this.onPointerUp);
+                    this.container.addEventListener('pointerleave', this.onPointerUp);
+                    this.container.addEventListener('contextmenu', this.onContextMenu);
+
+                    this.tick();
+                }
+                onPointerDown() { this.fovTarget = this.options.fovSpeedUp; this.speedUpTarget = this.options.speedUp; }
+                onPointerUp() { this.fovTarget = this.options.fov; this.speedUpTarget = 0; }
+                onContextMenu(ev) { ev.preventDefault(); }
+                update(delta) {
+                    const lerpPercentage = Math.exp(-(-60 * Math.log2(1 - 0.1)) * delta);
+                    this.speedUp += lerp(this.speedUp, this.speedUpTarget, lerpPercentage, 0.00001);
+                    this.timeOffset += this.speedUp * delta;
+                    const time = this.clock.elapsedTime + this.timeOffset;
+
+                    this.rightCarLights.update(time);
+                    this.leftCarLights.update(time);
+                    this.leftSticks.update(time);
+                    this.road.update(time);
+
+                    let updateCamera = false;
+                    const fovChange = lerp(this.camera.fov, this.fovTarget, lerpPercentage);
+                    if (fovChange !== 0) { this.camera.fov += fovChange * delta * 6; updateCamera = true; }
+
+                    if (this.options.distortion.getJS) {
+                        const distortion = this.options.distortion.getJS(0.025, time);
+                        this.camera.lookAt(new THREE.Vector3(
+                            this.camera.position.x + distortion.x,
+                            this.camera.position.y + distortion.y,
+                            this.camera.position.z + distortion.z
+                        ));
+                        updateCamera = true;
+                    }
+                    if (updateCamera) this.camera.updateProjectionMatrix();
+                }
+                render(delta) { this.composer.render(delta); }
+                setSize(width, height, updateStyles) {
+                    if (width <= 0 || height <= 0) { this.hasValidSize = false; return; }
+                    this.composer.setSize(width, height, updateStyles);
+                    this.hasValidSize = true;
+                }
+                tick() {
+                    if (this.disposed) return;
+                    if (!this.hasValidSize) {
+                        const w = this.container.offsetWidth, h = this.container.offsetHeight;
+                        if (w > 0 && h > 0) {
+                            this.renderer.setSize(w, h, false);
+                            this.camera.aspect = w / h;
+                            this.camera.updateProjectionMatrix();
+                            this.composer.setSize(w, h);
+                            this.hasValidSize = true;
+                        } else {
+                            requestAnimationFrame(this.tick);
+                            return;
+                        }
+                    }
+                    if (resizeRendererToDisplaySize(this.renderer, this.setSize)) {
+                        const canvas = this.renderer.domElement;
+                        if (this.hasValidSize) {
+                            this.camera.aspect = canvas.clientWidth / canvas.clientHeight;
+                            this.camera.updateProjectionMatrix();
+                        }
+                    }
+                    if (this.hasValidSize) {
+                        const delta = this.clock.getDelta();
+                        this.render(delta);
+                        this.update(delta);
+                    }
+                    requestAnimationFrame(this.tick);
+                }
+            }
+
+            try {
+                const options = {
+                    ...DEFAULT_EFFECT_OPTIONS,
+                    ...effectOptions,
+                    colors: { ...DEFAULT_EFFECT_OPTIONS.colors, ...effectOptions.colors }
+                };
+                options.distortion = distortions[options.distortion];
+
+                const app = new HyperspeedApp(container, options);
+                app.init();
+            } catch (err) {
+                console.warn('Hyperspeed: khởi tạo WebGL thất bại, ẩn hiệu ứng nền.', err);
+                container.style.display = 'none';
+            }
+        })();
+        // ---- Toggle menu mobile (handled by the dedicated script below) ----
+
+        // Đặt thời gian đích: 13:00 ngày 11 tháng 7 năm 2026
+        // Định dạng: "Month Day, Year Hour:Minute:Second"
+        const targetDate = new Date("July 11, 2026 13:00:00").getTime();
+
+        const countdownInterval = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Tính toán thời gian Ngày, Giờ, Phút, Giây
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Hiển thị ra giao diện (Thêm số 0 phía trước nếu số < 10)
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // Khi thời gian đếm ngược kết thúc
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("cyber-countdown").innerHTML = `
+            <div class="event-started">HỘI TRẠI CHÍNH THỨC BẮT ĐẦU!</div>
+        `;
+            }
+        }, 1000);
+
+    </script>
+
+    <script>
+        /* ========== NAV: Burger toggle + scroll effect + active highlight ========== */
+        (function () {
+            'use strict';
+            const nav = document.querySelector('nav.top');
+            const burgerBtn = document.getElementById('btn-burger');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            /* ---------- Burger toggle ---------- */
+            if (burgerBtn && mobileMenu) {
+                function closeMenu() {
+                    mobileMenu.classList.remove('open');
+                    burgerBtn.classList.remove('open');
+                    burgerBtn.setAttribute('aria-expanded', 'false');
+                }
+
+                burgerBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = mobileMenu.classList.toggle('open');
+                    burgerBtn.classList.toggle('open', isOpen);
+                    burgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+
+                /* Close when a link is tapped */
+                mobileMenu.querySelectorAll('a').forEach(a => {
+                    a.addEventListener('click', closeMenu);
+                });
+
+                /* Close when clicking outside */
+                document.addEventListener('click', (e) => {
+                    if (mobileMenu.classList.contains('open') &&
+                        !mobileMenu.contains(e.target) &&
+                        !burgerBtn.contains(e.target)) {
+                        closeMenu();
+                    }
+                });
+            }
+
+            /* ---------- Darken nav on scroll ---------- */
+            if (nav) {
+                window.addEventListener('scroll', () => {
+                    nav.classList.toggle('scrolled', window.scrollY > 20);
+                }, { passive: true });
+            }
+
+            /* ---------- Active nav link via IntersectionObserver ---------- */
+            const sections = document.querySelectorAll('section[id], div[id="top"]');
+            const allNavLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+
+            function setActive(id) {
+                allNavLinks.forEach(a => {
+                    const href = a.getAttribute('href');
+                    const isMatch = href === '#' + id ||
+                        (id === 'top' && (href === '#top' || href === '#' || href === '/'));
+                    a.classList.toggle('active', isMatch);
+                });
+            }
+
+            if ('IntersectionObserver' in window && sections.length) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) setActive(entry.target.id);
+                    });
+                }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+                sections.forEach(sec => observer.observe(sec));
+            }
+        })();
+    </script>
+
+    <script>
+        /* ========== Padlet Tab Switcher ========== */
+        (function () {
+            'use strict';
+            const tabs   = document.querySelectorAll('.padlet-tab');
+            const panels = document.querySelectorAll('.padlet-panel');
+            if (!tabs.length) return;
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.dataset.target;
+                    const targetPanel = document.getElementById(targetId);
+                    if (!targetPanel) return;
+
+                    // Deactivate all
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    panels.forEach(p => p.classList.remove('active'));
+
+                    // Activate chosen
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    targetPanel.classList.add('active');
+
+                    // Lazy-load: swap data-src → src on first activation
+                    const iframe = targetPanel.querySelector('iframe[data-src]');
+                    if (iframe) iframe.src = iframe.dataset.src;
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

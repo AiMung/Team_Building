@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Team Building Mùa Hè 2026 — Phường Xuân Hương, Đà Lạt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-0: #030B1C;
+            --bg-1: #061633;
+            --bg-2: #0A2350;
+            --blue: #2F6FED;
+            --blue-light: #6FC3FF;
+            --cyan: #23E6FF;
+            --gold: #FFD54A;
+            --gold-light: #FFE18A;
+            --cream: #EAF4FF;
+            --success: #33D17A;
+            --success-bg: rgba(51, 209, 122, 0.12);
+            --error: #FF5C5C;
+            --error-bg: rgba(255, 92, 92, 0.1);
+            --shadow: 0 20px 55px rgba(0, 10, 30, 0.55);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: radial-gradient(circle at 50% 50%, #061633 0%, #030B1C 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* subtle tech grid overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(111, 195, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(111, 195, 255, 0.05) 1px, transparent 1px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(circle at 50% 30%, black, transparent 75%);
+        }
+
+        .mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeUp .5s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- Shared card ---------- */
+        .card {
+            background: linear-gradient(180deg, rgba(6, 22, 51, 0.7) 0%, rgba(3, 11, 28, 0.85) 100%);
+            border: 1.5px solid rgba(35, 230, 255, 0.28);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            box-shadow: var(--shadow), 0 0 40px rgba(35, 230, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(35, 230, 255, 0.14);
+            border-radius: calc(var(--radius) - 4px);
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 900;
+            color: var(--cream);
+            line-height: 1.28;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            font-size: 14px;
+            color: rgba(234, 244, 255, 0.7);
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+
+        /* ---------- Form ---------- */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--blue-light);
+            margin-bottom: 8px;
+            letter-spacing: .3px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+   PREMIUM FORM UI
+========================= */
+
+        .field {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #8FE9FF;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        label::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #23E6FF;
+            box-shadow:
+                0 0 8px #23E6FF,
+                0 0 16px rgba(35, 230, 255, .4);
+        }
+
+        .field {
+            position: relative;
+        }
+
+        .field::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            pointer-events: none;
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, .05),
+                    transparent 60%);
+        }
+
+        select,
+        input[type="number"] {
+
+            width: 100%;
+            height: 64px;
+
+            padding: 0 22px;
+
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+
+            border-radius: 18px;
+
+            border: 1.5px solid rgba(35, 230, 255, .22);
+
+            background:
+                linear-gradient(135deg,
+                    rgba(255, 255, 255, .06),
+                    rgba(255, 255, 255, .02));
+
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            transition: .35s cubic-bezier(.2, .8, .2, 1);
+
+            outline: none;
+
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, .02),
+                0 10px 30px rgba(0, 0, 0, .25);
+
+        }
+
+        /* Hover */
+
+        select:hover,
+        input[type=number]:hover {
+
+            border-color: rgba(35, 230, 255, .55);
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 14px 35px rgba(35, 230, 255, .18),
+                inset 0 0 20px rgba(255, 255, 255, .03);
+
+        }
+
+        /* Focus */
+
+        select:focus,
+        input[type=number]:focus {
+
+            border-color: #23E6FF;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(35, 230, 255, .08),
+                    rgba(255, 255, 255, .05));
+
+            box-shadow:
+                0 0 0 4px rgba(35, 230, 255, .12),
+                0 15px 40px rgba(35, 230, 255, .25);
+
+        }
+
+        /* Placeholder */
+
+        input::placeholder {
+
+            color: rgba(255, 255, 255, .45);
+
+            font-weight: 500;
+
+        }
+
+        /* Dropdown Arrow */
+
+        select {
+
+            appearance: none;
+
+            padding-right: 70px;
+
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' fill='%2323E6FF' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' stroke='%2323E6FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+
+            background-repeat: no-repeat;
+
+            background-position: right 22px center;
+
+        }
+
+        /* Dropdown */
+
+        select option {
+
+            background: #071A37;
+
+            color: white;
+
+            padding: 15px;
+
+        }
+
+        /* Number spinner - hide native control, we render our own stepper instead */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+            display: none;
+        }
+
+        /* Firefox */
+
+        input[type=number] {
+
+            -moz-appearance: textfield;
+
+        }
+
+        input[type=number]::-webkit-outer-spin-button {
+            margin: 0;
+        }
+
+        /* Nice animation */
+
+        .field:focus-within label {
+
+            color: #23E6FF;
+
+            text-shadow: 0 0 10px rgba(35, 230, 255, .5);
+
+        }
+
+        select,
+        input[type=number] {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15.5px;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(47, 111, 237, 0.5);
+            border-radius: 12px;
+            color: var(--cream);
+            outline: none;
+            transition: border-color .2s, background .2s;
+            appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2323E6FF'><path d='M5 7l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--cyan);
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 0 3px rgba(35, 230, 255, 0.15);
+        }
+
+        select option {
+            color: #111;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: .3px;
+            cursor: pointer;
+            transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+            background: linear-gradient(135deg, var(--cyan), var(--blue) 65%);
+            color: #04142E;
+            box-shadow: 0 10px 28px rgba(47, 111, 237, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 14px 32px rgba(35, 230, 255, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--cyan);
+            border: 1.5px solid rgba(35, 230, 255, 0.45);
+            box-shadow: none;
+        }
+
+        .btn.ghost:hover {
+            background: rgba(35, 230, 255, 0.08);
+        }
+
+        .err-msg {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: -10px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        /* ---------- Spin wheel ---------- */
+        .wheel-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0 8px;
+        }
+
+        .wheel-shell {
+            position: relative;
+            width: 290px;
+            height: 290px;
+            margin: 8px auto 28px;
+            cursor: pointer;
+            transition: transform .35s ease;
+        }
+
+        .wheel-shell:hover {
+            transform: scale(1.03);
+        }
+
+        .wheel-shell::before {
+            content: "";
+            position: absolute;
+            inset: -28px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(35, 230, 255, .2), transparent 70%);
+            animation: haloPulse 2.8s infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wheel-shell::after {
+            content: "";
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            border: 3px dashed rgba(35, 230, 255, .3);
+            animation: ringRotate 12s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            z-index: 10;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 30px solid #FFD54A;
+            filter: drop-shadow(0 0 10px gold) drop-shadow(0 0 22px orange);
+            pointer-events: none;
+        }
+
+        svg.wheel {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transform-origin: 50% 50%;
+            border-radius: 50%;
+            border: 7px solid #23E6FF;
+            background: radial-gradient(circle, #163E7D, #071A37);
+            box-shadow:
+                0 0 18px #23E6FF,
+                0 0 50px rgba(35, 230, 255, .4),
+                inset 0 0 22px rgba(255, 255, 255, .06);
+            transition: transform .2s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 72px;
+            height: 72px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle at 35% 30%, #FFE98D, #FFD54A, #B8860B);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 0 0 4px #04142E,
+                0 0 22px gold,
+                inset 0 0 16px white;
+            font-size: 30px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .wheel-tap-hint {
+            font-size: 12px;
+            color: rgba(35, 230, 255, 0.6);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            margin-bottom: 18px;
+            animation: hintPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes hintPulse {
+
+            0%,
+            100% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .spin-result {
+            text-align: center;
+            font-size: 14px;
+            color: rgba(234, 244, 255, 0.8);
+            min-height: 22px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .spin-result b {
+            color: var(--cyan);
+            font-size: 17px;
+        }
+
+        @keyframes haloPulse {
+
+            0%,
+            100% {
+                transform: scale(.9);
+                opacity: .45;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        @keyframes ringRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---------- Quiz ---------- */
+        .quiz-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+        }
+
+        .team-chip {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--cyan);
+            background: rgba(35, 230, 255, 0.1);
+            border: 1px solid rgba(35, 230, 255, 0.35);
+            padding: 6px 12px;
+            border-radius: 999px;
+            max-width: 65%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .timer {
+            font-size: 15px;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        /* ---------- Checklist Grid & Sliding Indicator ---------- */
+        .checklist-container {
+            position: relative;
+            margin-bottom: 24px;
+            background: rgba(3, 11, 28, 0.4);
+            border: 1px solid rgba(47, 111, 237, 0.25);
+            border-radius: 16px;
+            padding: 8px;
+        }
+
+        .checklist-grid {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 0;
+        }
+
+        .checklist-bg {
+            position: absolute;
+            inset: 8px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .checklist-indicator-pill {
+            position: absolute;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            box-shadow: 0 0 12px rgba(35, 230, 255, 0.35);
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+        }
+
+        .check-cell {
+            flex: 1;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border: 1.5px solid rgba(47, 111, 237, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 16px;
+            color: rgba(234, 244, 255, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .check-cell.done {
+            border-color: rgba(51, 209, 122, 0.6);
+            color: var(--success);
+            text-shadow: 0 0 4px rgba(51, 209, 122, 0.4);
+        }
+
+        .check-cell.current {
+            border-color: var(--cyan);
+            color: #030B1C;
+            font-weight: 900;
+        }
+
+        .check-cell .mark {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--success);
+            color: #04142E;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            z-index: 4;
+        }
+
+        .q-count {
+            font-size: 12px;
+            color: rgba(234, 244, 255, 0.55);
+            margin-bottom: 8px;
+            letter-spacing: .5px;
+        }
+
+        .q-text {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 22px;
+            color: var(--cream);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .opt {
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            color: var(--cream);
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.45;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: all .15s ease;
+        }
+
+        .opt .tag {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            background: rgba(35, 230, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid rgba(35, 230, 255, 0.3);
+        }
+
+        .opt:hover {
+            border-color: rgba(35, 230, 255, 0.5);
+            background: rgba(35, 230, 255, 0.06);
+        }
+
+        .opt.selected {
+            border-color: var(--cyan);
+            background: rgba(35, 230, 255, 0.14);
+        }
+
+        .opt.selected .tag {
+            background: var(--cyan);
+            color: #04142E;
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-row .btn {
+            flex: 1;
+        }
+
+        /* ======================================
+           RESULT SCREEN — PREMIUM REDESIGN
+        ======================================= */
+
+        /* Grade badge floating above score */
+        .result-grade-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            border: 1.5px solid;
+            animation: badgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .result-grade-badge.perfect {
+            color: #FFD54A;
+            border-color: rgba(255, 213, 74, .6);
+            background: rgba(255, 213, 74, .1);
+            box-shadow: 0 0 20px rgba(255, 213, 74, .3);
+        }
+
+        .result-grade-badge.great {
+            color: #23E6FF;
+            border-color: rgba(35, 230, 255, .6);
+            background: rgba(35, 230, 255, .1);
+            box-shadow: 0 0 20px rgba(35, 230, 255, .3);
+        }
+
+        .result-grade-badge.good {
+            color: #33D17A;
+            border-color: rgba(51, 209, 122, .6);
+            background: rgba(51, 209, 122, .1);
+            box-shadow: 0 0 16px rgba(51, 209, 122, .3);
+        }
+
+        .result-grade-badge.average {
+            color: #FFA94D;
+            border-color: rgba(255, 169, 77, .6);
+            background: rgba(255, 169, 77, .1);
+            box-shadow: 0 0 14px rgba(255, 169, 77, .25);
+        }
+
+        .result-grade-badge.low {
+            color: #FF6B6B;
+            border-color: rgba(255, 107, 107, .6);
+            background: rgba(255, 107, 107, .1);
+            box-shadow: 0 0 14px rgba(255, 107, 107, .2);
+        }
+
+        @keyframes badgePop {
+            from {
+                opacity: 0;
+                transform: scale(0.6);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Score hero card */
+        .score-hero {
+            text-align: center;
+            padding: 28px 20px 22px;
+            background: linear-gradient(160deg, rgba(35, 230, 255, 0.07) 0%, rgba(47, 111, 237, 0.14) 100%);
+            border: 1.5px solid rgba(35, 230, 255, 0.3);
+            border-radius: 20px;
+            margin: 0 0 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(35, 230, 255, 0.08), inset 0 0 24px rgba(35, 230, 255, 0.04);
+        }
+
+        .score-hero::before {
+            content: "";
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(35, 230, 255, .12), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Big animated score number */
+        .score-num {
+            font-size: 56px;
+            font-weight: 900;
+            font-family: 'Space Mono', monospace;
+            color: var(--cyan);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(35, 230, 255, 0.6);
+            animation: scoreCountPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+        }
+
+        @keyframes scoreCountPop {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: rgba(234, 244, 255, 0.55);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Stars row */
+        .result-stars {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 14px 0 8px;
+        }
+
+        .result-stars span {
+            font-size: 22px;
+            animation: starDrop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        .result-stars span:nth-child(1) {
+            animation-delay: 0.35s;
+        }
+
+        .result-stars span:nth-child(2) {
+            animation-delay: 0.50s;
+        }
+
+        .result-stars span:nth-child(3) {
+            animation-delay: 0.65s;
+        }
+
+        .result-stars span:nth-child(4) {
+            animation-delay: 0.80s;
+        }
+
+        .result-stars span:nth-child(5) {
+            animation-delay: 0.95s;
+        }
+
+        @keyframes starDrop {
+            from {
+                opacity: 0;
+                transform: translateY(-16px) scale(0.4);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Progress bar for correct answers */
+        .score-progress-wrap {
+            margin: 14px 4px 4px;
+        }
+
+        .score-progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: rgba(234, 244, 255, 0.55);
+            letter-spacing: .5px;
+            margin-bottom: 6px;
+        }
+
+        .score-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .score-progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--cyan), var(--blue));
+            box-shadow: 0 0 10px var(--cyan);
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+        }
+
+        .score-sub {
+            font-size: 12.5px;
+            color: rgba(234, 244, 255, 0.6);
+            margin-top: 12px;
+            line-height: 1.5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .score-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(234, 244, 255, 0.8);
+        }
+
+        /* Review scroll */
+        .review-section-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(234, 244, 255, 0.4);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .review-section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .review-scroll-container {
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin: 0 0 18px;
+            border-radius: 14px;
+            background: rgba(3, 11, 28, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .review-scroll-container::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .review-scroll-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .review-scroll-container::-webkit-scrollbar-thumb {
+            background: rgba(35, 230, 255, 0.3);
+            border-radius: 99px;
+        }
+
+        .review-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(35, 230, 255, 0.6);
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+        }
+
+        .review-item {
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.55;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            transition: border-color .2s ease;
+        }
+
+        .review-item-icon {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-top: 1px;
+        }
+
+        .review-item.correct {
+            border-color: rgba(51, 209, 122, 0.35);
+            background: rgba(51, 209, 122, 0.04);
+        }
+
+        .review-item.correct .review-item-icon {
+            background: rgba(51, 209, 122, 0.2);
+            color: #33D17A;
+        }
+
+        .review-item.wrong {
+            border-color: rgba(255, 92, 92, 0.35);
+            background: rgba(255, 92, 92, 0.04);
+        }
+
+        .review-item.wrong .review-item-icon {
+            background: rgba(255, 92, 92, 0.2);
+            color: #FF6B6B;
+        }
+
+        .review-item-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .review-item .rq {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--cream);
+            font-size: 12.5px;
+        }
+
+        .review-item .ra {
+            font-size: 12px;
+            color: rgba(234, 244, 255, 0.65);
+            line-height: 1.4;
+        }
+
+        .review-item .ra.good {
+            color: #8CE0AE;
+            font-weight: 600;
+        }
+
+        .review-item .ra.bad {
+            color: #FF9C9C;
+            font-weight: 600;
+        }
+
+        .submit-status {
+            text-align: center;
+            font-size: 12.5px;
+            color: rgba(234, 244, 255, 0.45);
+            margin-top: 6px;
+            letter-spacing: .3px;
+        }
+
+        footer.credit {
+            text-align: center;
+            font-size: 11px;
+            color: rgba(234, 244, 255, 0.35);
+            margin-top: 18px;
+            letter-spacing: .4px;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* ---------- Particles Background ---------- */
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---------- Preloader ---------- */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, #061633 0%, #030B1C 100%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s, transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        .preloader-content {
+            text-align: center;
+            width: 90%;
+            max-width: 320px;
+        }
+
+        .portal-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 24px;
+        }
+
+        .portal-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            position: relative;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        .portal-ring {
+            fill: none;
+            stroke-linecap: round;
+            transform-origin: center;
+        }
+
+        /* faint static base ring */
+        .portal-ring.outer {
+            stroke: rgba(35, 230, 255, 0.14);
+            stroke-width: 1.5;
+        }
+
+        /* radar-style tick marks, slow constant spin */
+        .portal-ring.ticks {
+            stroke: rgba(111, 195, 255, 0.55);
+            stroke-width: 1.2;
+            stroke-dasharray: 1.5 6.5;
+            animation: rotatePortal 26s linear infinite;
+        }
+
+        /* main progress arc, gradient + glow */
+        .portal-ring.middle {
+            stroke: url(#ringGradientMid);
+            stroke-width: 3;
+            stroke-dasharray: 220;
+            stroke-dashoffset: 220;
+            animation: drawProgress 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards, rotatePortal 6s linear infinite;
+            filter: drop-shadow(0 0 8px var(--cyan));
+        }
+
+        /* dotted inner ring, opposite spin */
+        .portal-ring.inner {
+            stroke: url(#ringGradientGold);
+            stroke-width: 1.5;
+            stroke-dasharray: 1.5 4.5;
+            animation: rotatePortalInverse 3.2s linear infinite;
+            filter: drop-shadow(0 0 4px rgba(255, 213, 74, 0.6));
+        }
+
+        /* cardinal blip markers, independent slow spin */
+        .portal-blips {
+            transform-origin: center;
+            animation: rotatePortal 14s linear infinite;
+        }
+
+        .portal-blips circle {
+            fill: var(--gold-light);
+            filter: drop-shadow(0 0 3px var(--gold));
+        }
+
+        /* rotating scan-light sweep overlay */
+        .portal-scan {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                    transparent 0deg,
+                    rgba(35, 230, 255, 0.32) 18deg,
+                    transparent 46deg);
+            animation: rotatePortal 2.4s linear infinite;
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* HUD-style corner brackets around the portal */
+        .hud-corner {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--cyan);
+            opacity: .55;
+            filter: drop-shadow(0 0 4px var(--cyan));
+            animation: hudPulse 2.6s ease-in-out infinite;
+            z-index: 4;
+        }
+
+        .hud-corner.tl {
+            top: -7px;
+            left: -7px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 5px 0 0 0;
+        }
+
+        .hud-corner.tr {
+            top: -7px;
+            right: -7px;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 5px 0 0;
+            animation-delay: .3s;
+        }
+
+        .hud-corner.bl {
+            bottom: -7px;
+            left: -7px;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 5px;
+            animation-delay: .6s;
+        }
+
+        .hud-corner.br {
+            bottom: -7px;
+            right: -7px;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 5px 0;
+            animation-delay: .9s;
+        }
+
+        @keyframes hudPulse {
+
+            0%,
+            100% {
+                opacity: .35;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .portal-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 32px;
+            color: var(--gold);
+            text-shadow: 0 0 16px rgba(255, 213, 74, 0.8);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .portal-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 58px;
+            height: 58px;
+            transform: translate(-50%, -50%);
+            object-fit: contain;
+            z-index: 5;
+
+            filter:
+                drop-shadow(0 0 10px rgba(255, 213, 74, .6)) drop-shadow(0 0 25px rgba(35, 230, 255, .45));
+
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .portal-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 34px;
+            border-radius: 50%;
+
+            background:
+                radial-gradient(circle,
+                    rgba(35, 230, 255, .2) 0%,
+                    rgba(35, 230, 255, .12) 55%,
+                    rgba(35, 230, 255, .02) 100%);
+
+            box-shadow:
+                0 0 25px rgba(35, 230, 255, .35),
+                0 0 45px rgba(255, 213, 74, .25),
+                inset 0 0 30px rgba(35, 230, 255, .18);
+
+            z-index: 3;
+        }
+
+        0%,
+        100% {
+            transform: translate(-50%, -50%) translateY(0);
+        }
+
+        50% {
+            transform: translate(-50%, -50%) translateY(-8px);
+        }
+        }
+
+        .preloader-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--cream);
+            letter-spacing: 3px;
+
+            /* --- SỬA ĐOẠN NÀY ĐỂ FIX LỖI SÁT NHAU --- */
+            margin-bottom: 0px;
+            /* Đưa margin về 0 */
+            padding-bottom: 20px;
+            /* Dùng padding để ép dòng dưới phải lùi xuống hẳn */
+            display: block;
+            /* Đảm bảo trình duyệt tính toán đúng không gian khối */
+            /* ---------------------------------------- */
+
+            text-shadow: 0 0 10px rgba(234, 244, 255, 0.3);
+        }
+
+        .preloader-subtitle {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--blue-light);
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            border: 1px solid rgba(111, 195, 255, 0.1);
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            box-shadow: 0 0 12px var(--cyan);
+            border-radius: 99px;
+            transition: width 0.1s linear;
+        }
+
+        .preloader-status {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: rgba(234, 244, 255, 0.5);
+            letter-spacing: 0.5px;
+            height: 18px;
+        }
+
+        .progress-bar-fill {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+            animation: shimmerMove 1.4s linear infinite;
+        }
+
+        /* breathing energy field behind the whole portal */
+        .portal-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: -18px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(35, 230, 255, 0.14) 0%, transparent 70%);
+            animation: portalBreathe 2.6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .portal-orbit {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            animation: rotatePortal 3.6s linear infinite;
+        }
+
+        .portal-orbit-dot {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            background: var(--gold-light);
+            box-shadow: 0 0 8px var(--gold), 0 0 18px rgba(255, 213, 74, 0.7);
+        }
+
+        @keyframes shimmerMove {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes portalBreathe {
+
+            0%,
+            100% {
+                opacity: .55;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes drawProgress {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes rotatePortal {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes rotatePortalInverse {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .screen {
+                animation: none;
+            }
+        }
+
+        @media (max-width:400px) {
+            .card {
+                padding: 24px 16px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .score-num {
+                font-size: 38px;
+            }
+
+            .check-cell {
+                font-size: 14px;
+            }
+        }
+
+        /* ---------- App Sticky Header ---------- */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, rgba(6, 22, 51, 0.45) 0%, rgba(3, 11, 28, 0.6) 100%);
+            border: 1px solid rgba(35, 230, 255, 0.22);
+            border-radius: 16px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(3, 11, 28, 0.35);
+        }
+
+        .header-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(35, 230, 255, 0.35));
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .header-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--cream);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .header-subtitle {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--cyan);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        /* ---------- Custom Sci-Fi Dropdown Selector ---------- */
+        .custom-select-wrapper {
+            position: relative;
+            width: 100%;
+            height: 64px;
+            user-select: none;
+        }
+
+        .custom-select-trigger {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 22px;
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.45);
+            border-radius: 18px;
+            border: 1.5px solid rgba(35, 230, 255, .22);
+            background: linear-gradient(135deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .02), 0 10px 30px rgba(0, 0, 0, .25);
+            cursor: pointer;
+            transition: .35s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .custom-select-trigger .cst-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .custom-select-trigger .cst-label.has-value {
+            color: #fff;
+        }
+
+        .custom-select-trigger .cst-arrow {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .custom-select-trigger .cst-arrow svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--cyan);
+        }
+
+        .custom-select-wrapper:hover .custom-select-trigger {
+            border-color: rgba(35, 230, 255, .55);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(35, 230, 255, .18), inset 0 0 20px rgba(255, 255, 255, .03);
+        }
+
+        .custom-select-wrapper.open .custom-select-trigger {
+            border-color: #23E6FF;
+            background: linear-gradient(135deg, rgba(35, 230, 255, .08), rgba(255, 255, 255, .05));
+            box-shadow: 0 0 0 4px rgba(35, 230, 255, .12), 0 15px 40px rgba(35, 230, 255, .25);
+        }
+
+        .custom-select-wrapper.open .cst-arrow {
+            transform: rotate(180deg);
+        }
+
+        .custom-select-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1.5px solid rgba(35, 230, 255, .28);
+            background: linear-gradient(180deg, rgba(6, 22, 51, 0.92) 0%, rgba(3, 11, 28, 0.97) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 45px rgba(0, 10, 30, 0.55), 0 0 30px rgba(35, 230, 255, 0.12);
+            z-index: 30;
+            transform: translateY(-6px);
+            transition: max-height .32s cubic-bezier(.2, .8, .2, 1), opacity .25s ease, transform .3s cubic-bezier(.2, .8, .2, 1);
+            pointer-events: none;
+        }
+
+        .custom-select-wrapper.open .custom-select-panel {
+            max-height: 260px;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .custom-select-list {
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .custom-select-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-select-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 99px;
+        }
+
+        .custom-select-list::-webkit-scrollbar-thumb {
+            background: rgba(35, 230, 255, 0.35);
+            border-radius: 99px;
+        }
+
+        .custom-select-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(35, 230, 255, 0.6);
+        }
+
+        .cst-option {
+            padding: 12px 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: rgba(234, 244, 255, 0.75);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background .18s ease, color .18s ease, transform .18s ease, padding-left .18s ease;
+            border: 1px solid transparent;
+        }
+
+        .cst-option+.cst-option {
+            margin-top: 4px;
+        }
+
+        .cst-option:hover {
+            background: rgba(35, 230, 255, 0.09);
+            color: var(--cream);
+            padding-left: 18px;
+        }
+
+        .cst-option.selected {
+            background: rgba(35, 230, 255, 0.16);
+            border-color: rgba(35, 230, 255, 0.45);
+            color: var(--cyan);
+            font-weight: 800;
+        }
+
+        /* ---------- Glowing number input ---------- */
+        .input-glow-wrapper {
+            position: relative;
+            width: 100%;
+            height: 64px;
+            border-radius: 18px;
+            transition: box-shadow .35s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .input-glow-wrapper.focused {
+            box-shadow: 0 0 0 4px rgba(35, 230, 255, .12), 0 15px 40px rgba(35, 230, 255, .3);
+            border-radius: 18px;
+        }
+
+        .input-glow-wrapper input[type="number"] {
+            padding-right: 128px;
+        }
+
+        .input-controls {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .stepper {
+            display: flex;
+            flex-direction: column;
+            width: 30px;
+            height: 44px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(35, 230, 255, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .stepper-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            color: var(--cyan);
+            cursor: pointer;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .stepper-btn.up {
+            border-bottom: 1px solid rgba(35, 230, 255, 0.22);
+        }
+
+        .stepper-btn svg {
+            width: 11px;
+            height: 11px;
+            stroke: currentColor;
+        }
+
+        .stepper-btn:hover {
+            background: rgba(35, 230, 255, 0.16);
+        }
+
+        .stepper-btn:active {
+            background: rgba(35, 230, 255, 0.3);
+        }
+
+        .stepper-btn:disabled {
+            color: rgba(255, 255, 255, 0.2);
+            cursor: not-allowed;
+            background: transparent;
+        }
+
+        .input-tag-badge {
+            position: static;
+            font-family: 'Space Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--cyan);
+            background: rgba(35, 230, 255, 0.12);
+            border: 1px solid rgba(35, 230, 255, 0.35);
+            padding: 5px 10px;
+            border-radius: 999px;
+            pointer-events: none;
+            transition: box-shadow .3s ease, background .3s ease;
+        }
+
+        .input-glow-wrapper.focused .input-tag-badge {
+            background: rgba(35, 230, 255, 0.22);
+            box-shadow: 0 0 10px rgba(35, 230, 255, 0.45);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- BACKGROUND CANVAS -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- PRELOADER SYSTEM -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="portal-wrapper">
+                <div class="hud-corner tl"></div>
+                <div class="hud-corner tr"></div>
+                <div class="hud-corner bl"></div>
+                <div class="hud-corner br"></div>
+                <svg class="portal-svg" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="ringGradientMid" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#6FC3FF" />
+                            <stop offset="55%" stop-color="#23E6FF" />
+                            <stop offset="100%" stop-color="#2F6FED" />
+                        </linearGradient>
+                        <linearGradient id="ringGradientGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFE18A" />
+                            <stop offset="100%" stop-color="#FFD54A" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="portal-ring outer" cx="50" cy="50" r="45" />
+                    <circle class="portal-ring ticks" cx="50" cy="50" r="45" />
+                    <circle class="portal-ring middle" cx="50" cy="50" r="35" />
+                    <circle class="portal-ring inner" cx="50" cy="50" r="26" />
+
+                </svg>
+
+                <!-- <div class="portal-orbit">
+                        <div class="portal-orbit-dot"></div>
+                    </div> -->
+                <img src="image/logo_Doan.webp" alt="Logo Đoàn" class="portal-logo">
+            </div>
+            <div class="preloader-title">TEAM BUILDING </div>
+            <div class="preloader-subtitle">MÙA HÈ SỐ 2026</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="preloader-progress"></div>
+            </div>
+            <div class="preloader-status" id="preloader-status">Đang khởi chạy lõi hệ thống...</div>
+        </div>
+    </div>
+
+    <div class="app">
+        <!-- APP STICKY HEADER -->
+        <header class="app-header">
+            <img src="image/logo_Doan.webp" alt="Logo Đoàn" class="header-logo">
+            <div class="header-info">
+                <div class="header-title">Đoàn TNCS Hồ Chí Minh</div>
+                <div class="header-subtitle">Phường Xuân Hương - Đà Lạt</div>
+            </div>
+        </header>
+
+        <!-- SCREEN 1: Đăng ký đội -->
+        <section class="screen active" id="screen-register">
+            <div class="card">
+                <h1>Team Building Mùa Hè 2026</h1>
+                <p class="sub">Đăng ký thông tin đội thi trước khi bước vào phần quay chọn bộ đề và trả lời câu hỏi.</p>
+
+                <div class="field">
+                    <label for="team-select">Đội thi</label>
+                    <select id="team-select" style="display:none;" aria-hidden="true" tabindex="-1">
+                        <option value="">— Chọn đội thi —</option>
+                    </select>
+                    <div class="custom-select-wrapper" id="team-select-wrapper">
+                        <button type="button" class="custom-select-trigger" id="team-select-trigger"
+                            aria-haspopup="listbox" aria-expanded="false">
+                            <span class="cst-label" id="team-select-label">— Chọn đội thi —</span>
+                            <span class="cst-arrow">
+                                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 7l5 5 5-5" stroke-width="2.2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="custom-select-panel">
+                            <div class="custom-select-list" id="team-select-list" role="listbox"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="member-count">Số thành viên tham gia</label>
+                    <div class="input-glow-wrapper" id="member-count-wrapper">
+                        <input type="number" id="member-count" min="1" max="50" placeholder="Ví dụ: 8">
+                        <div class="input-controls">
+                            <span class="input-tag-badge">Thành viên</span>
+                            <div class="stepper">
+                                <button type="button" class="stepper-btn up" id="member-count-up"
+                                    aria-label="Tăng số thành viên">
+                                    <svg viewBox="0 0 20 20" fill="none">
+                                        <path d="M4 12l6-6 6 6" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="stepper-btn down" id="member-count-down"
+                                    aria-label="Giảm số thành viên">
+                                    <svg viewBox="0 0 20 20" fill="none">
+                                        <path d="M4 8l6 6 6-6" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="err-msg" id="register-err">Vui lòng chọn đội thi và nhập số thành viên hợp lệ.</p>
+
+                <button class="btn" id="btn-to-spin">Bắt đầu thử thách</button>
+
+            </div>
+        </section>
+
+        <!-- SCREEN 2: Vòng quay chọn bộ đề -->
+        <section class="screen" id="screen-spin">
+            <div class="card">
+                <h1>Quay chọn bộ đề</h1>
+                <p class="sub">Đội thi: <span id="spin-team-name" style="color: var(--cyan); font-weight: 800;">—</span>
+                </p>
+                <p class="sub" style="margin-top: -15px;">Vòng quay sẽ quyết định đội bạn thi đấu với bộ đề nào trong 3
+                    bộ
+                    đề.</p>
+
+                <div class="wheel-wrap">
+                    <div class="wheel-shell" id="wheel-shell-click">
+                        <div class="wheel-pointer"></div>
+                        <svg class="wheel" id="wheel-svg" viewBox="0 0 200 200"></svg>
+                        <div class="wheel-center">★</div>
+                    </div>
+                    <div class="wheel-tap-hint" id="wheel-tap-hint">↑ Nhấn vào bánh để quay ↑</div>
+                    <div class="spin-result" id="spin-result-text"></div>
+                </div>
+
+                <button class="btn" id="btn-spin">Quay ngay</button>
+                <button class="btn ghost" id="btn-to-quiz" style="margin-top:12px; display:none;">Vào phần thi</button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: Làm bài -->
+        <section class="screen" id="screen-quiz">
+            <div class="card">
+                <div class="quiz-top">
+                    <span class="team-chip" id="quiz-team-chip">Đội —</span>
+                    <span class="timer mono" id="quiz-timer">00:00</span>
+                </div>
+                <div class="checklist-container">
+                    <div class="checklist-bg" id="checklist-bg">
+                        <div class="checklist-indicator-pill" id="checklist-indicator"></div>
+                    </div>
+                    <div class="checklist-grid" id="checklist-grid"></div>
+                </div>
+                <div class="q-count mono" id="q-count">CÂU 1/5 · BỘ ĐỀ 1</div>
+                <div class="q-text" id="q-text">—</div>
+                <div class="options" id="q-options"></div>
+                <div class="nav-row">
+                    <button class="btn ghost" id="btn-prev">← Câu trước</button>
+                    <button class="btn" id="btn-submit" disabled>Nộp bài</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: Kết quả -->
+        <section class="screen" id="screen-result">
+            <div class="card">
+                <div class="eyebrow"><span class="dot"></span>Kết quả thi đấu</div>
+                <h1>Tổng kết điểm số</h1>
+                <p class="sub" style="margin-bottom:18px;">Đội thi: <span id="result-team-name"
+                        style="color: var(--cyan); font-weight: 800;">—</span></p>
+
+                <div class="score-hero">
+                    <!-- Grade badge sẽ được inject bằng JS -->
+                    <div id="result-grade-wrap"></div>
+
+                    <div class="score-num" id="result-correct">0</div>
+                    <div class="score-label">/ 5 câu đúng</div>
+
+                    <!-- Stars sẽ được inject bằng JS -->
+                    <div class="result-stars" id="result-stars"></div>
+
+                    <!-- Progress bar -->
+                    <div class="score-progress-wrap">
+                        <div class="score-progress-label">
+                            <span>Tỉ lệ đúng</span>
+                            <span id="result-pct">0%</span>
+                        </div>
+                        <div class="score-progress-bar">
+                            <div class="score-progress-fill" id="result-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="score-sub">
+                        <span class="score-chip">🏆 +<span id="result-points">0</span> điểm</span>
+                        <span class="score-chip">⏱ <span id="result-time" class="mono">00:00</span></span>
+                    </div>
+                </div>
+
+                <div class="review-section-title">Chi tiết đáp án</div>
+                <div class="review-scroll-container">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+                <div class="submit-status" id="submit-status">Đang gửi kết quả về ban tổ chức…</div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // ---------- Data: 3 bộ đề, mỗi bộ 5 câu ----------
+            const QUESTION_SETS = [
+                [
+                    {
+                        q: "Đâu là dấu hiệu phổ biến của một trang web giả mạo?", opts: [
+                            "Có tên miền chính thức của cơ quan nhà nước.",
+                            "Yêu cầu cung cấp mật khẩu và mã OTP ngay khi truy cập.",
+                            "Có biểu tượng ổ khóa HTTPS.",
+                            "Có nhiều bài viết hữu ích."], correct: 1
+                    },
+                    {
+                        q: "Khi nhận được tin nhắn thông báo trúng thưởng nhưng yêu cầu chuyển tiền trước để nhận quà, bạn nên làm gì?", opts: [
+                            "Chuyển tiền ngay để nhận thưởng.",
+                            "Gửi cho bạn bè cùng tham gia.",
+                            "Kiểm tra nguồn tin và không chuyển tiền nếu chưa xác minh.",
+                            "Đăng lên mạng xã hội để khoe."], correct: 2
+                    },
+                    {
+                        q: "Hành vi nào thể hiện văn minh trên mạng xã hội?", opts: [
+                            "Bình luận xúc phạm người khác.",
+                            "Chia sẻ thông tin chưa kiểm chứng.",
+                            "Tôn trọng người khác và ứng xử lịch sự.",
+                            "Phát tán tin đồn."], correct: 2
+                    },
+                    {
+                        q: "Mục tiêu của Chương trình Chuyển đổi số quốc gia là gì?", opts: [
+                            "Giảm sử dụng Internet.",
+                            "Thúc đẩy phát triển Chính phủ số, kinh tế số và xã hội số.",
+                            "Chỉ phát triển trò chơi điện tử.",
+                            "Thay thế hoàn toàn giấy tờ ngay lập tức."], correct: 1
+                    },
+                    {
+                        q: "Lợi ích của dịch vụ công trực tuyến là gì?", opts: [
+                            "Chỉ làm việc trong giờ hành chính.",
+                            "Người dân phải đến cơ quan nhiều lần.",
+                            "Tiết kiệm thời gian, chi phí và thực hiện thủ tục trực tuyến.",
+                            "Chỉ dành cho cán bộ nhà nước."], correct: 2
+                    }
+                ],
+                [
+                    {
+                        q: "Mật khẩu mạnh nên có đặc điểm nào sau đây?", opts: [
+                            "Chỉ gồm số 123456.",
+                            "Ngày sinh của bản thân.",
+                            "Kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt.",
+                            "Tên của mình."], correct: 2
+                    },
+                    {
+                        q: "Khi đọc một thông tin trên mạng, điều đầu tiên nên làm là gì?", opts: [
+                            "Chia sẻ ngay cho mọi người.",
+                            "Bình luận theo cảm xúc.",
+                            "Kiểm tra nguồn và đối chiếu với nguồn chính thống.",
+                            "Lưu vào điện thoại."], correct: 2
+                    },
+                    {
+                        q: "Điều nào KHÔNG nên làm trên mạng xã hội?", opts: [
+                            "Bảo vệ thông tin cá nhân.",
+                            "Tôn trọng quyền riêng tư của người khác.",
+                            "Đăng tải thông tin sai sự thật.",
+                            "Báo cáo nội dung vi phạm."], correct: 2
+                    },
+                    {
+                        q: "Tài khoản định danh điện tử (VNeID) giúp người dân:", opts: [
+                            "Chỉ để gọi điện.",
+                            "Thực hiện nhiều thủ tục hành chính trực tuyến thuận tiện hơn.",
+                            "Chỉ để chơi game.",
+                            "Chỉ dùng để thanh toán."], correct: 1
+                    },
+                    {
+                        q: "Nếu nhận được email yêu cầu cung cấp mật khẩu tài khoản ngân hàng, bạn nên:", opts: [
+                            "Trả lời ngay.",
+                            "Cung cấp đầy đủ thông tin.",
+                            "Bỏ qua, kiểm tra với ngân hàng qua kênh chính thức.",
+                            "Chuyển tiếp cho bạn bè."], correct: 2
+                    }
+                ],
+                [
+                    {
+                        q: "Mã OTP có ý nghĩa gì?", opts: [
+                            "Mật khẩu dùng nhiều lần.",
+                            "Mã xác thực chỉ sử dụng một lần.",
+                            "Mã giảm giá.",
+                            "Mã đăng ký sim."], correct: 1
+                    },
+                    {
+                        q: "Dấu hiệu nào giúp nhận biết tin giả?", opts: [
+                            "Có nguồn rõ ràng từ cơ quan chính thống.",
+                            "Nội dung giật gân, không có nguồn kiểm chứng.",
+                            "Được đăng trên cổng thông tin của Chính phủ.",
+                            "Có trích dẫn đầy đủ."], correct: 1
+                    },
+                    {
+                        q: "Khi tham gia mạng xã hội, người dùng nên:", opts: [
+                            "Tôn trọng pháp luật và chuẩn mực đạo đức.",
+                            "Thoải mái xúc phạm người khác.",
+                            "Chia sẻ mọi thông tin cá nhân.",
+                            "Đăng lại tin chưa kiểm chứng."], correct: 0
+                    },
+                    {
+                        q: "Dịch vụ công trực tuyến mức độ toàn trình cho phép:", opts: [
+                            "Chỉ xem thông tin thủ tục.",
+                            "Thực hiện toàn bộ quy trình trực tuyến, từ nộp hồ sơ đến nhận kết quả (khi đủ điều kiện).",
+                            "Chỉ tải biểu mẫu.",
+                            "Chỉ đặt lịch hẹn."], correct: 1
+                    },
+                    {
+                        q: "Để bảo vệ tài khoản cá nhân trên Internet, bạn nên:", opts: [
+                            "Chia sẻ mật khẩu với bạn bè.",
+                            "Không cần đổi mật khẩu.",
+                            "Bật xác thực hai yếu tố (2FA) và không chia sẻ mã OTP.",
+                            "Dùng một mật khẩu cho tất cả tài khoản."], correct: 2
+                    }
+                ]
+            ];
+
+            // ---------- Danh sách 13 đội thi ----------
+            const TEAMS = [
+                "Đội 1: Nguyễn Văn Trỗi - Hoà Bình - Ánh Sáng",
+                "Đội 2: Đa Hoà - Tô Ngọc Vân - Bùi Thị Xuân",
+                "Đội 3: Trần Hưng Đạo - Trần Quý Cáp - Hoàng Hoa Thám",
+                "Đội 4: Phan Đình Phùng - Mỹ Lộc – Nguyễn Du",
+                "Đội 5: Phạm Ngũ Lão - Xuân An - An Bình",
+                "Đội 6: Lê Hồng Phong - Trần Phú - Lý Tự Trọng",
+                "Đội 7: Hà Huy Tập - Tân Bình",
+                "Đội 8: Prenn - Khe Sanh",
+                "Đội 9: Nguyễn Trung Trực - An Sơn 1 - An Sơn 2",
+                "Đội 10: Nam Thiên - Đồng Tâm - Ngô Thì Sỹ",
+                "Đội 11: Mạc Đĩnh Chi - Huỳnh Thúc Kháng - Trường Chinh",
+                "Đội 12: Yersin - Phạm Hồng Thái - Trần Quang Diệu",
+                "Đội 13: 3 Tháng 4 - Đặng Thái Thân – Tân Lạc"
+            ];
+
+            const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdZaDspc2CY6oQTMx7lHMdOpBWJAZ9bMHVBrHjd0ld5TlmiAg/formResponse";
+            const ENTRY_TEAM = "entry.493618641";
+            const ENTRY_MEMBERS = "entry.632967169";
+            const ENTRY_SCORE = "entry.39054608";
+            const ENTRY_TIME = "entry.940031259";
+
+            // ---------- State ----------
+            const state = {
+                team: "", members: 0,
+                setIndex: -1,
+                questions: [],
+                current: 0,
+                answers: [],
+                startTime: null,
+                timerHandle: null
+            };
+
+            // ---------- Helpers ----------
+            function shuffle(arr) {
+                const a = arr.slice();
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+            function fmtTime(sec) {
+                const m = Math.floor(sec / 60).toString().padStart(2, "0");
+                const s = Math.floor(sec % 60).toString().padStart(2, "0");
+                return m + ":" + s;
+            }
+            function show(id) {
+                document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+                document.getElementById(id).classList.add("active");
+            }
+
+            // ---------- Screen 1: đăng ký ----------
+            const teamSelect = document.getElementById("team-select");
+            TEAMS.forEach(function (name) {
+                const opt = document.createElement("option");
+                opt.value = name;
+                opt.textContent = name;
+                teamSelect.appendChild(opt);
+            });
+
+            // ---------- Custom sci-fi dropdown for team selection ----------
+            (function setupCustomSelect() {
+                const wrapper = document.getElementById("team-select-wrapper");
+                const trigger = document.getElementById("team-select-trigger");
+                const label = document.getElementById("team-select-label");
+                const list = document.getElementById("team-select-list");
+
+                TEAMS.forEach(function (name) {
+                    const item = document.createElement("div");
+                    item.className = "cst-option";
+                    item.setAttribute("role", "option");
+                    item.dataset.value = name;
+                    item.textContent = name;
+                    item.addEventListener("click", function () {
+                        teamSelect.value = name;
+                        label.textContent = name;
+                        label.classList.add("has-value");
+                        list.querySelectorAll(".cst-option").forEach(function (o) {
+                            o.classList.toggle("selected", o.dataset.value === name);
+                        });
+                        closePanel();
+                        teamSelect.dispatchEvent(new Event("change"));
+                    });
+                    list.appendChild(item);
+                });
+
+                function openPanel() {
+                    wrapper.classList.add("open");
+                    trigger.setAttribute("aria-expanded", "true");
+                }
+                function closePanel() {
+                    wrapper.classList.remove("open");
+                    trigger.setAttribute("aria-expanded", "false");
+                }
+
+                trigger.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    if (wrapper.classList.contains("open")) closePanel(); else openPanel();
+                });
+
+                document.addEventListener("click", function (e) {
+                    if (!wrapper.contains(e.target)) closePanel();
+                });
+            })();
+
+            // ---------- Glowing focus state for member-count input ----------
+            (function setupGlowInput() {
+                const wrapper = document.getElementById("member-count-wrapper");
+                const input = document.getElementById("member-count");
+                if (!wrapper || !input) return;
+                input.addEventListener("focus", function () { wrapper.classList.add("focused"); });
+                input.addEventListener("blur", function () { wrapper.classList.remove("focused"); });
+            })();
+
+            // ---------- Custom up/down stepper for member-count ----------
+            (function setupStepper() {
+                const input = document.getElementById("member-count");
+                const btnUp = document.getElementById("member-count-up");
+                const btnDown = document.getElementById("member-count-down");
+                if (!input || !btnUp || !btnDown) return;
+
+                function step(delta) {
+                    const min = parseInt(input.min, 10) || 1;
+                    const max = parseInt(input.max, 10) || 50;
+                    const current = parseInt(input.value, 10);
+                    const base = isNaN(current) ? min - delta : current;
+                    let next = base + delta;
+                    next = Math.max(min, Math.min(max, next));
+                    input.value = next;
+                    input.dispatchEvent(new Event("input"));
+                }
+
+                btnUp.addEventListener("click", function () { step(1); });
+                btnDown.addEventListener("click", function () { step(-1); });
+            })();
+
+            document.getElementById("btn-to-spin").addEventListener("click", function () {
+                const team = teamSelect.value;
+                const members = parseInt(document.getElementById("member-count").value, 10);
+                const errEl = document.getElementById("register-err");
+                if (!team || !members || members < 1) {
+                    errEl.style.display = "block";
+                    return;
+                }
+                errEl.style.display = "none";
+                state.team = team;
+                state.members = members;
+                document.getElementById("spin-team-name").textContent = team;
+                buildWheel();
+                show("screen-spin");
+            });
+
+            // ---------- Screen 2: vòng quay ----------
+            const wheelSvg = document.getElementById("wheel-svg");
+            const SET_LABELS = ["Bộ đề 1", "Bộ đề 2", "Bộ đề 3"];
+            const SEG_COLORS = ["#123A78", "#0A2350", "#1B4FA0"];
+
+            function buildWheel() {
+                wheelSvg.innerHTML = "";
+                const cx = 100, cy = 100, r = 96;
+                const segAngle = 360 / 3;
+                for (let i = 0; i < 3; i++) {
+                    const startA = i * segAngle - 90;
+                    const endA = startA + segAngle;
+                    const p1 = polar(cx, cy, r, startA);
+                    const p2 = polar(cx, cy, r, endA);
+                    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    path.setAttribute("d", `M${cx},${cy} L${p1.x},${p1.y} A${r},${r} 0 0 1 ${p2.x},${p2.y} Z`);
+                    path.setAttribute("fill", SEG_COLORS[i]);
+                    path.setAttribute("stroke", "#23E6FF");
+                    path.setAttribute("stroke-width", "1.5");
+                    wheelSvg.appendChild(path);
+
+                    const mid = startA + segAngle / 2;
+                    const labelPos = polar(cx, cy, r * 0.6, mid);
+                    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    text.setAttribute("x", labelPos.x);
+                    text.setAttribute("y", labelPos.y);
+                    text.setAttribute("fill", "#6FC3FF");
+                    text.setAttribute("font-size", "13");
+                    text.setAttribute("font-weight", "800");
+                    text.setAttribute("text-anchor", "middle");
+                    text.setAttribute("dominant-baseline", "middle");
+                    text.setAttribute("transform", `rotate(${mid + 90}, ${labelPos.x}, ${labelPos.y})`);
+                    text.textContent = SET_LABELS[i];
+                    wheelSvg.appendChild(text);
+                }
+            }
+            function polar(cx, cy, r, angleDeg) {
+                const a = angleDeg * Math.PI / 180;
+                return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+            }
+
+            let spinning = false;
+            let currentRotation = 0;
+
+            function doSpin() {
+                if (spinning) return;
+                spinning = true;
+
+                const btnSpin = document.getElementById("btn-spin");
+                const hintEl = document.getElementById("wheel-tap-hint");
+                btnSpin.disabled = true;
+                document.getElementById("spin-result-text").textContent = "Đang quay…";
+                if (hintEl) hintEl.style.opacity = "0";
+
+                const chosen = Math.floor(Math.random() * 3);
+                const segAngle = 360 / 3;
+                const targetMid = chosen * segAngle + segAngle / 2;
+                const fullSpins = 5 * 360;
+                currentRotation = currentRotation + fullSpins + (360 - ((currentRotation + targetMid) % 360));
+
+                wheelSvg.style.transition = "transform 3.4s cubic-bezier(0.12, 0.88, 0.22, 1)";
+                wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+
+                setTimeout(function () {
+                    state.setIndex = chosen;
+                    document.getElementById("spin-result-text").innerHTML =
+                        "<b>" + SET_LABELS[chosen] + "</b> 🎉 — Chúc đội thi đấu tốt!";
+                    document.getElementById("btn-to-quiz").style.display = "block";
+                    btnSpin.style.display = "none";
+                    if (hintEl) hintEl.style.display = "none";
+                }, 3500);
+            }
+
+            document.getElementById("btn-spin").addEventListener("click", doSpin);
+
+            // Click directly on wheel shell to spin
+            document.getElementById("wheel-shell-click").addEventListener("click", function (e) {
+                // Prevent double-fire if click lands on center element
+                doSpin();
+            });
+
+            document.getElementById("btn-to-quiz").addEventListener("click", function () {
+                prepareQuiz();
+                show("screen-quiz");
+            });
+
+            // ---------- Screen 3: làm bài ----------
+            function prepareQuiz() {
+                const rawSet = QUESTION_SETS[state.setIndex];
+                const order = shuffle([0, 1, 2, 3, 4]);
+                state.questions = order.map(function (qi) {
+                    const orig = rawSet[qi];
+                    const optOrder = shuffle([0, 1, 2, 3]);
+                    const opts = optOrder.map(function (oi) { return orig.opts[oi]; });
+                    const correctShuffledIndex = optOrder.indexOf(orig.correct);
+                    return { q: orig.q, opts: opts, correct: correctShuffledIndex };
+                });
+                state.current = 0;
+                state.answers = new Array(5).fill(null);
+                state.startTime = Date.now();
+
+                document.getElementById("quiz-team-chip").textContent = state.team;
+                buildChecklist();
+                renderQuestion();
+
+                if (state.timerHandle) clearInterval(state.timerHandle);
+                state.timerHandle = setInterval(updateTimer, 1000);
+                updateTimer();
+            }
+
+            function updateTimer() {
+                const elapsed = (Date.now() - state.startTime) / 1000;
+                document.getElementById("quiz-timer").textContent = fmtTime(elapsed);
+            }
+
+            function buildChecklist() {
+                const row = document.getElementById("checklist-grid");
+                row.innerHTML = "";
+                for (let i = 0; i < 5; i++) {
+                    const b = document.createElement("button");
+                    b.className = "check-cell";
+                    b.dataset.idx = i;
+                    b.textContent = i + 1;
+                    b.addEventListener("click", function () {
+                        state.current = parseInt(this.dataset.idx, 10);
+                        renderQuestion();
+                    });
+                    row.appendChild(b);
+                }
+                refreshChecklist();
+            }
+            function refreshChecklist() {
+                document.querySelectorAll(".check-cell").forEach(function (b) {
+                    const idx = parseInt(b.dataset.idx, 10);
+                    const done = state.answers[idx] !== null;
+                    b.classList.toggle("done", done);
+                    b.classList.toggle("current", idx === state.current);
+                    const existingMark = b.querySelector(".mark");
+                    if (done && !existingMark) {
+                        const m = document.createElement("span");
+                        m.className = "mark";
+                        m.textContent = "✓";
+                        b.appendChild(m);
+                    } else if (!done && existingMark) {
+                        existingMark.remove();
+                    }
+                });
+                requestAnimationFrame(function () {
+                    if (typeof updateGooeyIndicator === "function") {
+                        updateGooeyIndicator(state.current);
+                    }
+                });
+            }
+
+            function renderQuestion() {
+                const i = state.current;
+                const item = state.questions[i];
+                document.getElementById("q-count").textContent = "CÂU " + (i + 1) + "/5 · BỘ ĐỀ " + (state.setIndex + 1);
+                document.getElementById("q-text").textContent = item.q;
+
+                const optWrap = document.getElementById("q-options");
+                optWrap.innerHTML = "";
+                const tags = ["A", "B", "C", "D"];
+                item.opts.forEach(function (optText, oi) {
+                    const btn = document.createElement("button");
+                    btn.className = "opt" + (state.answers[i] === oi ? " selected" : "");
+                    btn.innerHTML = `<span class="tag">${tags[oi]}</span><span>${optText}</span>`;
+                    btn.addEventListener("click", function () { selectAnswer(oi); });
+                    optWrap.appendChild(btn);
+                });
+
+                document.getElementById("btn-prev").disabled = (i === 0);
+                document.getElementById("btn-prev").style.visibility = (i === 0 ? "hidden" : "visible");
+                refreshChecklist();
+                updateSubmitState();
+            }
+
+            function selectAnswer(oi) {
+                const i = state.current;
+                state.answers[i] = oi;
+                renderQuestion();
+                if (i < 4) {
+                    setTimeout(function () {
+                        state.current = i + 1;
+                        renderQuestion();
+                    }, 450);
+                }
+            }
+
+            document.getElementById("btn-prev").addEventListener("click", function () {
+                if (state.current > 0) {
+                    state.current -= 1;
+                    renderQuestion();
+                }
+            });
+
+            function updateSubmitState() {
+                const allAnswered = state.answers.every(function (a) { return a !== null; });
+                document.getElementById("btn-submit").disabled = !allAnswered;
+            }
+
+            document.getElementById("btn-submit").addEventListener("click", function () {
+                clearInterval(state.timerHandle);
+                finishQuiz();
+            });
+
+            // ---------- Screen 4: kết quả ----------
+            function finishQuiz() {
+                const elapsedSec = (Date.now() - state.startTime) / 1000;
+                const timeStr = fmtTime(elapsedSec);
+                let correctCount = 0;
+                const reviewList = document.getElementById("review-list");
+                reviewList.innerHTML = "";
+
+                state.questions.forEach(function (item, i) {
+                    const isCorrect = state.answers[i] === item.correct;
+                    if (isCorrect) correctCount++;
+                    const div = document.createElement("div");
+                    div.className = "review-item " + (isCorrect ? "correct" : "wrong");
+                    div.innerHTML =
+                        `<div class="review-item-icon">${isCorrect ? "✓" : "✗"}</div>` +
+                        `<div class="review-item-body">` +
+                        `<div class="rq">Câu ${i + 1}. ${item.q}</div>` +
+                        `<div class="ra ${isCorrect ? 'good' : 'bad'}">Bạn chọn: ${item.opts[state.answers[i]]}</div>` +
+                        (!isCorrect ? `<div class="ra good">Đáp án đúng: ${item.opts[item.correct]}</div>` : "") +
+                        `</div>`;
+                    reviewList.appendChild(div);
+                });
+
+                const points = correctCount * 10;
+                const pct = Math.round((correctCount / 5) * 100);
+
+                // Grade logic
+                const gradeMap = [
+                    { min: 5, cls: "perfect", icon: "🏆", label: "XUẤT SẮC" },
+                    { min: 4, cls: "great", icon: "🌟", label: "GIỎI" },
+                    { min: 3, cls: "good", icon: "✅", label: "KHÁ" },
+                    { min: 2, cls: "average", icon: "🔶", label: "TRUNG BÌNH" },
+                    { min: 0, cls: "low", icon: "💪", label: "CỐ LÊN!" }
+                ];
+                const grade = gradeMap.find(g => correctCount >= g.min);
+
+                // Inject grade badge
+                document.getElementById("result-grade-wrap").innerHTML =
+                    `<span class="result-grade-badge ${grade.cls}">${grade.icon} ${grade.label}</span>`;
+
+                // Inject stars (★ filled, ☆ empty)
+                const filledStars = Math.round((correctCount / 5) * 5);
+                let starsHTML = "";
+                for (let s = 0; s < 5; s++) {
+                    starsHTML += `<span style="filter:${s < filledStars ? 'drop-shadow(0 0 6px #FFD54A)' : 'grayscale(1) opacity(.25)'}">${s < filledStars ? "⭐" : "⭐"}</span>`;
+                }
+                document.getElementById("result-stars").innerHTML = starsHTML;
+
+                // Populate main fields
+                document.getElementById("result-team-name").textContent = state.team;
+                document.getElementById("result-correct").textContent = correctCount;
+                document.getElementById("result-points").textContent = points;
+                document.getElementById("result-time").textContent = timeStr;
+                document.getElementById("result-pct").textContent = pct + "%";
+
+                show("screen-result");
+
+                // Animate progress bar (needs a tiny delay so CSS transition fires)
+                setTimeout(function () {
+                    const fill = document.getElementById("result-progress-fill");
+                    if (fill) fill.style.width = pct + "%";
+                }, 80);
+
+                launchConfetti();
+                submitToGoogleForm(points, timeStr);
+            }
+
+            function submitToGoogleForm(points, timeStr) {
+                const statusEl = document.getElementById("submit-status");
+                const body = new URLSearchParams();
+                body.append(ENTRY_TEAM, state.team);
+                body.append(ENTRY_MEMBERS, String(state.members));
+                body.append(ENTRY_SCORE, String(points));
+                body.append(ENTRY_TIME, timeStr);
+
+                fetch(FORM_ACTION, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: body.toString()
+                }).then(function () {
+                    statusEl.textContent = "Đã gửi kết quả về ban tổ chức ✓";
+                }).catch(function () {
+                    statusEl.textContent = "Không thể gửi kết quả tự động — vui lòng chụp màn hình gửi cho ban tổ chức.";
+                });
+            }
+
+            // ---------- Hiệu ứng pháo hoa mừng (firework burst) ----------
+            // MOCK: hiện dùng ngôi sao vàng vẽ bằng canvas làm placeholder cho logo Đoàn.
+            // Khi có file logo thật, chỉ cần gán CONFETTI_LOGO_SRC = "đường-dẫn-hoặc-base64-ảnh-logo.png"
+            // để particle tự chuyển sang vẽ bằng ảnh logo thay vì ngôi sao.
+            const CONFETTI_LOGO_SRC = null;
+            let confettiImg = null;
+            if (CONFETTI_LOGO_SRC) {
+                confettiImg = new Image();
+                confettiImg.src = CONFETTI_LOGO_SRC;
+            }
+
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+
+            const PARTICLE_COLORS = ["#FFD54A", "#23E6FF", "#2F6FED", "#6FC3FF", "#FFFFFF"];
+
+            function drawStar(x, y, size, rotation, color, alpha) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    const outerAngle = (i * 2 * Math.PI / 5) - Math.PI / 2;
+                    const innerAngle = outerAngle + Math.PI / 5;
+                    const ox = Math.cos(outerAngle) * size, oy = Math.sin(outerAngle) * size;
+                    const ix = Math.cos(innerAngle) * size * 0.42, iy = Math.sin(innerAngle) * size * 0.42;
+                    if (i === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
+                    ctx.lineTo(ix, iy);
+                }
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            let particles = [];
+            let animHandle = null;
+
+            function launchConfetti() {
+                particles = [];
+                const originX = canvas.width / 2;
+                const originY = canvas.height * 0.75;
+                const count = 90;
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 6 + Math.random() * 10;
+                    particles.push({
+                        x: originX, y: originY,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 6,
+                        size: 6 + Math.random() * 7,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.3,
+                        color: PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
+                        alpha: 1,
+                        settled: false,
+                        settleTimer: 0,
+                        groundY: canvas.height - 20 - Math.random() * 40
+                    });
+                }
+                if (animHandle) cancelAnimationFrame(animHandle);
+                animateConfetti();
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let anyAlive = false;
+                particles.forEach(function (p) {
+                    if (p.alpha <= 0) return;
+                    anyAlive = true;
+                    if (!p.settled) {
+                        p.vy += 0.30; // gravity
+                        p.vx *= 0.99; // air resistance
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rotation += p.rotSpeed;
+                        if (p.y >= p.groundY) {
+                            p.y = p.groundY;
+                            p.settled = true;
+                        }
+                    } else {
+                        p.settleTimer += 1;
+                        if (p.settleTimer > 40) {
+                            p.alpha -= 0.022;
+                        }
+                    }
+                    const alpha = Math.max(p.alpha, 0);
+                    if (confettiImg && confettiImg.complete) {
+                        ctx.save();
+                        ctx.globalAlpha = alpha;
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+                        ctx.drawImage(confettiImg, -p.size, -p.size, p.size * 2, p.size * 2);
+                        ctx.restore();
+                    } else if (p.shape === "rect") {
+                        ctx.save();
+                        ctx.globalAlpha = alpha;
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size * 0.6, -p.size * 1.1, p.size * 1.2, p.size * 0.55);
+                        ctx.restore();
+                    } else {
+                        drawStar(p.x, p.y, p.size, p.rotation, p.color, alpha);
+                    }
+                });
+                if (anyAlive) {
+                    animHandle = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            // ---------- Particles Background ----------
+            class ParticleSystem {
+                constructor(canvasId) {
+                    this.canvas = document.getElementById(canvasId);
+                    if (!this.canvas) return;
+                    this.ctx = this.canvas.getContext('2d');
+                    this.particles = [];
+                    this.maxParticles = 75; // Optimal particle density for mobile screens
+                    this.mouse = { x: null, y: null, radius: 100 };
+
+                    this.init();
+                    this.bindEvents();
+                    this.animate();
+                }
+
+                init() {
+                    this.resize();
+                    this.particles = [];
+                    for (let i = 0; i < this.maxParticles; i++) {
+                        this.particles.push({
+                            x: Math.random() * this.canvas.width,
+                            y: Math.random() * this.canvas.height,
+                            vx: (Math.random() - 0.5) * 0.5,
+                            vy: (Math.random() - 0.5) * 0.5,
+                            radius: 1.2 + Math.random() * 2.8,
+                            color: 'rgba(35, 230, 255, ' + (0.2 + Math.random() * 0.4) + ')',
+                        });
+                    }
+                }
+
+                resize() {
+                    this.canvas.width = window.innerWidth;
+                    this.canvas.height = window.innerHeight;
+                }
+
+                bindEvents() {
+                    window.addEventListener('resize', () => {
+                        this.resize();
+                        this.init();
+                    });
+
+                    window.addEventListener('mousemove', (e) => {
+                        this.mouse.x = e.clientX;
+                        this.mouse.y = e.clientY;
+                    });
+
+                    window.addEventListener('mouseout', () => {
+                        this.mouse.x = null;
+                        this.mouse.y = null;
+                    });
+
+                    window.addEventListener('touchmove', (e) => {
+                        if (e.touches.length > 0) {
+                            this.mouse.x = e.touches[0].clientX;
+                            this.mouse.y = e.touches[0].clientY;
+                        }
+                    }, { passive: true });
+
+                    window.addEventListener('touchend', () => {
+                        this.mouse.x = null;
+                        this.mouse.y = null;
+                    });
+                }
+
+                animate() {
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                    // Draw connections and updates
+                    for (let i = 0; i < this.particles.length; i++) {
+                        const p1 = this.particles[i];
+
+                        p1.x += p1.vx;
+                        p1.y += p1.vy;
+
+                        if (p1.x < 0 || p1.x > this.canvas.width) p1.vx = -p1.vx;
+                        if (p1.y < 0 || p1.y > this.canvas.height) p1.vy = -p1.vy;
+
+                        if (this.mouse.x !== null) {
+                            const dx = p1.x - this.mouse.x;
+                            const dy = p1.y - this.mouse.y;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist < this.mouse.radius) {
+                                const force = (this.mouse.radius - dist) / this.mouse.radius;
+                                const angle = Math.atan2(dy, dx);
+                                p1.x += Math.cos(angle) * force * 1.5;
+                                p1.y += Math.sin(angle) * force * 1.5;
+                            }
+                        }
+
+                        this.ctx.beginPath();
+                        this.ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+                        this.ctx.fillStyle = p1.color;
+                        this.ctx.fill();
+
+                        for (let j = i + 1; j < this.particles.length; j++) {
+                            const p2 = this.particles[j];
+                            const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+                            if (dist < 85) {
+                                const alpha = ((85 - dist) / 85) * 0.15;
+                                this.ctx.strokeStyle = `rgba(111, 195, 255, ${alpha})`;
+                                this.ctx.lineWidth = 0.6;
+                                this.ctx.beginPath();
+                                this.ctx.moveTo(p1.x, p1.y);
+                                this.ctx.lineTo(p2.x, p2.y);
+                                this.ctx.stroke();
+                            }
+                        }
+                    }
+
+                    requestAnimationFrame(() => this.animate());
+                }
+            }
+
+            // ---------- Preloader controller ----------
+            function startPreloader() {
+                const progressFill = document.getElementById("preloader-progress");
+                const statusText = document.getElementById("preloader-status");
+                const preloader = document.getElementById("preloader");
+
+                const steps = [
+                    { progress: 15, status: "Đang khởi chạy lõi hệ thống..." },
+                    { progress: 38, status: "Tải dữ liệu câu hỏi..." },
+                    { progress: 62, status: "Khởi tạo công nghệ gooey..." },
+                    { progress: 85, status: "Tối ưu hóa giao diện di động..." },
+                    { progress: 100, status: "Hoàn tất!" }
+                ];
+
+                let stepIdx = 0;
+
+                function updateStep() {
+                    if (stepIdx >= steps.length) {
+                        setTimeout(() => {
+                            if (preloader) {
+                                preloader.classList.add("fade-out");
+                            }
+                            // Initialize interactive canvas particles background
+                            new ParticleSystem("particles-canvas");
+                        }, 400);
+                        return;
+                    }
+
+                    const step = steps[stepIdx];
+                    if (progressFill) progressFill.style.width = step.progress + "%";
+                    if (statusText) statusText.textContent = step.status;
+
+                    stepIdx++;
+                    setTimeout(updateStep, 350 + Math.random() * 200);
+                }
+
+                setTimeout(updateStep, 200);
+            }
+
+            // ---------- Gooey Indicator Position and Bubble Trail Helpers ----------
+            // ---------- Checklist Slide Indicator Helper ----------
+            window.updateGooeyIndicator = function (index) {
+                const cells = document.querySelectorAll(".check-cell");
+                const indicator = document.getElementById("checklist-indicator");
+                const bg = document.getElementById("checklist-bg");
+                if (!indicator || !bg || cells.length === 0 || index === undefined) return;
+
+                const activeCell = cells[index];
+                if (!activeCell) return;
+
+                const startRect = activeCell.getBoundingClientRect();
+                const bgRect = bg.getBoundingClientRect();
+
+                const targetLeft = startRect.left - bgRect.left;
+                const targetTop = startRect.top - bgRect.top;
+                const targetWidth = startRect.width;
+                const targetHeight = startRect.height;
+
+                indicator.style.left = targetLeft + "px";
+                indicator.style.top = targetTop + "px";
+                indicator.style.width = targetWidth + "px";
+                indicator.style.height = targetHeight + "px";
+            };
+
+            // Register ResizeObserver on checklist wrapper for responsive sizing
+            const checkContainer = document.querySelector('.checklist-container');
+            if (checkContainer) {
+                const resObserver = new ResizeObserver(() => {
+                    if (state.current !== undefined) {
+                        window.updateGooeyIndicator(state.current);
+                    }
+                });
+                resObserver.observe(checkContainer);
+            }
+
+            // Fire up preloader right away
+            startPreloader();
+
+        })();
+        const wheelShell = document.querySelector(".wheel-shell");
+
+        wheelShell.addEventListener("click", () => {
+
+            if (!spinning) {
+
+                document.getElementById("btn-spin").click();
+
+            }
+
+        });
+    </script>
+</body>
+
+</html>
