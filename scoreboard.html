@@ -2262,7 +2262,7 @@
 
         <section class="criteria-panel">
             <div class="criteria-head">
-                <div class="criteria-title">📋 Giải thích 11 tiêu chí chấm điểm</div>
+                <div class="criteria-title">📋 Giải thích 10 tiêu chí chấm điểm</div>
             </div>
             <div class="criteria-grid" id="criteria-grid">
                 <!-- render bằng JS -->
@@ -2335,7 +2335,7 @@
                 SCORES_API_URL: "https://script.google.com/macros/s/AKfycbxwaDEmLLej5MewVTNoIvvEKixWdu0ueso8z8ryMU9Ey2JtVGMDRhYQGvCVWQDwVIIp/exec",
                 // Google Sheet công khai nhận điểm mini game (từ Google Form của game.html)
                 GAME_SHEET_ID: "1jSsHR-MOeCGO9cqoTfD2FloOHcKG8uDs9MUiQbEuv8M",
-                NUM_ACTIVITIES: 10,
+                NUM_ACTIVITIES: 9,
                 AUTO_REFRESH_MS: 30000
             };
 
@@ -2356,29 +2356,27 @@
             ];
 
             const DEFAULT_ACTIVITY_NAMES = [
-                "Điểm danh & Chuyên cần",
-                "Văn nghệ - Biểu diễn",
-                "Vệ sinh khu vực - Môi trường",
-                "Sáng tạo nội dung số",
-                "Kỹ năng đội hình - Nghi thức",
-                "Thể thao - Vận động",
-                "Tuyên truyền - Cổ động",
-                "Tinh thần đồng đội",
-                "Chấp hành nội quy - Kỷ luật",
-                "Đóng góp ý tưởng - Sáng kiến"
+                "Trạm khởi động",
+                "Trạm 1: Tiến công",
+                "Trạm 2: Vượt qua chông gai",
+                "Trạm 3: Hành trình thần tốc",
+                "Trạm 4: Bãi mìn trường sơn",
+                "Trạm 5: Bản đồ Việt Nam",
+                "Trạm 6: Đôi Hài vạn dặm",
+                "Video tuyên truyền",
+                "Giữ vệ sinh tốt"
             ];
 
             const CRITERIA_DESC = [
-                "Có mặt đầy đủ, đúng giờ trong các buổi sinh hoạt và hoạt động chung của đội.",
-                "Chất lượng và tinh thần tham gia các tiết mục văn nghệ, biểu diễn tập thể.",
-                "Ý thức giữ gìn vệ sinh khu vực sinh hoạt và bảo vệ môi trường xung quanh.",
-                "Chất lượng sản phẩm truyền thông số: ảnh, video, bài viết trên mạng xã hội.",
-                "Sự chỉn chu, đồng đều trong đội hình, nghi thức Đoàn - Đội.",
-                "Tinh thần và kết quả tham gia các hoạt động thể thao, vận động tập thể.",
-                "Hiệu quả công tác tuyên truyền, cổ động cho các hoạt động chung.",
-                "Sự gắn kết, hỗ trợ lẫn nhau và tinh thần fair-play giữa các thành viên.",
-                "Mức độ chấp hành nội quy, kỷ luật trong suốt chương trình.",
-                "Số lượng và chất lượng ý tưởng, sáng kiến đóng góp cho Đoàn phường."
+                "Trạm trung tâm khởi động chương trình — điểm xuất phát, tập hợp đội hình và nhận nhiệm vụ.",
+                "Tất cả thành viên chui vào bánh xe tăng, di chuyển đến điểm chỉ định, vượt chướng ngại vật mà không để chân hay đưa đầu ra ngoài. Hoàn thành 4 quả banh mang về = hoàn thành nhiệm vụ.",
+                "Mỗi đội nhận 1 bộ dụng cụ chữ A, 1 thành viên đứng trên — các thành viên còn lại cầm dây giữ thăng bằng và di chuyển về phía trước. Lấy đủ 5 lá cờ = hoàn thành nhiệm vụ.",
+                "Tất cả thành viên ngồi xuống, nối đuôi nhau; khi MC điều tiết thì cùng xuất phát tìm \"Mảnh ghép ẩn dấu\" trên hành trình và đưa về BTC. Thu thập đủ logo Đoàn phường = qua trạm.",
+                "Đội trưởng được chọn sơ đồ; các thành viên đi theo lựa chọn của đội trưởng — đúng thì tiếp tục, sai thì bị tạt bột và đi lại. Hoàn thành sơ đồ ma trận = qua trạm.",
+                "Trên ma trận các tỉnh sắp xếp lộn xộn, các thành viên lần lượt lên lấy mảnh ghép và xếp đủ 34 tỉnh thành + Quần đảo Trường Sa & Hoàng Sa theo đúng thứ tự.",
+                "Mỗi đội nhận 1 bộ \"Đôi hài\" (tối đa 7 người/lượt). Phân bổ thành viên phù hợp, sử dụng bộ dụng cụ di chuyển từ vạch xuất phát đến vạch đích. Khi đủ thành viên vượt qua = nhận mảnh ghép và tiến trạm tiếp theo.",
+                "Điểm chất lượng video tuyên truyền của đội — nội dung, hình thức và mức độ lan tỏa trên mạng xã hội.",
+                "Điểm ý thức giữ gìn vệ sinh khu vực sinh hoạt, bảo vệ môi trường trong suốt chương trình."
             ];
 
             /* ===================== STATE ===================== */
@@ -2499,8 +2497,8 @@
                     ]);
 
                     if (activityData) {
-                        state.activityNames = activityData.activityNames && activityData.activityNames.length
-                            ? activityData.activityNames : DEFAULT_ACTIVITY_NAMES;
+                        // Luôn dùng DEFAULT_ACTIVITY_NAMES (tên trạm mới), bỏ qua tên cũ từ server
+                        state.activityNames = DEFAULT_ACTIVITY_NAMES.slice();
                         state.teams = activityData.teams.map(t => {
                             const g = gameScores[t.soDoi] || null;
                             return {
@@ -2703,7 +2701,8 @@
                     const card = document.createElement("div");
                     card.className = "rank-card";
                     let itemsHtml = "";
-                    t.diem.forEach((val, idx) => {
+                    // Chỉ render đúng số tiêu chí = số tên hiện tại, bỏ cột thừa từ server
+                    t.diem.slice(0, state.activityNames.length).forEach((val, idx) => {
                         itemsHtml += '<div class="rc-item"><span class="rc-label">' + state.activityNames[idx] + '</span>' +
                             '<input type="number" value="' + val + '" min="0" data-so-doi="' + t.soDoi + '" data-idx="' + idx + '"></div>';
                     });
